@@ -50,7 +50,7 @@ def _crop_image(task: tuple[str, str, str, float, int, int]) -> list[tuple[int, 
     out = Path(out_s)
     label = img2label(img_path)
     if not label.is_file():
-        return []  # never happens for union trees; be loud in stats
+        raise FileNotFoundError(label)
     im = cv2.imread(str(img_path))
     if im is None:
         raise RuntimeError(f"cannot read {img_path}")
