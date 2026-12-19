@@ -62,6 +62,11 @@ bet **at the scale and hardware we run**:
   with NMS anyway. (Dropping DFL + STAL for many small classes is the one
   genuinely interesting bit for our ~570-class union space.)
 
+YOLO27: announced Sept 2026, **unreleased** as of 2026-12-19 — no weights, no
+code in ultralytics 8.4.249 (cfg/models stops at 26), launch "early 2027".
+Nothing to evaluate; if it matters after the thesis, it is a `--weights` swap
+plus a fresh 13 h run.
+
 Optional thesis ablation if GPU time allows (doubles the 13 h): run stage 1 a
 second time as `--name union26s --weights yolo26s.pt`, same everything else,
 and keep the better val model as the main one. That turns the choice into a
