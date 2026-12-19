@@ -5,8 +5,10 @@ Counts must match datasets/README.md exactly; any drift means the conversion
 broke somewhere. Full-build expectations (IGNORE instances excluded --
 default/test.json itself carries 955 of them: 4 393 - 955 = 3 438 scored,
 matching mapping/summary.txt):
-  DFG train 40 640 boxes (aug/train.json has no ignore instances),
-  DFG test   3 438, GTSDB train 658 / val 189 (5 'bend' dropped) / test 359.
+  DFG train 40 640 boxes in the JSON -- but 366 are degenerate w/h=-1
+          upstream bugs, unusable -> 40 274 land in the union,
+  DFG test   3 438 (0 degenerate -- scoring unaffected),
+  GTSDB train 658 / val 189 (5 'bend' dropped) / test 359.
 """
 from __future__ import annotations
 
@@ -44,6 +46,13 @@ def main() -> int:
 
     # DFG: count the label tree that was built; in --full mode it must match
     # the JSONs exactly. Also spot-check random images box-for-box.
+    # (366 aug/train boxes are degenerate w/h=-1 upstream bugs -- dropped by
+    # the converter; the test JSON has none, so scoring is unaffected.)
+    def usable(a):
+        if dfg_coco.is_ignore(a):
+            return False
+        _, _, w, h = dfg_coco.ann_box_px(a)
+        return w >= 1 and h >= 1
     import random
     random.seed(0)
     for split, jpath in (("train", union.parent / "DFG/annotations/aug/train.json"),
@@ -52,13 +61,13 @@ def main() -> int:
         got = sum(count_boxes(l) for l in built)
         coco = dfg_coco.load_coco(jpath)
         if args.full:
-            want = sum(1 for a in coco.anns if not dfg_coco.is_ignore(a))
+            want = sum(1 for a in coco.anns if usable(a))
             check(f"DFG {split} label boxes", got, want)
             check(f"DFG {split} label files", len(built), len(coco.images))
         per_img: dict[str, int] = {}
         for iid, anns in dfg_coco.grouped_anns(coco).items():
             stem = Path(coco.images[iid]["file_name"]).stem
-            per_img[stem] = sum(1 for a in anns if not dfg_coco.is_ignore(a))
+            per_img[stem] = sum(1 for a in anns if usable(a))
         sample = random.sample([l for l in built if l.stem in per_img],
                                min(10, len(built)))
         bad = [l.stem for l in sample if count_boxes(l) != per_img[l.stem]]
@@ -80,8 +89,10 @@ def main() -> int:
                   union.parent / "DFG/annotations/aug/train.json").anns
                   if not dfg_coco.is_ignore(a)), 40640)
 
-    # every image in the split lists exists and has a label file
-    n_img = 0
+    # every image in the split lists exists, has a label file, and all YOLO
+    # coords are in [0,1] -- ultralytics silently drops the WHOLE image's
+    # labels otherwise ("ignoring corrupt image/label: negative label values")
+    n_img = bad_coord = 0
     for split in ("train", "val", "test"):
         for line in open(union / f"{split}.txt", encoding="utf-8"):
             p = Path(line.strip())
@@ -90,7 +101,14 @@ def main() -> int:
             lp = Path(str(p).replace("/images/", "/labels/")).with_suffix(".txt")
             if not lp.is_file():
                 fails.append(f"missing label {lp}")
+            else:
+                for row in open(lp, encoding="utf-8"):
+                    v = row.split()
+                    if len(v) == 5 and any(not 0.0 <= float(x) <= 1.0
+                                           for x in v[1:]):
+                        bad_coord += 1
             n_img += 1
+    check("label coords in [0,1] (bad rows across splits)", bad_coord, 0)
     print(f"splits total images: {n_img}")
     if fails:
         print("FAILURES:", *fails[:10], sep="\n  ")

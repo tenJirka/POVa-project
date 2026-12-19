@@ -81,8 +81,16 @@ def coco_to_yolo_rows(coco: Coco, image_id: int, us: UnionSpace) -> list[tuple]:
         if is_ignore(ann):
             continue
         x, y, w, h = ann_box_px(ann)
+        # Clamp to the image rect: some DFG boxes poke a few px past the edge;
+        # ultralytics treats ANY negative/oversized coord as corruption and
+        # drops the WHOLE image's labels (turns annotated imgs into negatives).
+        x1, y1 = max(0.0, x), max(0.0, y)
+        x2, y2 = min(float(W), x + w), min(float(H), y + h)
+        if x2 - x1 < 1 or y2 - y1 < 1:
+            continue  # fully off-image after clamping -- no signal left
         uid = us.dfg_to_union[ann_cat(ann)]
-        rows.append((uid, (x + w / 2) / W, (y + h / 2) / H, w / W, h / H))
+        rows.append((uid, (x1 + x2) / 2 / W, (y1 + y2) / 2 / H,
+                     (x2 - x1) / W, (y2 - y1) / H))
     return rows
 
 
