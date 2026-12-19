@@ -55,6 +55,36 @@ remapped into the union space.
 .venv/bin/python -m pova.offline.train_vit --name vitb16
 ```
 
+## Stopping and continuing a run
+
+Both trainers checkpoint every epoch, so an interrupted run costs at most the
+epoch in flight — never the whole run.
+
+```bash
+# detector (~13 h): writes runs/union11s/weights/last.pt at every epoch boundary
+.venv/bin/python -m pova.online.train --name union11s --device 0
+kill -TERM <pid>        # NOT Ctrl+C -- ultralytics swallows SIGINT and runs on
+.venv/bin/python -m pova.online.train --name union11s --device 0 --resume
+
+# classifier (hours): writes runs/vit/vitb16/last.pt at every epoch boundary
+.venv/bin/python -m pova.offline.train_vit --name vitb16
+.venv/bin/python -m pova.offline.train_vit --name vitb16 --resume
+```
+
+What a resume reuses, and what it refuses to change:
+
+| stage | the checkpoint holds | on `--resume` |
+|---|---|---|
+| detector | weights + EMA + AdamW moments + scaler + epoch + early-stopping state, in `weights/last.pt` | the recipe comes from the checkpoint (only `imgsz/batch/device/patience/workers/cache/val/plots` are honoured). Its epoch budget lives inside `last.pt`, so extend it with `--more-epochs N`, not `--epochs`. LR keeps decaying where it stopped; the batch AutoBatch chose is reused instead of re-probed. |
+| classifier | weights + AdamW moments + epoch + best metric + the RNG streams that feed augmentation, mixup and class sampling, in `last.pt` | pass the same flags; `--epochs` may be raised (the cosine curve stretches over the new budget). Verified on a tiny CPU run: the resumed epochs are bit-identical to an uninterrupted 3-epoch run. |
+| scoring | per-stage detection caches in `runs/eval/<name>/` | `--skip-done` re-scores finished stages from the cache instead of running inference again; a cache made under a different `--conf` / `--imgsz` / `--limit` is rejected and re-run, because reusing it would silently change the measurement. |
+
+A run that *finished* is not resumable on purpose: ultralytics strips the
+optimizer from `last.pt` at the clean end, and `--resume` then says so instead of
+quietly restarting the training. `--name` is what identifies a run — never
+resume by handing ultralytics a bare `resume=True`, which continues whatever run
+it last touched.
+
 ## Precision (pinned per stage, not left to defaults)
 
 `--amp` on every entry point; each run also writes `runs/.../<name>/precision.json`
