@@ -1,0 +1,1424 @@
+{
+ "I-1": {
+  "en": "Curve to the left",
+  "en_src": "wiki",
+  "id": 0,
+  "sl": "ovinek na levo",
+  "sl_src": "pravilnik"
+ },
+ "I-1.1": {
+  "en": "Curve to the right",
+  "en_src": "wiki",
+  "id": 1,
+  "sl": "ovinek na desno",
+  "sl_src": "pravilnik"
+ },
+ "I-10": {
+  "en": "Speedbump",
+  "en_src": "wiki",
+  "id": 2,
+  "sl": "hribček",
+  "sl_src": "pravilnik"
+ },
+ "I-11": {
+  "en": "Slippery road",
+  "en_src": "wiki",
+  "id": 3,
+  "sl": "klizko vozišče",
+  "sl_src": "pravilnik"
+ },
+ "I-13": {
+  "en": "Falling rocks",
+  "en_src": "wiki",
+  "id": 4,
+  "sl": "kamenje pada z desne strani",
+  "sl_src": "pravilnik"
+ },
+ "I-13.1": {
+  "en": "Falling rocks",
+  "en_src": "wiki",
+  "id": 5,
+  "sl": "kamenje pada z leve strani",
+  "sl_src": "pravilnik"
+ },
+ "I-14": {
+  "en": "Pedestrian crossing ahead",
+  "en_src": "wiki",
+  "id": 6,
+  "sl": "prehod za pešce",
+  "sl_src": "pravilnik"
+ },
+ "I-15": {
+  "en": "Children",
+  "en_src": "wiki",
+  "id": 7,
+  "sl": "otroci na cesti",
+  "sl_src": "pravilnik"
+ },
+ "I-16": {
+  "en": "Cyclists ahead",
+  "en_src": "wiki",
+  "id": 8,
+  "sl": "kolesarji na cesti",
+  "sl_src": "pravilnik"
+ },
+ "I-17": {
+  "en": "Cattle on the road",
+  "en_src": "wiki",
+  "id": 9,
+  "sl": "živali na cesti",
+  "sl_src": "pravilnik"
+ },
+ "I-18": {
+  "en": "Deer on the road",
+  "en_src": "wiki",
+  "id": 10,
+  "sl": "divjad na cesti",
+  "sl_src": "pravilnik"
+ },
+ "I-19": {
+  "en": "Roadworks",
+  "en_src": "wiki",
+  "id": 11,
+  "sl": "delo na cesti",
+  "sl_src": "pravilnik",
+  "source": "pravilnik-2000(strict)"
+ },
+ "I-2": {
+  "en": "Double curve, to the left",
+  "en_src": "wiki",
+  "id": 12,
+  "sl": "dvojni ovinek ali več zaporednih ovinkov, prvi na levo",
+  "sl_src": "pravilnik"
+ },
+ "I-2.1": {
+  "en": "Double curve, to the right",
+  "en_src": "wiki",
+  "id": 13,
+  "sl": "dvojni ovinek ali več zaporednih ovinkov, prvi na desno",
+  "sl_src": "pravilnik"
+ },
+ "I-20": {
+  "en": "Traffic signals",
+  "en_src": "wiki",
+  "id": 14,
+  "sl": "bližina svetlobnih prometnih znakov",
+  "sl_src": "pravilnik",
+  "source": "pravilnik-2000(strict)"
+ },
+ "I-25": {
+  "en": "Other dangers ahead",
+  "en_src": "wiki",
+  "id": 15,
+  "sl": "nevarnost na cesti",
+  "sl_src": "pravilnik"
+ },
+ "I-27": {
+  "en": "Crossing with minor roads",
+  "en_src": "wiki",
+  "id": 16,
+  "sl": "križišče s stransko cesto pod pravim kotom",
+  "sl_src": "pravilnik"
+ },
+ "I-28": {
+  "en": "Crossing with minor road on the left.",
+  "en_src": "wiki",
+  "id": 17,
+  "sl": "stranska cesta, ki pripelje na prednostno z leve strani pod pravim kotom",
+  "sl_src": "pravilnik"
+ },
+ "I-28.1": {
+  "en": "Crossing with minor road on the right.",
+  "en_src": "wiki",
+  "id": 18,
+  "sl": "stranska cesta, ki pripelje na prednostno z desne strani pod pravim kotom",
+  "sl_src": "pravilnik"
+ },
+ "I-29": {
+  "en": "Merging road from the left.",
+  "en_src": "wiki",
+  "id": 19,
+  "sl": "stranska cesta, ki pripelje na prednostno z leve strani pod ostrim kotom",
+  "sl_src": "pravilnik"
+ },
+ "I-29.1": {
+  "en": "Merging road from the right.",
+  "en_src": "wiki",
+  "id": 20,
+  "sl": "stranska cesta, ki pripelje na prednostno z desne strani pod ostrim kotom",
+  "sl_src": "pravilnik"
+ },
+ "I-3": {
+  "en": "Steep descent",
+  "en_src": "wiki",
+  "id": 21,
+  "sl": "nevaren spust",
+  "sl_src": "pravilnik"
+ },
+ "I-30": {
+  "en": "Roundabout ahead.",
+  "en_src": "wiki",
+  "id": 22,
+  "sl": "krožno križišče",
+  "sl_src": "pravilnik"
+ },
+ "I-32": {
+  "en": "Ice on the road.",
+  "en_src": "wiki",
+  "id": 23,
+  "sl": "poledica",
+  "sl_src": "pravilnik"
+ },
+ "I-34": {
+  "en": "Dangerous shoulder.",
+  "en_src": "wiki",
+  "id": 24,
+  "sl": "neutrjena bankina",
+  "sl_src": "pravilnik"
+ },
+ "I-36": {
+  "en": "Level crossing with barriers ahead.",
+  "en_src": "wiki",
+  "id": 25,
+  "sl": "prehod ceste čez železniško progo z zapornicami ali polzapornicami",
+  "sl_src": "pravilnik"
+ },
+ "I-37": {
+  "en": "Level crossing without barriers ahead.",
+  "en_src": "wiki",
+  "id": 26,
+  "sl": "prehod ceste čez železniško progo brez zapornic ali polzapornic",
+  "sl_src": "pravilnik"
+ },
+ "I-38": {
+  "en": "Railway crossing with a single track.",
+  "en_src": "wiki",
+  "id": 27,
+  "sl": "Andrejev križ",
+  "sl_src": "pravilnik"
+ },
+ "I-39-1": {
+  "en": "level-crossing countdown marker, 1 stripe",
+  "en_src": "crop",
+  "id": 28,
+  "sl": "znak za približevanje železniškemu prehodu (1)",
+  "sl_src": "pravilnik"
+ },
+ "I-39-2": {
+  "en": "level-crossing countdown marker, 2 stripes",
+  "en_src": "crop",
+  "id": 29,
+  "sl": "znak za približevanje železniškemu prehodu (2)",
+  "sl_src": "pravilnik"
+ },
+ "I-39-3": {
+  "en": "level-crossing countdown marker, 3 stripes",
+  "en_src": "crop",
+  "id": 30,
+  "sl": "znak za približevanje železniškemu prehodu (3)",
+  "sl_src": "pravilnik"
+ },
+ "I-4": {
+  "en": "Steep ascent",
+  "en_src": "wiki",
+  "id": 31,
+  "sl": "strma vzpetina",
+  "sl_src": "pravilnik"
+ },
+ "I-5": {
+  "en": "Road narrows",
+  "en_src": "wiki",
+  "id": 32,
+  "sl": "zoženje ceste",
+  "sl_src": "pravilnik"
+ },
+ "I-5.1": {
+  "en": "Road narrows, to the right",
+  "en_src": "wiki",
+  "id": 33,
+  "sl": "zoženje ceste z desne strani",
+  "sl_src": "pravilnik"
+ },
+ "I-5.2": {
+  "en": "Road narrows, to the left",
+  "en_src": "wiki",
+  "id": 34,
+  "sl": "zoženje ceste z leve strani",
+  "sl_src": "pravilnik"
+ },
+ "I-8": {
+  "en": "Uneven road",
+  "en_src": "wiki",
+  "id": 35,
+  "sl": "neravno vozišče",
+  "sl_src": "pravilnik"
+ },
+ "I-9": {
+  "en": "Dip",
+  "en_src": "wiki",
+  "id": 36,
+  "sl": "udrbina",
+  "sl_src": "pravilnik"
+ },
+ "II-1": {
+  "en": "Give way",
+  "en_src": "wiki",
+  "id": 37,
+  "sl": "križišče s prednostno cesto",
+  "sl_src": "pravilnik"
+ },
+ "II-10.1": {
+  "en": "no vehicles with trailer",
+  "en_src": "pravilnik/crop",
+  "id": 38,
+  "sl": "prepovedan promet za motorna vozila, ki vlečejo priklopno vozilo, razen lahkega ali bivalnega priklopnika",
+  "sl_src": "pravilnik"
+ },
+ "II-14": {
+  "en": "Road closed to cycles.",
+  "en_src": "wiki",
+  "id": 39,
+  "sl": "prepovedan promet za kolesa",
+  "sl_src": "pravilnik"
+ },
+ "II-17": {
+  "en": "Road closed to pedestrians.",
+  "en_src": "wiki",
+  "id": 40,
+  "sl": "prepovedan promet za pešce",
+  "sl_src": "pravilnik"
+ },
+ "II-18": {
+  "en": "Road closed for all motor vehicles.",
+  "en_src": "wiki",
+  "id": 41,
+  "sl": "prepovedan promet za vsa motorna vozila",
+  "sl_src": "pravilnik"
+ },
+ "II-19-4": {
+  "en": "No motor + animal-drawn vehicles",
+  "en_full": "[base II-19] Road closed to motor vehicles and animal-drawn vehicles.",
+  "en_src": "wiki:II-19",
+  "id": 42,
+  "sl": "prepovedan promet za vsa motorna vozila in vprežna vozila",
+  "sl_src": "pravilnik:II-19"
+ },
+ "II-2": {
+  "en": "Stop sign",
+  "en_src": "wiki",
+  "id": 43,
+  "sl": "Ustavi!",
+  "sl_src": "pravilnik"
+ },
+ "II-21": {
+  "en": "No vehicles over the height limit",
+  "en_full": "Road closed to all vehicles exceeding the maximum height.",
+  "en_src": "wiki",
+  "id": 44,
+  "sl": "prepovedan promet za vozila, pri katerih skupna višina presega določeno",
+  "sl_src": "pravilnik"
+ },
+ "II-22": {
+  "en": "No vehicles over the total mass limit",
+  "en_full": "Road closed to all vehicles exceeding the maximum weight.",
+  "en_src": "wiki",
+  "id": 45,
+  "sl": "prepovedan promet za vozila, pri katerih skupna masa presega določeno",
+  "sl_src": "pravilnik"
+ },
+ "II-23": {
+  "en": "No vehicles over the axle load limit",
+  "en_full": "Road closed to all vehicles exceeding the maximum permissible width per axle.",
+  "en_src": "wiki",
+  "id": 46,
+  "sl": "prepovedan promet za vozila z večjo osno obremenitvijo od določene",
+  "sl_src": "pravilnik"
+ },
+ "II-26": {
+  "en": "Left turn prohibited.",
+  "en_src": "wiki",
+  "id": 47,
+  "sl": "prepovedano zaviti na levo",
+  "sl_src": "pravilnik"
+ },
+ "II-26.1": {
+  "en": "Right turn prohibited.",
+  "en_src": "wiki",
+  "id": 48,
+  "sl": "prepovedano zaviti na desno",
+  "sl_src": "pravilnik",
+  "source": "pravilnik-2000(strict)"
+ },
+ "II-28": {
+  "en": "No overtaking",
+  "en_src": "wiki",
+  "id": 49,
+  "sl": "prepovedano prehitevanje vseh motornih vozil, razen enoslednih",
+  "sl_src": "pravilnik"
+ },
+ "II-3": {
+  "en": "No vehicles, except pedestrians",
+  "en_full": "Road closed to all vehicles, except pedestrians.",
+  "en_src": "wiki",
+  "id": 50,
+  "sl": "prepovedan promet v obeh smereh",
+  "sl_src": "pravilnik"
+ },
+ "II-30-10": {
+  "en": "speed limit 10",
+  "en_src": "pravilnik/crop",
+  "id": 51,
+  "sl": "omejitev hitrosti",
+  "sl_src": "pravilnik:II-30"
+ },
+ "II-30-30": {
+  "en": "speed limit 30",
+  "en_src": "pravilnik/crop",
+  "id": 52,
+  "sl": "omejitev hitrosti",
+  "sl_src": "pravilnik:II-30"
+ },
+ "II-30-40": {
+  "en": "speed limit 40",
+  "en_src": "pravilnik/crop",
+  "id": 53,
+  "sl": "omejitev hitrosti",
+  "sl_src": "pravilnik:II-30"
+ },
+ "II-30-50": {
+  "en": "speed limit 50",
+  "en_src": "pravilnik/crop",
+  "id": 54,
+  "sl": "omejitev hitrosti",
+  "sl_src": "pravilnik:II-30"
+ },
+ "II-30-60": {
+  "en": "speed limit 60",
+  "en_src": "pravilnik/crop",
+  "id": 55,
+  "sl": "omejitev hitrosti",
+  "sl_src": "pravilnik:II-30"
+ },
+ "II-30-70": {
+  "en": "speed limit 70",
+  "en_src": "pravilnik/crop",
+  "id": 56,
+  "sl": "omejitev hitrosti",
+  "sl_src": "pravilnik:II-30"
+ },
+ "II-32": {
+  "en": "Customs - passing without stopping forbidden",
+  "en_full": "Customs (passing without stopping first prohibited).",
+  "en_src": "wiki",
+  "id": 57,
+  "sl": "prepovedan prehod brez ustavljanja - carina",
+  "sl_src": "pravilnik"
+ },
+ "II-33": {
+  "en": "Give way to oncoming traffic.",
+  "en_src": "wiki",
+  "id": 58,
+  "sl": "daj prednost nasproti vozečim vozilom",
+  "sl_src": "pravilnik"
+ },
+ "II-34": {
+  "en": "No stopping or standing.",
+  "en_src": "wiki",
+  "id": 59,
+  "sl": "prepovedana ustavitev in parkiranje",
+  "sl_src": "pravilnik"
+ },
+ "II-35": {
+  "en": "No parking.",
+  "en_src": "wiki",
+  "id": 60,
+  "sl": "prepovedano parkiranje",
+  "sl_src": "pravilnik"
+ },
+ "II-39": {
+  "en": "Snow chains mandatory.",
+  "en_src": "wiki",
+  "id": 61,
+  "sl": "snežne verige",
+  "sl_src": "pravilnik"
+ },
+ "II-4": {
+  "en": "No entry.",
+  "en_src": "wiki",
+  "id": 62,
+  "sl": "prepovedan promet v eno smer",
+  "sl_src": "pravilnik"
+ },
+ "II-40": {
+  "en": "Cycles path.",
+  "en_src": "wiki",
+  "id": 63,
+  "sl": "kolesarska steza ali pot",
+  "sl_src": "pravilnik"
+ },
+ "II-41": {
+  "en": "Pedestrian path.",
+  "en_src": "wiki",
+  "id": 64,
+  "sl": "steza za pešce",
+  "sl_src": "pravilnik"
+ },
+ "II-42": {
+  "en": "Segregated path for pedestrians and bicycles.",
+  "en_src": "wiki",
+  "id": 65,
+  "sl": "steza za pešce in kolesarje",
+  "sl_src": "pravilnik"
+ },
+ "II-42.1": {
+  "en": "Segregated path for pedestrians and bicycles.",
+  "en_src": "wiki",
+  "id": 66,
+  "sl": "steza za pešce in kolesarje",
+  "sl_src": "pravilnik"
+ },
+ "II-43": {
+  "en": "Shared path for pedestrians and bicycles.",
+  "en_src": "wiki",
+  "id": 67,
+  "sl": "steza za mešani promet pešcev in kolesarjev",
+  "sl_src": "pravilnik"
+ },
+ "II-45": {
+  "en": "Proceed straight.",
+  "en_src": "wiki",
+  "id": 68,
+  "sl": "obvezna smer",
+  "sl_src": "pravilnik"
+ },
+ "II-45.1": {
+  "en": "Mandatory right (images; wiki says left)",
+  "en_full": "Mandatory direction right - the DFG images show a right arrow, the wiki label says left",
+  "en_src": "wiki",
+  "id": 69,
+  "sl": "obvezna smer",
+  "sl_src": "pravilnik"
+ },
+ "II-45.2": {
+  "en": "Mandatory left (images; wiki says right)",
+  "en_full": "Mandatory direction left - the DFG images show a left arrow, the wiki label says right",
+  "en_src": "wiki",
+  "id": 70,
+  "sl": "obvezna smer",
+  "sl_src": "pravilnik"
+ },
+ "II-46": {
+  "en": "Proceed straight or turn left.",
+  "en_src": "wiki",
+  "id": 71,
+  "sl": "II-45, II-45.1, II-45.2, II-45.3 in II- 45.4), ki označujejo smer, v kateri morajo voziti vozila; 9. znaki",
+  "sl_src": "pravilnik"
+ },
+ "II-46.1": {
+  "en": "Proceed straight or turn right.",
+  "en_src": "wiki",
+  "id": 72,
+  "sl": "dovoljene smeri",
+  "sl_src": "pravilnik"
+ },
+ "II-46.2": {
+  "en": "Turn left or right.",
+  "en_src": "wiki",
+  "id": 73,
+  "sl": "dovoljene smeri",
+  "sl_src": "pravilnik"
+ },
+ "II-47": {
+  "en": "Keep right.",
+  "en_src": "wiki",
+  "id": 74,
+  "sl": "obvezna vožnja mimo po desni strani",
+  "sl_src": "pravilnik",
+  "source": "pravilnik-2000(strict)"
+ },
+ "II-47.1": {
+  "en": "keep left",
+  "en_src": "pravilnik/crop",
+  "id": 75,
+  "sl": "obvezna vožnja mimo po levi strani",
+  "sl_src": "pravilnik"
+ },
+ "II-48": {
+  "en": "Roundabout mandatory.",
+  "en_src": "wiki",
+  "id": 76,
+  "sl": "krožni promet",
+  "sl_src": "pravilnik"
+ },
+ "II-6": {
+  "en": "Road closed to buses.",
+  "en_src": "wiki",
+  "id": 77,
+  "sl": "prepovedan promet za avtobuse",
+  "sl_src": "pravilnik"
+ },
+ "II-7": {
+  "en": "Road closed to trucks.",
+  "en_src": "wiki",
+  "id": 78,
+  "sl": "prepovedan promet za tovorna vozila",
+  "sl_src": "pravilnik"
+ },
+ "II-7.1": {
+  "en": "no goods vehicles over 3.5 t",
+  "en_src": "pravilnik/crop",
+  "id": 79,
+  "sl": "prepovedan promet za tovorna vozila, pri katerih največja dovoljena masa presega določeno",
+  "sl_src": "pravilnik"
+ },
+ "II-8": {
+  "en": "No trucks with dangerous water pollutants",
+  "en_full": "Road closed to trucks carrying dangerous water pollutants.",
+  "en_src": "wiki",
+  "id": 80,
+  "sl": "prepovedan promet za cisterne",
+  "sl_src": "pravilnik"
+ },
+ "III-1": {
+  "en": "Priority over oncoming traffic.",
+  "en_src": "wiki",
+  "id": 81,
+  "sl": "prednost pred vozili z nasprotne smeri",
+  "sl_src": "pravilnik"
+ },
+ "III-10": {
+  "en": "Start of motorway.",
+  "en_src": "wiki",
+  "id": 82,
+  "sl": "avtocesta",
+  "sl_src": "pravilnik"
+ },
+ "III-105": {
+  "en": "road-section marker (stacionaža)",
+  "en_src": "crop",
+  "id": 83,
+  "sl": "stacionaža odseka ceste",
+  "sl_src": "pravilnik+crop"
+ },
+ "III-105.1": {
+  "en": "road-section marker (stacionaža)",
+  "en_src": "crop",
+  "id": 84,
+  "sl": "stacionaža odseka ceste (var.)",
+  "sl_src": "pravilnik"
+ },
+ "III-105.3": {
+  "en": "road-section marker at municipality border",
+  "en_src": "crop",
+  "id": 85,
+  "sl": "stacionaža odseka ceste na meji občine",
+  "sl_src": "pravilnik"
+ },
+ "III-107-1": {
+  "en": "deflector board with arrows",
+  "en_src": "crop",
+  "id": 86,
+  "sl": "tabla za usmerjanje",
+  "sl_src": "pravilnik"
+ },
+ "III-107-2": {
+  "en": "deflector board with arrows",
+  "en_src": "crop",
+  "id": 87,
+  "sl": "tabla za usmerjanje",
+  "sl_src": "pravilnik"
+ },
+ "III-107.1-1": {
+  "en": "deflector board, two arrows",
+  "en_src": "crop",
+  "id": 88,
+  "sl": "tabla za usmerjanje",
+  "sl_src": "pravilnik"
+ },
+ "III-107.1-2": {
+  "en": "deflector board, two arrows",
+  "en_src": "crop",
+  "id": 89,
+  "sl": "tabla za usmerjanje",
+  "sl_src": "pravilnik"
+ },
+ "III-107.2-1": {
+  "en": "wide deflector board",
+  "en_src": "crop",
+  "id": 90,
+  "sl": "tabla za usmerjanje (150x50)",
+  "sl_src": "pravilnik"
+ },
+ "III-107.2-2": {
+  "en": "wide deflector board",
+  "en_src": "crop",
+  "id": 91,
+  "sl": "tabla za usmerjanje (150x50)",
+  "sl_src": "pravilnik"
+ },
+ "III-112": {
+  "en": "lane closed ahead (yellow panel)",
+  "en_src": "pravilnik/crop",
+  "id": 92,
+  "sl": "zapiranje prometnega pasu",
+  "sl_src": "pravilnik"
+ },
+ "III-113": {
+  "en": "advance lane closure notice (yellow panel)",
+  "en_src": "pravilnik/crop",
+  "id": 93,
+  "sl": "predznak za zapiranje prometnega pasu",
+  "sl_src": "pravilnik"
+ },
+ "III-12": {
+  "en": "Start of expressway (old sign)",
+  "en_src": "wiki",
+  "id": 94,
+  "sl": "cesta, rezervirana za motorna vozila",
+  "sl_src": "pravilnik"
+ },
+ "III-120": {
+  "en": "school crossing panel (SOLA)",
+  "en_src": "crop",
+  "id": 95,
+  "sl": "tabla ŠOLA",
+  "sl_src": "pravilnik"
+ },
+ "III-120-1": {
+  "en": "school route fluorescent panel",
+  "en_src": "crop",
+  "id": 96,
+  "sl": "tabla šolska pot",
+  "sl_src": "pravilnik"
+ },
+ "III-120.1": {
+  "en": "school crossing panel (SOLA, variant)",
+  "en_src": "crop",
+  "id": 97,
+  "sl": "tabla ŠOLA (var.)",
+  "sl_src": "pravilnik"
+ },
+ "III-123": {
+  "en": "automatic speed enforcement",
+  "en_src": "pravilnik/crop",
+  "id": 98,
+  "sl": "samodejno merjenje hitrosti",
+  "sl_src": "pravilnik"
+ },
+ "III-124": {
+  "en": "emergency-services route",
+  "en_src": "pravilnik/crop",
+  "id": 99,
+  "sl": "intervencijska pot",
+  "sl_src": "pravilnik+crop"
+ },
+ "III-14": {
+  "en": "Settlement.",
+  "en_src": "wiki",
+  "id": 100,
+  "sl": "prepovedano dajanje zvočnih znakov",
+  "sl_src": "pravilnik"
+ },
+ "III-14.1": {
+  "en": "settlement sign (variant)",
+  "en_src": "pravilnik/crop",
+  "id": 101,
+  "sl": "konec naselja",
+  "sl_src": "pravilnik"
+ },
+ "III-15": {
+  "en": "End of settlement.",
+  "en_src": "wiki",
+  "id": 102,
+  "sl": "konec naselja",
+  "sl_src": "pravilnik"
+ },
+ "III-16": {
+  "en": "End of no overtaking.",
+  "en_src": "wiki",
+  "id": 103,
+  "sl": "prenehanje prepovedi prehitevanja vseh motornih vozil, razen enoslednih",
+  "sl_src": "pravilnik"
+ },
+ "III-18-40": {
+  "en": "end of speed limit 40",
+  "en_src": "pravilnik/crop",
+  "id": 104,
+  "sl": "prenehanje omejitve hitrosti",
+  "sl_src": "pravilnik:III-18"
+ },
+ "III-18-50": {
+  "en": "end of speed limit 50",
+  "en_src": "pravilnik/crop",
+  "id": 105,
+  "sl": "prenehanje omejitve hitrosti",
+  "sl_src": "pravilnik:III-18"
+ },
+ "III-18-60": {
+  "en": "end of speed limit 60",
+  "en_src": "pravilnik/crop",
+  "id": 106,
+  "sl": "prenehanje omejitve hitrosti",
+  "sl_src": "pravilnik:III-18"
+ },
+ "III-18-70": {
+  "en": "end of speed limit 70",
+  "en_src": "pravilnik/crop",
+  "id": 107,
+  "sl": "prenehanje omejitve hitrosti",
+  "sl_src": "pravilnik:III-18"
+ },
+ "III-2": {
+  "en": "One-way traffic.",
+  "en_src": "wiki",
+  "id": 108,
+  "sl": "enosmerna cesta",
+  "sl_src": "pravilnik"
+ },
+ "III-202-5": {
+  "en": "fluorescent 'dangerous road section' panel",
+  "en_src": "crop",
+  "id": 109,
+  "sl": "fluorescentna tabla nevaren cestni odsek",
+  "sl_src": "pravilnik"
+ },
+ "III-203-2": {
+  "en": "EU / state border panel",
+  "en_src": "crop",
+  "id": 110,
+  "sl": "tabla meja EU / države",
+  "sl_src": "pravilnik"
+ },
+ "III-206-1": {
+  "en": "fluorescent 'watch out for cyclists' panel",
+  "en_src": "crop",
+  "id": 111,
+  "sl": "fluorescentna tabla pozor kolesarji",
+  "sl_src": "pravilnik"
+ },
+ "III-21": {
+  "en": "End of all prohibitions.",
+  "en_src": "wiki",
+  "id": 112,
+  "sl": "prenehanje vseh prepovedi in omejitev",
+  "sl_src": "pravilnik"
+ },
+ "III-23": {
+  "en": "End of bike path.",
+  "en_src": "wiki",
+  "id": 113,
+  "sl": "konec kolesarske steze ali poti",
+  "sl_src": "pravilnik"
+ },
+ "III-25": {
+  "en": "End of path for pedestrians and cyclists",
+  "en_full": "End of segregated path for pedestrians and bicycles.",
+  "en_src": "wiki",
+  "id": 114,
+  "sl": "konec steze za pešce in kolesarje",
+  "sl_src": "pravilnik"
+ },
+ "III-25.1": {
+  "en": "End of mixed path for pedestrians + cyclists",
+  "en_full": "End of segregated path for pedestrians and bicycles.",
+  "en_src": "wiki",
+  "id": 115,
+  "sl": "konec steze za mešani promet pešcev in kolesarjev",
+  "sl_src": "pravilnik"
+ },
+ "III-27": {
+  "en": "No parking zone.",
+  "en_src": "wiki",
+  "id": 116,
+  "sl": "območje kratkotrajnega parkiranja",
+  "sl_src": "pravilnik"
+ },
+ "III-29-30": {
+  "en": "Maximum speed limit zone",
+  "en_full": "[base III-29] Maximum speed limit zone (40 km/h).",
+  "en_src": "wiki:III-29",
+  "id": 117,
+  "sl": "območje omejene hitrosti",
+  "sl_src": "pravilnik:III-29"
+ },
+ "III-29-40": {
+  "en": "Maximum speed limit zone",
+  "en_full": "[base III-29] Maximum speed limit zone (40 km/h).",
+  "en_src": "wiki:III-29",
+  "id": 118,
+  "sl": "območje omejene hitrosti",
+  "sl_src": "pravilnik:III-29"
+ },
+ "III-3": {
+  "en": "Priority road.",
+  "en_src": "wiki",
+  "id": 119,
+  "sl": "prednostna cesta",
+  "sl_src": "pravilnik",
+  "source": "pravilnik-2000(strict)"
+ },
+ "III-30-30": {
+  "en": "End of maximum speed limit zone",
+  "en_full": "[base III-30] End of maximum speed limit zone (40 km/h).",
+  "en_src": "wiki:III-30",
+  "id": 120,
+  "sl": "konec območja omejene hitrosti",
+  "sl_src": "pravilnik:III-30"
+ },
+ "III-33": {
+  "en": "Residential zone.",
+  "en_src": "wiki",
+  "id": 121,
+  "sl": "konec območja za pešce",
+  "sl_src": "pravilnik"
+ },
+ "III-34": {
+  "en": "End of residential zone.",
+  "en_src": "wiki",
+  "id": 122,
+  "sl": "konec območja umirjenega prometa",
+  "sl_src": "pravilnik"
+ },
+ "III-35": {
+  "en": "Parking.",
+  "en_src": "wiki",
+  "id": 123,
+  "sl": "parkirni prostor",
+  "sl_src": "pravilnik"
+ },
+ "III-37": {
+  "en": "Metered parking.",
+  "en_src": "wiki",
+  "id": 124,
+  "sl": "časovno omejeno parkiranje",
+  "sl_src": "pravilnik"
+ },
+ "III-39": {
+  "en": "First aid post",
+  "en_src": "wiki",
+  "id": 125,
+  "sl": "postaja za prvo pomoč",
+  "sl_src": "pravilnik"
+ },
+ "III-40": {
+  "en": "Vehicle repair shop.",
+  "en_src": "wiki",
+  "id": 126,
+  "sl": "delavnica za popravilo vozil",
+  "sl_src": "pravilnik"
+ },
+ "III-42": {
+  "en": "advance camping/caravan notice",
+  "en_src": "pravilnik/crop",
+  "id": 127,
+  "sl": "postaja za bivalna vozila",
+  "sl_src": "pravilnik",
+  "source": "pravilnik-2000(strict)"
+ },
+ "III-43": {
+  "en": "Petrol station.",
+  "en_src": "wiki",
+  "id": 128,
+  "sl": "bencinska črpalka",
+  "sl_src": "pravilnik"
+ },
+ "III-45": {
+  "en": "Restaurant.",
+  "en_src": "wiki",
+  "id": 129,
+  "sl": "restavracija",
+  "sl_src": "pravilnik"
+ },
+ "III-46": {
+  "en": "Bar.",
+  "en_src": "wiki",
+  "id": 130,
+  "sl": "bar",
+  "sl_src": "pravilnik"
+ },
+ "III-47": {
+  "en": "Picnic area.",
+  "en_src": "wiki",
+  "id": 131,
+  "sl": "urejen prostor za izletnike",
+  "sl_src": "pravilnik"
+ },
+ "III-5": {
+  "en": "cycle crossing",
+  "en_src": "pravilnik/crop",
+  "id": 132,
+  "sl": "prehod za kolesarje",
+  "sl_src": "pravilnik"
+ },
+ "III-50": {
+  "en": "Camping and caravan site.",
+  "en_src": "wiki",
+  "id": 133,
+  "sl": "taborišče",
+  "sl_src": "pravilnik"
+ },
+ "III-54": {
+  "en": "Bus stop.",
+  "en_src": "wiki",
+  "id": 134,
+  "sl": "avtobusno postajališče",
+  "sl_src": "pravilnik"
+ },
+ "III-59": {
+  "en": "information point",
+  "en_src": "pravilnik/crop",
+  "id": 135,
+  "sl": "informacija",
+  "sl_src": "pravilnik"
+ },
+ "III-6": {
+  "en": "Pedestrian crossing.",
+  "en_src": "wiki",
+  "id": 136,
+  "sl": "prehod za pešce",
+  "sl_src": "pravilnik"
+ },
+ "III-64": {
+  "en": "Hairpin bend number.",
+  "en_src": "wiki",
+  "id": 137,
+  "sl": "številka serpentine",
+  "sl_src": "pravilnik",
+  "source": "pravilnik-2000(strict)"
+ },
+ "III-68": {
+  "en": "River name.",
+  "en_src": "wiki",
+  "id": 138,
+  "sl": "ime vodotoka",
+  "sl_src": "pravilnik",
+  "source": "pravilnik-2000(strict)"
+ },
+ "III-74": {
+  "en": "Radio station information",
+  "en_src": "wiki",
+  "id": 139,
+  "sl": "radio",
+  "sl_src": "pravilnik"
+ },
+ "III-77": {
+  "en": "Water protection zone.",
+  "en_src": "wiki",
+  "id": 140,
+  "sl": "vodovarstveno področje",
+  "sl_src": "pravilnik"
+ },
+ "III-78": {
+  "en": "Bike route",
+  "en_src": "wiki",
+  "id": 141,
+  "sl": "kolesarska povezava",
+  "sl_src": "pravilnik"
+ },
+ "III-8-1": {
+  "en": "[base III-8] Dead end road.",
+  "en_src": "wiki:III-8",
+  "id": 142,
+  "sl": "slepa cesta",
+  "sl_src": "pravilnik:III-8"
+ },
+ "III-84": {
+  "en": "advance crossroads sign",
+  "en_src": "pravilnik/crop",
+  "id": 143,
+  "sl": "predkrižiščna tabla",
+  "sl_src": "pravilnik"
+ },
+ "III-84-1": {
+  "en": "advance crossroads sign (variant)",
+  "en_src": "pravilnik/crop",
+  "id": 144,
+  "sl": "predkrižiščna tabla",
+  "sl_src": "pravilnik:III-84"
+ },
+ "III-85-2": {
+  "en": "[base III-85] Lane movement",
+  "en_src": "wiki:III-85",
+  "id": 145,
+  "sl": "razvrščanje vozil",
+  "sl_src": "pravilnik:III-85"
+ },
+ "III-85-3": {
+  "en": "[base III-85] Lane movement",
+  "en_src": "wiki:III-85",
+  "id": 146,
+  "sl": "razvrščanje vozil",
+  "sl_src": "pravilnik:III-85"
+ },
+ "III-85.1": {
+  "en": "lane/detour direction panel",
+  "en_src": "pravilnik/crop",
+  "id": 147,
+  "sl": "razvrščanje vozil z imeni krajev",
+  "sl_src": "pravilnik"
+ },
+ "III-86-1": {
+  "en": "direction sign",
+  "en_src": "pravilnik/crop",
+  "id": 148,
+  "sl": "kažipot",
+  "sl_src": "pravilnik:III-86"
+ },
+ "III-86-2": {
+  "en": "direction sign (variant)",
+  "en_src": "pravilnik/crop",
+  "id": 149,
+  "sl": "kažipot",
+  "sl_src": "pravilnik:III-86"
+ },
+ "III-87": {
+  "en": "direction sign plate",
+  "en_src": "pravilnik/crop",
+  "id": 150,
+  "sl": "kažipotna tabla",
+  "sl_src": "pravilnik"
+ },
+ "III-90": {
+  "en": "gantry direction sign",
+  "en_src": "pravilnik/crop",
+  "id": 151,
+  "sl": "kažipot nad voziščem",
+  "sl_src": "pravilnik"
+ },
+ "III-90.1": {
+  "en": "gantry direction sign (variant)",
+  "en_src": "pravilnik/crop",
+  "id": 152,
+  "sl": "kažipot nad voziščem",
+  "sl_src": "pravilnik"
+ },
+ "III-90.2": {
+  "en": "gantry direction sign",
+  "en_src": "crop",
+  "id": 153,
+  "sl": "kažipot nad voziščem",
+  "sl_src": "pravilnik"
+ },
+ "III-91": {
+  "en": "lane assignment sign over the carriageway",
+  "en_src": "pravilnik/crop",
+  "id": 154,
+  "sl": "kažipot za razvrščanje nad prometnimi pasovi",
+  "sl_src": "pravilnik"
+ },
+ "IV-1": {
+  "en": "distance panel",
+  "en_src": "crop",
+  "id": 155,
+  "sl": "dopolnilna tabla z razdaljo",
+  "sl_src": "pravilnik"
+ },
+ "IV-1.1": {
+  "en": "Stop sign ahead after the distance shown.",
+  "en_src": "wiki",
+  "id": 156,
+  "sl": "ki označuje razdaljo do mesta, na katerem stoji znak II-2 (Ustavi!), pri katerem mora voznik v vsakem primeru ustaviti vozilo",
+  "sl_src": "pravilnik"
+ },
+ "IV-10": {
+  "en": "Disabled parking.",
+  "en_src": "wiki",
+  "id": 157,
+  "sl": "ki označuje mesto, na katerem je parkiranje rezervirano za vozila invalidov",
+  "sl_src": "pravilnik"
+ },
+ "IV-11": {
+  "en": "Tow-away zone.",
+  "en_src": "wiki",
+  "id": 158,
+  "sl": "odvlek vozila / zasebno zemljišče",
+  "sl_src": "pravilnik+crop"
+ },
+ "IV-12": {
+  "en": "Above sign valid during rainy weather.",
+  "en_src": "wiki",
+  "id": 159,
+  "sl": "ob dežju",
+  "sl_src": "pravilnik+crop"
+ },
+ "IV-12.1": {
+  "en": "Above sign valid during snowy weather.",
+  "en_src": "wiki",
+  "id": 160,
+  "sl": "ob sneženju",
+  "sl_src": "pravilnik+crop"
+ },
+ "IV-13-1": {
+  "en": "intersection layout panel",
+  "en_src": "crop",
+  "id": 161,
+  "sl": "table za označitev oblike križišča",
+  "sl_src": "pravilnik"
+ },
+ "IV-13-2": {
+  "en": "intersection layout panel",
+  "en_src": "crop",
+  "id": 162,
+  "sl": "table za označitev oblike križišča",
+  "sl_src": "pravilnik"
+ },
+ "IV-13-3": {
+  "en": "intersection layout panel",
+  "en_src": "crop",
+  "id": 163,
+  "sl": "table za označitev oblike križišča",
+  "sl_src": "pravilnik"
+ },
+ "IV-13-4": {
+  "en": "intersection layout panel",
+  "en_src": "crop",
+  "id": 164,
+  "sl": "table za označitev oblike križišča",
+  "sl_src": "pravilnik"
+ },
+ "IV-13-5": {
+  "en": "intersection layout panel",
+  "en_src": "crop",
+  "id": 165,
+  "sl": "table za označitev oblike križišča",
+  "sl_src": "pravilnik"
+ },
+ "IV-13-6": {
+  "en": "intersection layout panel",
+  "en_src": "crop",
+  "id": 166,
+  "sl": "table za označitev oblike križišča",
+  "sl_src": "pravilnik"
+ },
+ "IV-13.1-2": {
+  "en": "intersection layout panel",
+  "en_src": "pravilnik/crop",
+  "id": 167,
+  "sl": "ob sneženju",
+  "sl_src": "pravilnik:IV-13.1"
+ },
+ "IV-13.1-3": {
+  "en": "intersection layout panel",
+  "en_src": "pravilnik/crop",
+  "id": 168,
+  "sl": "ob sneženju",
+  "sl_src": "pravilnik:IV-13.1"
+ },
+ "IV-13.1-4": {
+  "en": "intersection layout panel",
+  "en_src": "pravilnik/crop",
+  "id": 169,
+  "sl": "ob sneženju",
+  "sl_src": "pravilnik:IV-13.1"
+ },
+ "IV-16": {
+  "en": "rut depth panel (kolesnice)",
+  "en_src": "crop",
+  "id": 170,
+  "sl": "dopolnilna tabla kolesnice",
+  "sl_src": "pravilnik"
+ },
+ "IV-17": {
+  "en": "two-way traffic panel",
+  "en_src": "crop",
+  "id": 171,
+  "sl": "dopolnilna tabla dvosmerni promet",
+  "sl_src": "pravilnik"
+ },
+ "IV-18": {
+  "en": "children panel",
+  "en_src": "crop",
+  "id": 172,
+  "sl": "dopolnilna tabla otroci",
+  "sl_src": "pravilnik"
+ },
+ "IV-2": {
+  "en": "length of section panel",
+  "en_src": "crop",
+  "id": 173,
+  "sl": "dopolnilna tabla z dolžino odseka",
+  "sl_src": "pravilnik"
+ },
+ "IV-20-1": {
+  "en": "toll / vignette panel",
+  "en_src": "crop",
+  "id": 174,
+  "sl": "dopolnilna tabla vinjeta/cestnina",
+  "sl_src": "pravilnik"
+ },
+ "IV-3-1": {
+  "en": "distance panel",
+  "en_src": "pravilnik/crop",
+  "id": 175,
+  "sl": "ki označuje razdaljo med znakom, ob katerem je dopolnilna tabla, in objektom, prostorom ali delom ceste, na katerega se nanaša obvestilo",
+  "sl_src": "pravilnik:IV-3"
+ },
+ "IV-3-2": {
+  "en": "distance panel",
+  "en_src": "pravilnik/crop",
+  "id": 176,
+  "sl": "ki označuje razdaljo med znakom, ob katerem je dopolnilna tabla, in objektom, prostorom ali delom ceste, na katerega se nanaša obvestilo",
+  "sl_src": "pravilnik:IV-3"
+ },
+ "IV-3-4": {
+  "en": "distance panel",
+  "en_src": "pravilnik/crop",
+  "id": 177,
+  "sl": "ki označuje razdaljo med znakom, ob katerem je dopolnilna tabla, in objektom, prostorom ali delom ceste, na katerega se nanaša obvestilo",
+  "sl_src": "pravilnik:IV-3"
+ },
+ "IV-3-5": {
+  "en": "distance panel",
+  "en_src": "pravilnik/crop",
+  "id": 178,
+  "sl": "ki označuje razdaljo med znakom, ob katerem je dopolnilna tabla, in objektom, prostorom ali delom ceste, na katerega se nanaša obvestilo",
+  "sl_src": "pravilnik:IV-3"
+ },
+ "IV-5": {
+  "en": "free-text exemption panel",
+  "en_src": "pravilnik/crop",
+  "id": 179,
+  "sl": "ki vsebuje natančnejše pojasnilo znaka z besedami ali kako drugače, če to ni jasno določeno s simbolom znaka",
+  "sl_src": "pravilnik"
+ },
+ "IV-6": {
+  "en": "snow chains panel",
+  "en_src": "pravilnik/crop",
+  "id": 180,
+  "sl": "snežne verige ali zimske gume",
+  "sl_src": "pravilnik"
+ },
+ "VI-2.1": {
+  "en": "chevron diversion panel",
+  "en_src": "crop",
+  "id": 181,
+  "sl": "tabla usmerjevalne zapore",
+  "sl_src": "pravilnik"
+ },
+ "VI-3-1": {
+  "en": "vertical closure panel",
+  "en_src": "crop",
+  "id": 182,
+  "sl": "tabla pokončne zapore",
+  "sl_src": "pravilnik"
+ },
+ "VI-3-2": {
+  "en": "vertical closure panel",
+  "en_src": "crop",
+  "id": 183,
+  "sl": "tabla pokončne zapore",
+  "sl_src": "pravilnik"
+ },
+ "VI-3.1-1": {
+  "en": "vertical closure panel (mirrored)",
+  "en_src": "crop",
+  "id": 184,
+  "sl": "tabla pokončne zapore (zrcalna)",
+  "sl_src": "pravilnik"
+ },
+ "VI-3.1-2": {
+  "en": "vertical closure panel (mirrored)",
+  "en_src": "crop",
+  "id": 185,
+  "sl": "tabla pokončne zapore (zrcalna)",
+  "sl_src": "pravilnik"
+ },
+ "VI-8": {
+  "en": "traffic island marker (yellow/black)",
+  "en_src": "crop",
+  "id": 186,
+  "sl": "znak za označitev prometnega otoka",
+  "sl_src": "pravilnik"
+ },
+ "VII-4": {
+  "en": "brown tourist blade",
+  "en_src": "crop",
+  "id": 187,
+  "sl": "lamela za naravno znamenitost ali objekt v naselju",
+  "sl_src": "pravilnik"
+ },
+ "VII-4-1": {
+  "en": "brown tourist blade",
+  "en_src": "crop",
+  "id": 188,
+  "sl": "lamela za naravno znamenitost",
+  "sl_src": "pravilnik"
+ },
+ "VII-4-2": {
+  "en": "brown tourist blade",
+  "en_src": "crop",
+  "id": 189,
+  "sl": "lamela za objekt v naselju",
+  "sl_src": "pravilnik"
+ },
+ "VII-4.1-1": {
+  "en": "brown cultural monument blade",
+  "en_src": "crop",
+  "id": 190,
+  "sl": "lamela za kulturni spomenik",
+  "sl_src": "pravilnik"
+ },
+ "VII-4.3": {
+  "en": "brown facilities blade",
+  "en_src": "crop",
+  "id": 191,
+  "sl": "lamela za pomembnejše dejavnosti",
+  "sl_src": "pravilnik"
+ },
+ "VII-4.3-1": {
+  "en": "brown facilities blade",
+  "en_src": "crop",
+  "id": 192,
+  "sl": "lamela za pomembnejše dejavnosti",
+  "sl_src": "pravilnik"
+ },
+ "VII-4.3-2": {
+  "en": "brown facilities blade",
+  "en_src": "crop",
+  "id": 193,
+  "sl": "lamela za pomembnejše dejavnosti",
+  "sl_src": "pravilnik"
+ },
+ "VII-4.4-1": {
+  "en": "brown business blade",
+  "en_src": "crop",
+  "id": 194,
+  "sl": "lamela za gostinsko in drugo ponudbo",
+  "sl_src": "pravilnik"
+ },
+ "VII-4.4-2": {
+  "en": "brown business blade",
+  "en_src": "crop",
+  "id": 195,
+  "sl": "lamela za gostinsko in drugo ponudbo",
+  "sl_src": "pravilnik"
+ },
+ "X-1.1": {
+  "en": "road traffic mirror",
+  "en_src": "crop",
+  "id": 196,
+  "sl": "prometno ogledalo",
+  "sl_src": "pravilnik"
+ },
+ "X-1.2": {
+  "en": "road traffic mirror",
+  "en_src": "crop",
+  "id": 197,
+  "sl": "prometno ogledalo",
+  "sl_src": "pravilnik"
+ },
+ "X-4": {
+  "en": "give-way triangle with two flashing beacons",
+  "en_src": "crop",
+  "id": 198,
+  "sl": "trikotnik z utripajočima lučema",
+  "sl_src": "pravilnik"
+ },
+ "X-6-3": {
+  "en": "speed-feedback variable message sign",
+  "en_src": "crop",
+  "id": 199,
+  "sl": "spremenljiv znak hitrosti (VAUSI)",
+  "sl_src": "pravilnik"
+ }
+}
