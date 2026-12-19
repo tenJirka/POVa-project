@@ -64,18 +64,24 @@ def resume_plan(run: Path, args) -> str:
             f"--resume: {last} already reached epoch {done}/{epochs}. Pass a "
             "larger budget with --more-epochs N, or use a new --name.")
 
+    # Ultralytics restores fliplr from the checkpoint even with a CLI override.
+    if saved.get("fliplr") != 0.0:
+        ck["train_args"]["fliplr"] = 0.0
+        print("resume: disabling horizontal flips for directional signs")
     if args.more_epochs:
-        import torch
         epochs += args.more_epochs
         ck["train_args"]["epochs"] = epochs
-        tmp = last.with_suffix(".pt.tmp")
-        torch.save(ck, tmp)          # tmp + rename: never leave a half-written ckpt
-        os.replace(tmp, last)
         print(f"resume: epoch budget {epochs - args.more_epochs} -> {epochs} "
               "(the cosine LR horizon stretches over the new budget)")
     elif args.epochs != epochs:
         print(f"note: --epochs {args.epochs} is ignored on resume; the run's "
               f"budget ({epochs}) is stored in last.pt. Use --more-epochs.")
+
+    if ck["train_args"] != saved:
+        import torch
+        tmp = last.with_suffix(".pt.tmp")
+        torch.save(ck, tmp)
+        os.replace(tmp, last)
 
     # ultralytics takes the precision from the checkpoint, so make --amp say
     # what the run will really use instead of what was typed
@@ -177,6 +183,7 @@ def main() -> int:
         seed=args.seed,
         amp=precision.ultralytics_amp(args.amp),
         deterministic=True,
+        fliplr=0.0,
         exist_ok=True,
         resume=resume,
     )
