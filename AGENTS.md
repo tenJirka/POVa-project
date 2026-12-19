@@ -13,6 +13,13 @@ ResNet/ViT classifier, evaluated on the DFG benchmark.
 
 ## Layout
     POVa-Proposal.pdf               project proposal (PDF)
+    pova/                           code: common/ (union label space, COCO
+                                    converters), online/ (YOLO-only pipeline),
+                                    offline/ (YOLO boxes + ViT classes),
+                                    eval/ (COCO scoring with class equivalence)
+    scripts/                        check_union.py, make_clip.py, smoke.sh
+    requirements.txt                pip deps (.venv --system-site-packages;
+                                    torch/ROCm stay SYSTEM, see constraints.txt)
     datasets/README.md              full dataset documentation – read it first
     datasets/school-data/           our corpus, YOLO: 54 895 imgs, 116 521 boxes, 365 classes
     datasets/DFG/                   Slovenian benchmark: 16 264 imgs, 200 classes, COCO jsons
@@ -34,10 +41,30 @@ ResNet/ViT classifier, evaluated on the DFG benchmark.
   only, via `merge_into` / `label_space.json`). A class with no twin is dropped
   from the score, never mapped to the nearest look-alike.
 - Datasets are read-only inputs; derived artifacts live under `datasets/` (ignored).
+- school-data's ~76 745 unannotated visible signs are INTENTIONAL NEGATIVES: the
+  annotator excluded signs a human cannot recognise, so the model must not
+  detect them either. Train the corpus exactly as delivered, in ONE pass. Never
+  mask / inpaint / mine those regions and never reintroduce the old recovery
+  pipeline (it existed for a while; see git history around `dd2274d`). The
+  annotator's `.excluded.txt` never left their machine and is not needed. A
+  detection of an unannotated sign in school test data is a CORRECT false
+  positive -- leave it in the score.
+- DFG `aug/train.json` has 366 degenerate boxes (w/h = -1, upstream bug). The
+  converter clamps boxes to the image rect and drops them: train counts are
+  40 640 in the JSON but 40 274 usable. `default/test.json` has none -- scoring
+  is untouched. Ultralytics otherwise silences WHOLE images (359 went negative).
+- Precision is pinned per stage in `pova/common/precision.py`, never inherited
+  from a library default: YOLO `--amp fp16` (conv fwd+bwd 32.5 vs 26.5 TF bf16
+  on gfx1201), ViT `--amp bf16` (matmul +2-6%, no GradScaler), scoring **fp32**
+  (reported mAP must not depend on autocast). Re-measure with
+  `scripts/precision_bench.py` after a ROCm/torch/driver upgrade -- RDNA4 bf16
+  conv kernels changed once already. Each run writes `precision.json`.
 
 ## Commands
-    yolo detect train data=datasets/school-data/dataset_by_source/dataset.yaml \
-        model=yolov8m.pt imgsz=1280                     # dashcam frames are 3840×2160
+    bash scripts/smoke.sh                       # end-to-end smoke, CPU-only, ~5 min
+    .venv/bin/python -m pova.common.union_dataset && .venv/bin/python scripts/check_union.py --full
+    # training always goes through the union dataset, never a single corpus yaml:
+    .venv/bin/python -m pova.online.train --name union11s   # yolo11s, imgsz=1280, batch=-1
     cd datasets/GTSDB && python3 download_gtsdb.py --verify-only
     cd datasets/mapping && python3 build_class_mapping.py && python3 make_review_pdf.py
 

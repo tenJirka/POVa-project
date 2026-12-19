@@ -225,6 +225,11 @@ tempCodeRunnerFile.py
 # PyPI configuration file
 .pypirc
 
+# POVa: training outputs and downloaded weights
+runs/
+clips/
+*.pt
+
 # Marimo
 marimo/_static/
 marimo/_lsp/
