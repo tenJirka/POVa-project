@@ -11,7 +11,7 @@ JSONL per detection carries BOTH classifications (ablation for the report):
     {"frame": 40, "track_id": 7, "yolo_cls": "P2", "vit_cls": "P4",
      "conf": 0.91, "box": [...], "votes_top3": [["P4", 12.4], ...]}
 
-    .venv/bin/python -m pova.offline.run_video --detector runs/union11l/weights/best.pt \
+    .venv/bin/python -m pova.offline.run_video --detector runs/union11s/weights/best.pt \
         --vit runs/vit/vitb16/best.pt --video clips/drive.mp4
 """
 from __future__ import annotations

@@ -10,7 +10,7 @@ A track_id = one sign appearance; forward-facing dashcam footage almost never
 re-shows a sign after it left the frame, which makes this the practical
 notion of "identity" (see the plan).
 
-    .venv/bin/python -m pova.online.run_video --weights runs/union11l/weights/best.pt \
+    .venv/bin/python -m pova.online.run_video --weights runs/union11s/weights/best.pt \
         --video clips/drive.mp4 --imgsz 1280
 """
 from __future__ import annotations

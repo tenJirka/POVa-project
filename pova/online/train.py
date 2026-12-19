@@ -3,7 +3,7 @@
 One detector for everything (Czech school-data + DFG + GTSDB merged in the
 union label space, see pova/common/union_dataset.py).
 
-    .venv/bin/python -m pova.online.train --name union11l            # full run
+    .venv/bin/python -m pova.online.train --name union11s_pass1      # pass 1
     .venv/bin/python -m pova.online.train --smoke                    # tiny CI
 """
 from __future__ import annotations
@@ -13,20 +13,22 @@ import argparse
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[1])
-    p.add_argument("--weights", default="yolo11l.pt",
-                   help="pretrained checkpoint (yolo11l recommended; yolo11m "
-                        "is the fallback if 16GB gets tight at imgsz=1280)")
+    p.add_argument("--weights", default="yolo11s.pt",
+                   help="pretrained checkpoint; yolo11s fits the 16GB card at "
+                        "imgsz=1280 with batch ~32 (~10 min/epoch). yolo11m "
+                        "~22 min/epoch, yolo11l ~40 min/epoch -- l only pays "
+                        "off for the final run if you have days to spare")
     p.add_argument("--data", default="datasets/union/dataset.yaml")
-    p.add_argument("--name", default="union11l")
+    p.add_argument("--name", default="union11s")
     p.add_argument("--project", default="runs", help="all training outputs go here")
     p.add_argument("--imgsz", type=int, default=1280,
                    help="dashcam frames are 3840x2160 -- do not go lower "
                         "(signs are ~40-120px at 1280)")
-    p.add_argument("--epochs", type=int, default=120)
+    p.add_argument("--epochs", type=int, default=80)
     p.add_argument("--batch", type=int, default=-1,
                    help="-1 = ultralytics auto-chooses the largest batch that "
                         "fits the GPU on the day you run it")
-    p.add_argument("--patience", type=int, default=50, help="early stopping")
+    p.add_argument("--patience", type=int, default=25, help="early stopping")
     p.add_argument("--device", default="0")
     p.add_argument("--workers", type=int, default=12)
     p.add_argument("--cache", default="", choices=["", "ram", "disk"])

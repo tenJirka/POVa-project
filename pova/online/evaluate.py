@@ -7,7 +7,7 @@
            crosswalk (equivalence scoring, pova/eval/coco_equiv.py)
   GTSDB  : official test (299 images, 359 boxes), same equivalence scoring
 
-    .venv/bin/python -m pova.online.evaluate --weights runs/union11l/weights/best.pt
+    .venv/bin/python -m pova.online.evaluate --weights runs/union11s/weights/best.pt
     .venv/bin/python -m pova.online.evaluate --smoke --weights runs/smoke/weights/best.pt
 """
 from __future__ import annotations

@@ -48,14 +48,18 @@ ResNet/ViT classifier, evaluated on the DFG benchmark.
   GT overlap) -> `pova.common.inpaint_excluded` -> `datasets/school-data-rendered/`
   -> `union_dataset --school-root` -> pass-2. Never inpaint a region overlapping
   an annotated box.
+- DFG `aug/train.json` has 366 degenerate boxes (w/h = -1, upstream bug). The
+  converter clamps boxes to the image rect and drops them: train counts are
+  40 640 in the JSON but 40 274 usable. `default/test.json` has none -- scoring
+  is untouched. Ultralytics otherwise silences WHOLE images (359 went negative).
 
 ## Commands
     bash scripts/smoke.sh                       # end-to-end smoke, CPU-only, ~5 min
     .venv/bin/python -m pova.common.union_dataset && .venv/bin/python scripts/check_union.py --full
     # training always goes through the union dataset, never a single corpus yaml:
-    .venv/bin/python -m pova.online.train --name union11l   # yolo11l, imgsz=1280, batch=-1
+    .venv/bin/python -m pova.online.train --name union11s   # yolo11s, imgsz=1280, batch=-1
     # excluded-sign two-pass flow (see README "Excluded signs" + hard rule above):
-    .venv/bin/python -m pova.online.mine_excluded --weights runs/union11l_pass1/weights/best.pt
+    .venv/bin/python -m pova.online.mine_excluded --weights runs/union11s_pass1/weights/best.pt
     .venv/bin/python -m pova.common.inpaint_excluded
     .venv/bin/python -m pova.common.union_dataset --school-root datasets/school-data-rendered
     cd datasets/GTSDB && python3 download_gtsdb.py --verify-only

@@ -45,8 +45,9 @@ remapped into the union space.
 .venv/bin/python -m pova.online.train --data datasets/union_smoke/dataset.yaml \
     --weights yolov8n.pt --imgsz 640 --epochs 40 --name integration --device 0
 
-# 2. the main detector (expect ~1-2 days on the 9070 XT; batch=-1 auto-fits VRAM)
-.venv/bin/python -m pova.online.train --name union11l
+# 2. the main detector (yolo11s @1280: batch auto-fits ~32 on 16 GB, ~10 min/epoch,
+#    80 epochs ~13 h on the 9070 XT; --weights yolo11m.pt buys ~2 mAP for 2x time)
+.venv/bin/python -m pova.online.train --name union11s
 
 # 3. crops + ViT (hours)
 .venv/bin/python -m pova.offline.build_crops --dfg-crops-min 150
@@ -64,12 +65,12 @@ step locally:
 
 ```bash
 # 1. pass-1 detector on the union as-is (labels still noisy -- fine for mining)
-.venv/bin/python -m pova.online.train --name union11l_pass1
+.venv/bin/python -m pova.online.train --name union11s_pass1
 
 # 2. mine: an excluded sign = a detection tracked across >=15 consecutive
 #    frames that overlaps NO annotation in ANY frame (dashcam structure makes
 #    this near-unambiguous)
-.venv/bin/python -m pova.online.mine_excluded --weights runs/union11l_pass1/weights/best.pt
+.venv/bin/python -m pova.online.mine_excluded --weights runs/union11s_pass1/weights/best.pt
 
 # 3. render an excluded-free copy of school-data (inpaint Telea; untouched
 #    images symlinked; regions overlapping annotated signs are NEVER painted)
@@ -78,14 +79,14 @@ step locally:
 # 4. rebuild the union on the rendered root -- everything downstream inherits it
 .venv/bin/python -m pova.common.union_dataset --school-root datasets/school-data-rendered
 .venv/bin/python scripts/check_union.py --full
-.venv/bin/python -m pova.online.train --name union11l       # the real run
+.venv/bin/python -m pova.online.train --name union11s       # the real run
 ```
 
 ## Evaluate one checkpoint everywhere
 
 ```bash
-.venv/bin/python -m pova.online.evaluate --weights runs/union11l/weights/best.pt
-# -> runs/eval/union11l/metrics.json  (school mAP, DFG mAP over all 200 classes,
+.venv/bin/python -m pova.online.evaluate --weights runs/union11s/weights/best.pt
+# -> runs/eval/union11s/metrics.json  (school mAP, DFG mAP over all 200 classes,
 #    GTSDB mAP; cross-taxonomy matching per the crosswalk)
 .venv/bin/python -m pova.offline.train_vit --eval-only \
     --weights runs/vit/vitb16/best.pt   # -> top-1 / top-3 / macro-F1 on val crops
@@ -95,10 +96,10 @@ step locally:
 
 ```bash
 # A: YOLO only
-.venv/bin/python -m pova.online.run_video --weights runs/union11l/weights/best.pt \
+.venv/bin/python -m pova.online.run_video --weights runs/union11s/weights/best.pt \
     --video clips/drive.mp4 --imgsz 1280
 # B: YOLO boxes + ViT classes (per-track vote)
-.venv/bin/python -m pova.offline.run_video --detector runs/union11l/weights/best.pt \
+.venv/bin/python -m pova.offline.run_video --detector runs/union11s/weights/best.pt \
     --vit runs/vit/vitb16/best.pt --video clips/drive.mp4
 ```
 

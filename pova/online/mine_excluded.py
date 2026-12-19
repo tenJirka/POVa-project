@@ -24,7 +24,7 @@ annotator's documented `render_synthetic.py --synthetic none` step
 (inpaint excluded signs, symlink the rest).
 
     .venv/bin/python -m pova.online.mine_excluded \
-        --weights runs/union11l_pass1/weights/best.pt --splits train,val,test
+        --weights runs/union11s_pass1/weights/best.pt --splits train,val,test
 """
 from __future__ import annotations
 
