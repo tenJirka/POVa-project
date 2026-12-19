@@ -32,7 +32,10 @@ ResNet/ViT classifier, evaluated on the DFG benchmark.
   Empty label file = reviewed, sign-free frame. Missing file ≠ negative.
 - school-data splits are fixed (annotator split.json): train/val/test/synval/unassigned
   via `dataset.yaml`; never re-split. Czech ids 337–340 are zero-box aliases — keep
-  them so later ids don't shift, never annotate to them.
+  them so later ids don't shift, never annotate to them. The union build takes every
+  2nd Czech TRAIN image (`--school-train-stride 2`, decided 2026-12-19 to fit the
+  GPU budget; 21 054/42 107); val/test and DFG/GTSDB are never thinned, so scored
+  splits stay identical.
 - DFG: build image lists from the COCO JSONs, never by globbing `JPEGImages/`
   (532 images have no annotation → false negatives). Every JSON number is a
   string; `bbox` is `[x,y,w,h]` px; drop `ignore=True` instances; `classnames.txt`
@@ -73,7 +76,7 @@ ResNet/ViT classifier, evaluated on the DFG benchmark.
 
 ## Commands
     bash scripts/smoke.sh                       # end-to-end smoke, CPU-only, ~5 min
-    .venv/bin/python -m pova.common.union_dataset && .venv/bin/python scripts/check_union.py --full
+    .venv/bin/python -m pova.common.union_dataset --school-train-stride 2 && .venv/bin/python scripts/check_union.py --full
     # training always goes through the union dataset, never a single corpus yaml:
     .venv/bin/python -m pova.online.train --name union11s   # yolo11s, imgsz=1280, batch=-1
     .venv/bin/python -m pova.online.train --name union11s --resume      # continue it
