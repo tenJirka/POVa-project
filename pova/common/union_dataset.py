@@ -33,10 +33,18 @@ from .mapping import build_union_space
 
 
 def _symlink(target: Path, link: Path) -> None:
-    link.parent.mkdir(parents=True, exist_ok=True)
-    if link.is_symlink() or link.exists():
-        return
-    os.symlink(os.path.relpath(target, link.parent), link)
+    if link.parent not in _DIRS:
+        link.parent.mkdir(parents=True, exist_ok=True)
+        _DIRS.add(link.parent)
+    # resolve() is REQUIRED: os.symlink interprets a relative target against
+    # the LINK's directory, not the cwd
+    try:
+        os.symlink(str(Path(target).resolve()), str(link))
+    except FileExistsError:
+        pass
+
+
+_DIRS: set[Path] = set()
 
 
 def _limit(items: list, n: int) -> list:
@@ -44,9 +52,11 @@ def _limit(items: list, n: int) -> list:
 
 
 def build(datasets_dir: Path, out: Path, *, limit_train=0, limit_val=0,
-          limit_test=0, skip_school=False, quiet=False) -> dict:
+          limit_test=0, skip_school=False, quiet=False,
+          school_root: Path | None = None) -> dict:
     us = build_union_space(datasets_dir)
-    school_root = datasets_dir / "school-data/dataset_by_source"
+    school_root = Path(school_root) if school_root else \
+        datasets_dir / "school-data/dataset_by_source"
     dfg_root = datasets_dir / "DFG"
     gtsdb_root = datasets_dir / "GTSDB"
     out.mkdir(parents=True, exist_ok=True)
@@ -153,12 +163,16 @@ def main(argv=None) -> int:
     p.add_argument("--limit-test", type=int, default=0)
     p.add_argument("--skip-school", action="store_true",
                    help="omit school-data (tiny smoke builds)")
+    p.add_argument("--school-root", default="",
+                   help="replace the school corpus root, e.g. the rendered "
+                        "excluded-free copy datasets/school-data-rendered")
     p.add_argument("--no-gt", action="store_true", help="skip GT jsons (smoke)")
     args = p.parse_args(argv)
     stats = build(Path(args.datasets), Path(args.out),
                   limit_train=args.limit_train, limit_val=args.limit_val,
                   limit_test=args.limit_test, skip_school=args.skip_school,
-                  quiet=args.no_gt)
+                  quiet=args.no_gt,
+                  school_root=Path(args.school_root) if args.school_root else None)
     import json
     print(json.dumps(stats, indent=2))
     return 0

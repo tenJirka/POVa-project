@@ -14,8 +14,9 @@ ResNet/ViT classifier, evaluated on the DFG benchmark.
 ## Layout
     POVa-Proposal.pdf               project proposal (PDF)
     pova/                           code: common/ (union label space, COCO
-                                    converters), online/ (YOLO-only pipeline),
-                                    offline/ (YOLO boxes + ViT classes),
+                                    converters, excluded-sign inpaint renderer),
+                                    online/ (YOLO-only pipeline + excluded-sign
+                                    miner), offline/ (YOLO boxes + ViT classes),
                                     eval/ (COCO scoring with class equivalence)
     scripts/                        check_union.py, make_clip.py, smoke.sh
     requirements.txt                pip deps (.venv --system-site-packages;
@@ -41,12 +42,22 @@ ResNet/ViT classifier, evaluated on the DFG benchmark.
   only, via `merge_into` / `label_space.json`). A class with no twin is dropped
   from the score, never mapped to the nearest look-alike.
 - Datasets are read-only inputs; derived artifacts live under `datasets/` (ignored).
+- school-data has ~76 745 deliberately-unannotated "excluded" signs (the annotator's
+  `.excluded.txt` never left their machine). Train on the rendered copy instead:
+  pass-1 union model -> `pova.online.mine_excluded` (tracks >=15 frames with zero
+  GT overlap) -> `pova.common.inpaint_excluded` -> `datasets/school-data-rendered/`
+  -> `union_dataset --school-root` -> pass-2. Never inpaint a region overlapping
+  an annotated box.
 
 ## Commands
     bash scripts/smoke.sh                       # end-to-end smoke, CPU-only, ~5 min
     .venv/bin/python -m pova.common.union_dataset && .venv/bin/python scripts/check_union.py --full
-    yolo detect train data=datasets/school-data/dataset_by_source/dataset.yaml \
-        model=yolov8m.pt imgsz=1280                     # dashcam frames are 3840×2160
+    # training always goes through the union dataset, never a single corpus yaml:
+    .venv/bin/python -m pova.online.train --name union11l   # yolo11l, imgsz=1280, batch=-1
+    # excluded-sign two-pass flow (see README "Excluded signs" + hard rule above):
+    .venv/bin/python -m pova.online.mine_excluded --weights runs/union11l_pass1/weights/best.pt
+    .venv/bin/python -m pova.common.inpaint_excluded
+    .venv/bin/python -m pova.common.union_dataset --school-root datasets/school-data-rendered
     cd datasets/GTSDB && python3 download_gtsdb.py --verify-only
     cd datasets/mapping && python3 build_class_mapping.py && python3 make_review_pdf.py
 

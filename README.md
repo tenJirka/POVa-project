@@ -37,6 +37,8 @@ remapped into the union space.
 ## Train (the big runs — ~16 GB VRAM)
 
 ```bash
+# 0. deal with the excluded signs FIRST (see next section), then:
+
 # 1. integration check first (~30 min on GPU): tiny model, GTSDB-sized subset
 .venv/bin/python -m pova.common.union_dataset --out datasets/union_smoke \
     --limit-train 300 --limit-val 60 --limit-test 60
@@ -49,6 +51,34 @@ remapped into the union space.
 # 3. crops + ViT (hours)
 .venv/bin/python -m pova.offline.build_crops --dfg-crops-min 150
 .venv/bin/python -m pova.offline.train_vit --name vitb16
+```
+
+## Excluded signs (the annotator's `.excluded.txt` files are not here)
+
+school-data contains ~76 745 real signs deliberately left unannotated. They
+would teach the detector "sign = background" and poison school-side scoring.
+The corpus README prescribes inpainting them out
+(`render_synthetic.py --synthetic none`) but that renderer lives on the
+annotator machine — so we recover the regions ourselves and reproduce the
+step locally:
+
+```bash
+# 1. pass-1 detector on the union as-is (labels still noisy -- fine for mining)
+.venv/bin/python -m pova.online.train --name union11l_pass1
+
+# 2. mine: an excluded sign = a detection tracked across >=15 consecutive
+#    frames that overlaps NO annotation in ANY frame (dashcam structure makes
+#    this near-unambiguous)
+.venv/bin/python -m pova.online.mine_excluded --weights runs/union11l_pass1/weights/best.pt
+
+# 3. render an excluded-free copy of school-data (inpaint Telea; untouched
+#    images symlinked; regions overlapping annotated signs are NEVER painted)
+.venv/bin/python -m pova.common.inpaint_excluded
+
+# 4. rebuild the union on the rendered root -- everything downstream inherits it
+.venv/bin/python -m pova.common.union_dataset --school-root datasets/school-data-rendered
+.venv/bin/python scripts/check_union.py --full
+.venv/bin/python -m pova.online.train --name union11l       # the real run
 ```
 
 ## Evaluate one checkpoint everywhere

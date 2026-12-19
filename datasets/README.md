@@ -90,9 +90,14 @@ The export came from `/mnt/HDD/sdz-annotator` (not mounted on this workstation, 
 | `config/data.yaml`, `config/split.json` | annotator class list + fixed split |
 | `tools/render_synthetic.py` (+ `compose.py`), `tools/export_by_source.py` | render / export generators |
 
-Until those are copied over, the "fill excluded signs / inject synthetic signs"
-step cannot be reproduced here. Ask for a copy of
-`dataset_by_source_synthetic/`, `config/` and `tools/`.
+The annotator machine is not reachable from here, so the excluded-sign step is
+reproduced locally instead: `pova.online.mine_excluded` recovers the regions from
+the dashcam structure (a detection tracked >=15 consecutive frames that overlaps
+no annotation in any frame), and `pova.common.inpaint_excluded` renders
+`datasets/school-data-rendered/` — the stand-in for `render_synthetic.py
+--synthetic none`. Train through it via `union_dataset --school-root`
+(see repo README, "Excluded signs"). The synthetic-sign injection step
+(`.synthetic.json` + `_patches/`) remains unreproducible and is simply skipped.
 
 ---
 

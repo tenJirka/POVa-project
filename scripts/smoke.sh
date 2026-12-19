@@ -39,4 +39,25 @@ $PY -m pova.offline.run_video --detector "$W" --vit runs/vit/smoke/best.pt \
     --video clips/smoke.mp4 --classes datasets/union_smoke/classes_union.txt \
     --imgsz 320 --device "$DEV" --vit-device "$DEV" --frames 60
 
+echo "== 9. excluded-sign mining (tiny: 2 runs, 60 frames each) =="
+$PY -m pova.online.mine_excluded --weights "$W" --splits train \
+    --out-dir datasets/excluded_smoke --min-run 8 --min-frames 3 \
+    --min-conf 0.05 --conf 0.05 --limit-runs 2 --max-run-frames 60 \
+    --imgsz 320 --device "$DEV"
+
+echo "== 10. inpaint render (full split lists: symlink + inpaint mined) =="
+$PY -m pova.common.inpaint_excluded --in datasets/excluded_smoke/train.json \
+    --out datasets/school-rendered-smoke --workers 8
+n_painted=$(find datasets/school-rendered-smoke -name '*.jpg' -type f | wc -l)
+echo "painted real files: $n_painted"
+test "$n_painted" -ge 1
+
+echo "== 11. union build on the rendered root =="
+$PY -m pova.common.union_dataset --out datasets/union_smoke2 \
+    --school-root datasets/school-rendered-smoke \
+    --limit-train 20 --limit-val 4 --limit-test 4 --no-gt
+test -s datasets/school-rendered-smoke/train.txt && \
+    test -s datasets/school-rendered-smoke/RENDER_INFO.txt && \
+    test -s datasets/union_smoke2/dataset.yaml
+
 echo "ALL SMOKE TESTS PASSED"
