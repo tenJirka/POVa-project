@@ -44,6 +44,29 @@ choices — YOLO fp16, ViT bf16, scoring fp32 — live in `pova/common/precision
 
 ---
 
+## Why YOLO11 and not YOLO26 (decided 2026-12-19)
+
+YOLO26 (Jan 2026) is fully supported by the installed ultralytics 8.4.249 —
+tested on this stack: yolo26s trains, SIGTERM after epoch 1, `--resume`
+continues it exactly like yolo11. Nothing forces 11; 11 is still the better
+bet **at the scale and hardware we run**:
+
+- Ultralytics' own table: 26 beats 11 by +1.6 mAP on COCO at 640 px, but the
+  headline latency win is CPU/edge (26n −37 % CPU); on their dGPU the **s**
+  model is *slower*: 11s 0.523 ms vs 26s 0.592 ms (TensorRT FP16).
+- Independent controlled fine-tuning study (Electronics 15(6), 2026, A100):
+  at nano/small scales YOLOv11 wins, YOLO26 only pulls ahead at l/x; v11 also
+  trained 15–20 % faster there. We train **s** @1280 under a fixed 13 h budget.
+- YOLO26's big feature — NMS-free end-to-end — gains us nothing: we score with
+  COCO/NMS metrics and track with ByteTrack, so we use the one-to-many head
+  with NMS anyway. (Dropping DFL + STAL for many small classes is the one
+  genuinely interesting bit for our ~570-class union space.)
+
+Optional thesis ablation if GPU time allows (doubles the 13 h): run stage 1 a
+second time as `--name union26s --weights yolo26s.pt`, same everything else,
+and keep the better val model as the main one. That turns the choice into a
+measured result instead of a citation.
+
 ## 1. Detector, pipeline A/B backbone — ~13 h on GPU  ⏳ NOT STARTED
 
 ```bash
