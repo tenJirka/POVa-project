@@ -19,7 +19,7 @@ from pathlib import Path
 from ultralytics import YOLO
 from ultralytics.utils import LOGGER
 
-from pova.common import dfg_coco
+from pova.common import dfg_coco, precision
 from pova.common.mapping import build_union_space
 from pova.eval.coco_equiv import Det, evaluate
 
@@ -27,11 +27,11 @@ LOGGER.setLevel(40)
 
 
 def run_batched(model: YOLO, images: list[str], imgsz: int, device: str,
-                max_det: int, conf: float, iou: float):
+                max_det: int, conf: float, iou: float, quantize: int):
     """Predict over a list of paths, stream to keep RAM flat."""
     return model.predict(source=images, imgsz=imgsz, conf=conf, iou=iou,
-                         max_det=max_det, device=device, stream=True,
-                         verbose=False)
+                         max_det=max_det, device=device, quantize=quantize,
+                         stream=True, verbose=False)
 
 
 def main() -> int:
@@ -46,6 +46,9 @@ def main() -> int:
     p.add_argument("--iou", type=float, default=0.7)
     p.add_argument("--max-det", type=int, default=1000)
     p.add_argument("--device", default="0")
+    # scores are reported in fp32: an mAP in the thesis must not move because
+    # the inference ran through autocast. --amp fp16 is there for a quick look.
+    precision.add_arg(p, default="fp32")
     p.add_argument("--limit", type=int, default=0, help="cap images per stage")
     p.add_argument("--smoke", action="store_true", help="imgsz 320, 24 imgs, cpu")
     args = p.parse_args()
@@ -67,6 +70,7 @@ def main() -> int:
         r = model.val(data=str(union / "dataset.yaml"), split="test",
                       imgsz=args.imgsz, conf=args.conf, iou=args.iou,
                       max_det=args.max_det, device=args.device,
+                      quantize=precision.quantize(args.amp),
                       project=str(_P("runs/eval").resolve()),
                       name=f"{args.name or 'eval'}_school",
                       exist_ok=True, verbose=False)
@@ -86,7 +90,8 @@ def main() -> int:
             images = images[: args.limit]
         dets: list[Det] = []
         for r in run_batched(model, images, args.imgsz, args.device,
-                             args.max_det, args.conf, args.iou):
+                             args.max_det, args.conf, args.iou,
+                             precision.quantize(args.amp)):
             fname = Path(r.path).name
             for b in r.boxes:
                 x1, y1, x2, y2 = b.xyxy[0].tolist()
@@ -102,7 +107,8 @@ def main() -> int:
             images = images[: args.limit]
         dets = []
         for r in run_batched(model, images, args.imgsz, args.device,
-                             args.max_det, args.conf, args.iou):
+                             args.max_det, args.conf, args.iou,
+                             precision.quantize(args.amp)):
             fname = Path(r.path).name
             for b in r.boxes:
                 x1, y1, x2, y2 = b.xyxy[0].tolist()
@@ -113,6 +119,9 @@ def main() -> int:
     name = args.name or Path(args.weights).parent.parent.name
     out_dir = Path("runs/eval") / name
     out_dir.mkdir(parents=True, exist_ok=True)
+    precision.report(out_dir, "yolo-scoring", args.amp, args.device,
+                     weights=args.weights, imgsz=args.imgsz, conf=args.conf,
+                     iou=args.iou, max_det=args.max_det, stages=stages)
     with open(out_dir / "metrics.json", "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)
     print(json.dumps(out, indent=2))

@@ -20,6 +20,7 @@ import csv
 import json
 import math
 import random
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -33,6 +34,8 @@ from timm.optim import param_groups_weight_decay
 from timm.scheduler import CosineLRScheduler
 from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 from torchvision import transforms as T
+
+from pova.common import precision
 
 TRAIN_SPLITS = ("train", "train_aug")
 
@@ -81,15 +84,14 @@ def make_transforms(imgsz: int, mean, std, train: bool):
 
 
 @torch.no_grad()
-def evaluate(model, loader, device):
+def evaluate(model, loader, device, amp="bf16"):
     model.eval()
     top1 = top3 = total = 0
     preds, tgts = [], []
     for x, y in loader:
         x = x.to(device, non_blocking=True)
         y = y.to(device, non_blocking=True)
-        with torch.autocast("cuda", dtype=torch.bfloat16,
-                            enabled=device.type == "cuda"):
+        with precision.autocast(device, amp):
             out = model(x)
         top3 += int(out.topk(3, dim=1).indices.eq(y[:, None]).any(1).sum())
         p = out.argmax(1)
@@ -132,6 +134,7 @@ def main() -> int:
     p.add_argument("--limit-val", type=int, default=0)
     p.add_argument("--compile", action="store_true")
     p.add_argument("--seed", type=int, default=0)
+    precision.add_arg(p, default="bf16")   # matmul/attention path: bf16 wins
     p.add_argument("--eval-only", action="store_true")
     p.add_argument("--weights", default="")
     p.add_argument("--smoke", action="store_true")
@@ -163,6 +166,9 @@ def main() -> int:
 
     out_dir = Path("runs/vit") / args.name
     out_dir.mkdir(parents=True, exist_ok=True)
+    precision.report(out_dir, "vit-classifier", args.amp, device,
+                     model=args.model, imgsz=args.imgsz, batch=args.batch,
+                     grad_scaler=precision.needs_scaler(args.amp, device))
 
     if args.eval_only:
         ck = torch.load(args.weights, map_location="cpu", weights_only=False)
@@ -171,6 +177,10 @@ def main() -> int:
         uids = meta["uids"]
         uid2head = {u: i for i, u in enumerate(uids)}
         mean, std = meta["mean"], meta["std"]
+        # score with the precision the checkpoint was trained under (recorded
+        # in its own args) unless --amp was passed explicitly
+        if "--amp" not in sys.argv:
+            args.amp = ck.get("args", {}).get("amp", args.amp)
         model = timm.create_model(args.model, pretrained=False,
                                   num_classes=len(uids))
         model.load_state_dict(ck["state_dict"])
@@ -198,7 +208,7 @@ def main() -> int:
                             pin_memory=device.type == "cuda")
 
     if args.eval_only:
-        res = evaluate(model, val_loader, device)
+        res = evaluate(model, val_loader, device, args.amp)
         res.pop("per_class_recall")
         print(json.dumps(res, indent=2))
         return 0
@@ -215,7 +225,9 @@ def main() -> int:
                               pin_memory=device.type == "cuda",
                               persistent_workers=args.workers > 0)
 
-    mixup_fn = (Mixup(mixup=args.mixup, cutmix=1.0,
+    # timm >=1.0 renamed these kwargs (mixup_alpha/cutmix_alpha); the old
+    # Mixup(mixup=..., cutmix=...) call signature dies with a TypeError.
+    mixup_fn = (Mixup(mixup_alpha=args.mixup, cutmix_alpha=1.0,
                       label_smoothing=args.smoothing, num_classes=len(uids))
                 if args.mixup else None)
     loss_fn = (SoftTargetCrossEntropy() if mixup_fn
@@ -224,6 +236,11 @@ def main() -> int:
     opt = torch.optim.AdamW(groups, lr=args.lr, weight_decay=args.weight_decay)
     sched = CosineLRScheduler(opt, t_initial=args.epochs, warmup_t=args.warmup,
                               lr_min=args.min_lr, warmup_prefix=True)
+    # fp16 backward underflows without a loss scale; bf16 has fp32's exponent
+    # range and needs none. A disabled scaler is a no-op, so one code path
+    # covers all three precisions.
+    scaler = torch.amp.GradScaler("cuda",
+                                  enabled=precision.needs_scaler(args.amp, device))
 
     best = -1.0
     history = []
@@ -236,15 +253,15 @@ def main() -> int:
             y = y.to(device, non_blocking=True)
             if mixup_fn is not None:
                 x, y = mixup_fn(x, y)
-            with torch.autocast("cuda", dtype=torch.bfloat16,
-                                enabled=device.type == "cuda"):
+            with precision.autocast(device, args.amp):
                 loss = loss_fn(model(x), y)
             opt.zero_grad()
-            loss.backward()
-            opt.step()
+            scaler.scale(loss).backward()
+            scaler.step(opt)
+            scaler.update()
             run_loss += float(loss.detach())
             nb += 1
-        res = evaluate(model, val_loader, device)
+        res = evaluate(model, val_loader, device, args.amp)
         res.pop("per_class_recall")
         res.update({"epoch": epoch, "loss": run_loss / nb,
                     "lr": opt.param_groups[0]["lr"]})
@@ -258,7 +275,7 @@ def main() -> int:
                         "args": vars(args)},
                        out_dir / "best.pt")
 
-    final = evaluate(model, val_loader, device)
+    final = evaluate(model, val_loader, device, args.amp)
     recalls = final.pop("per_class_recall")
     val_counts = Counter(uid2head[int(r["cls_id"])] for r in val_rows
                          if int(r["cls_id"]) in uid2head)

@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import argparse
 
+from pova.common import precision
+
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[1])
@@ -36,6 +38,7 @@ def main() -> int:
                    help="fraction of train to use (<1 for debugging only)")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--seed", type=int, default=0)
+    precision.add_arg(p, default="fp16")
     p.add_argument("--smoke", action="store_true",
                    help="yolov8n @320, 1 epoch on datasets/union_smoke")
     args = p.parse_args()
@@ -57,6 +60,12 @@ def main() -> int:
     project = str(Path(args.project).resolve())
 
     model = YOLO(args.weights)
+    # precision and determinism are pinned, never inherited from whatever the
+    # installed ultralytics happens to default to; args.yaml + precision.json
+    # in the run dir are the record of what the numbers were made with.
+    precision.report(Path(project) / args.name, "yolo-detector", args.amp,
+                     args.device, weights=args.weights, imgsz=args.imgsz,
+                     ultralytics_amp=precision.ultralytics_amp(args.amp))
     model.train(
         data=args.data,
         imgsz=args.imgsz,
@@ -70,6 +79,8 @@ def main() -> int:
         project=project,
         name=args.name,
         seed=args.seed,
+        amp=precision.ultralytics_amp(args.amp),
+        deterministic=True,
         exist_ok=True,
         resume=args.resume,
     )

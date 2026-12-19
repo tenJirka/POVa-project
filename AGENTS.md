@@ -52,6 +52,12 @@ ResNet/ViT classifier, evaluated on the DFG benchmark.
   converter clamps boxes to the image rect and drops them: train counts are
   40 640 in the JSON but 40 274 usable. `default/test.json` has none -- scoring
   is untouched. Ultralytics otherwise silences WHOLE images (359 went negative).
+- Precision is pinned per stage in `pova/common/precision.py`, never inherited
+  from a library default: YOLO `--amp fp16` (conv fwd+bwd 32.5 vs 26.5 TF bf16
+  on gfx1201), ViT `--amp bf16` (matmul +2-6%, no GradScaler), scoring **fp32**
+  (reported mAP must not depend on autocast), mining fp16. Re-measure with
+  `scripts/precision_bench.py` after a ROCm/torch/driver upgrade -- RDNA4 bf16
+  conv kernels changed once already. Each run writes `precision.json`.
 
 ## Commands
     bash scripts/smoke.sh                       # end-to-end smoke, CPU-only, ~5 min

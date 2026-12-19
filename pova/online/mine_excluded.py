@@ -38,6 +38,7 @@ from pathlib import Path
 from ultralytics import YOLO
 from ultralytics.utils import LOGGER
 
+from pova.common import precision
 from pova.common.labels import img2label, load_split, read_labels
 
 LOGGER.setLevel(40)
@@ -95,6 +96,7 @@ def mine_run(model, run: list[Path], args) -> tuple[list[dict], int]:
         window = [str(x) for x in run[base: base + args.chunk]]
         results = model.predict(source=window, stream=True, imgsz=args.imgsz,
                                 conf=args.conf, device=args.device,
+                                quantize=precision.quantize(args.amp),
                                 verbose=False, max_det=100)
         for j, r in enumerate(results):
             f_i = base + j
@@ -157,6 +159,9 @@ def main() -> int:
     p.add_argument("--conf", type=float, default=0.15,
                    help="detector input conf; the real filter is --min-conf")
     p.add_argument("--device", default="0")
+    # mining is inference only (the model is a localizer here), fp16 is 2x the
+    # conv throughput and cannot change which region gets erased
+    precision.add_arg(p, default="fp16")
     p.add_argument("--min-run", type=int, default=25,
                    help="ignore runs shorter than N frames")
     p.add_argument("--min-frames", type=int, default=15,

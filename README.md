@@ -54,6 +54,23 @@ remapped into the union space.
 .venv/bin/python -m pova.offline.train_vit --name vitb16
 ```
 
+## Precision (pinned per stage, not left to defaults)
+
+`--amp` on every entry point; each run also writes `runs/.../<name>/precision.json`
+next to `args.yaml`, so any number can be traced to the precision that made it.
+
+| stage | default | why |
+|---|---|---|
+| YOLO detector (`pova.online.train`) | **fp16** | conv fwd+bwd is 13–24% faster than bf16 on gfx1201 |
+| ViT classifier (`pova.offline.train_vit`) | **bf16** | matmul/attention 2–6% faster than fp16, and it never overflows so no GradScaler |
+| scoring (`pova.online.evaluate`) | **fp32** | a reported mAP must not move because inference went through autocast |
+| mining (`pova.online.mine_excluded`) | **fp16** | pure inference; precision cannot change which region is erased |
+
+Master weights, gradients and the loss stay fp32 in every case — only the
+compute path is narrow. The numbers above come from `scripts/precision_bench.py`
+(real `torch.autocast`, forward and forward+backward, interleaved medians);
+re-run it after a ROCm/driver/torch upgrade before trusting the defaults.
+
 ## Excluded signs (the annotator's `.excluded.txt` files are not here)
 
 school-data contains ~76 745 real signs deliberately left unannotated. They
