@@ -10,8 +10,18 @@ Reports on the val crops: top-1, top-3 and macro-F1 (the proposal's
 classification metrics) plus recall per frequency group.
 
     .venv/bin/python -m pova.offline.train_vit --name vitb16
+    .venv/bin/python -m pova.offline.train_vit --name vitb16 --resume   # continue
     .venv/bin/python -m pova.offline.train_vit --smoke
     .venv/bin/python -m pova.offline.train_vit --eval-only --weights runs/vit/vitb16/best.pt --crops datasets/crops
+
+Interrupt / continue: this run is hours long, so every epoch writes
+runs/vit/<name>/last.pt with the weights, AdamW moments, the epoch index, the
+best metric so far and the RNG streams that augmentation / mixup / class
+sampling draw from -- --resume continues from it and loses at most the epoch in
+flight. A plain stop (Ctrl+C) is fine here: the loop is our own code, so the
+signal just unwinds (unlike ultralytics, which swallows it). The cosine LR is
+not stored -- timm's scheduler is absolute (step(epoch)), so it rebuilds to the
+same value, and passing a larger --epochs on resume deliberately stretches it.
 """
 from __future__ import annotations
 
@@ -19,6 +29,7 @@ import argparse
 import csv
 import json
 import math
+import os
 import random
 import sys
 from collections import Counter
@@ -111,6 +122,73 @@ def evaluate(model, loader, device, amp="bf16"):
                                              zero_division=0).tolist()}
 
 
+# ---- stop / resume ----------------------------------------------------------
+# What a ViT run needs to survive a crash is not only the weights: AdamW keeps
+# per-parameter moments and the augmentation, mixup and class-sampling streams
+# are all RNG-fed, so an exact continuation has to restore them too.
+# last.pt is written tmp+rename: a kill in the middle of the write can never
+# leave a truncated checkpoint behind.
+
+def snapshot_rng(sampler_gen: torch.Generator | None = None) -> dict:
+    d = {"torch": torch.random.get_rng_state(),
+         "numpy": np.random.get_state(),
+         "python": random.getstate()}
+    if torch.cuda.is_available():
+        d["cuda"] = torch.cuda.get_rng_state_all()
+    if sampler_gen is not None:
+        d["sampler"] = sampler_gen.get_state()
+    return d
+
+
+def restore_rng(d: dict):
+    """Restore the global RNG streams; returns the sampler generator state."""
+    torch.random.set_rng_state(d["torch"])
+    np.random.set_state(d["numpy"])
+    random.setstate(d["python"])
+    if d.get("cuda"):
+        torch.cuda.set_rng_state_all(d["cuda"])
+    return d.get("sampler")
+
+
+def save_last(path: Path, model, opt, scaler, args, meta: dict, epoch: int,
+              best: float, history: list, sampler_gen: torch.Generator) -> None:
+    tmp = path.with_suffix(".pt.tmp")
+    torch.save({"epoch": epoch, "best": best, "history": history,
+                "state_dict": model.state_dict(),
+                "optimizer": opt.state_dict(),
+                "scaler": scaler.state_dict(),        # {} when the amp needs none
+                "rng": snapshot_rng(sampler_gen),
+                "args": vars(args), "meta": meta}, tmp)
+    os.replace(tmp, path)
+
+
+def load_resume(out_dir: Path, args, passed: set[str]) -> dict:
+    """--resume: the recipe comes from last.pt (a mid-run change of model,
+    image size, mixup or precision is a different experiment, not a continuation)."""
+    last = out_dir / "last.pt"
+    if not last.is_file():
+        raise SystemExit(
+            f"--resume: {last} is missing -- nothing to continue. Drop --resume "
+            "to start a fresh run (a run only becomes resumable at its first "
+            "finished epoch).")
+    ck = torch.load(last, map_location="cpu", weights_only=False)
+    free = {"device", "workers", "batch", "epochs", "resume", "eval_only",
+            "weights", "smoke", "name"}
+    ignored = [k for k, v in ck["args"].items()
+               if k not in free and k in passed and vars(args).get(k) != v]
+    for k, v in ck["args"].items():
+        if k not in free:
+            setattr(args, k, v)
+    if ignored:
+        print("resume: the run keeps its own recipe, these flags you passed are "
+              "ignored: " + ", ".join(f"{k}={ck['args'][k]!r}" for k in ignored))
+    print(f"resume: {args.name} continues at epoch {ck['epoch'] + 2}"
+          f"/{args.epochs} (best top1 {ck['best']:.4f}, "
+          f"{len(ck['history'])} epochs already logged) on {ck['args']['crops']}"
+          f" / {ck['args']['limit_train'] or 'all'} train crops")
+    return ck
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     p.add_argument("--crops", default="datasets/crops")
@@ -136,9 +214,13 @@ def main() -> int:
     p.add_argument("--seed", type=int, default=0)
     precision.add_arg(p, default="bf16")   # matmul/attention path: bf16 wins
     p.add_argument("--eval-only", action="store_true")
+    p.add_argument("--resume", action="store_true",
+                   help="continue runs/vit/<name> from its last.pt")
     p.add_argument("--weights", default="")
     p.add_argument("--smoke", action="store_true")
     args = p.parse_args()
+    # which flags the user actually typed (--smoke rewrites most of them below)
+    passed = {k for k, v in vars(args).items() if v != p.get_default(k)}
     if args.eval_only and not args.weights:
         p.error("--eval-only requires --weights")
 
@@ -153,6 +235,12 @@ def main() -> int:
         if args.device == "cuda":
             args.device = "cpu"   # the smoke run must not fight the desktop GPU
 
+    # before anything is read: a resumed run carries its own recipe, crop root
+    # and data caps (see load_resume)
+    out_dir = Path("runs/vit") / args.name
+    ck_resume = load_resume(out_dir, args, passed) if args.resume else None
+    out_dir.mkdir(parents=True, exist_ok=True)
+
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
@@ -164,8 +252,6 @@ def main() -> int:
     if args.limit_val:
         val_rows = val_rows[: args.limit_val]
 
-    out_dir = Path("runs/vit") / args.name
-    out_dir.mkdir(parents=True, exist_ok=True)
     precision.report(out_dir, "vit-classifier", args.amp, device,
                      model=args.model, imgsz=args.imgsz, batch=args.batch,
                      grad_scaler=precision.needs_scaler(args.amp, device))
@@ -195,11 +281,24 @@ def main() -> int:
         if args.pretrained:
             cfg = resolve_data_config({}, model=model)
             mean, std = cfg["mean"], cfg["std"]
+        if ck_resume is not None:
+            # the head is POSITIONAL: the class set the run started with is part
+            # of its identity, and the normalization goes with it
+            meta = ck_resume["meta"]
+            if list(meta["uids"]) != list(uids):
+                raise SystemExit(
+                    f"--resume: --crops {crops} now has {len(uids)} classes with "
+                    f"data, but last.pt was built on {len(meta['uids'])}. A "
+                    "changed crop set is a different experiment -- start it "
+                    "under a new --name.")
+            uids, mean, std = list(meta["uids"]), meta["mean"], meta["std"]
         print(f"train crops: {len(train_rows)} | classes with data: {len(uids)}")
 
     model.to(device)
     if args.compile:
         model = torch.compile(model)
+    if ck_resume is not None:      # replace the freshly created weights
+        model.load_state_dict(ck_resume["state_dict"])
 
     val_ds = CropDataset(val_rows, crops, uid2head,
                          make_transforms(args.imgsz, mean, std, train=False))
@@ -216,8 +315,9 @@ def main() -> int:
     # ---- sampler: sqrt-damped inverse frequency ----
     weights = [1.0 / math.sqrt(cls_count[int(r["cls_id"])]) for r in train_rows
                if int(r["cls_id"]) in uid2head]
+    sampler_gen = torch.Generator().manual_seed(args.seed)
     sampler = WeightedRandomSampler(weights, num_samples=len(weights),
-                                    replacement=True)
+                                    replacement=True, generator=sampler_gen)
     train_ds = CropDataset(train_rows, crops, uid2head,
                            make_transforms(args.imgsz, mean, std, train=True))
     train_loader = DataLoader(train_ds, batch_size=args.batch, sampler=sampler,
@@ -242,9 +342,26 @@ def main() -> int:
     scaler = torch.amp.GradScaler("cuda",
                                   enabled=precision.needs_scaler(args.amp, device))
 
-    best = -1.0
-    history = []
-    for epoch in range(args.epochs):
+    # ---- continue where a stopped run left off ----
+    start, best, history = 0, -1.0, []
+    if ck_resume is not None:
+        opt.load_state_dict(ck_resume["optimizer"])
+        if ck_resume.get("scaler"):        # {} for bf16/fp32, which need no scale
+            scaler.load_state_dict(ck_resume["scaler"])
+        sampler_rng = restore_rng(ck_resume["rng"])
+        if sampler_rng is not None:
+            sampler_gen.set_state(sampler_rng)
+        start, best = ck_resume["epoch"] + 1, ck_resume["best"]
+        history = list(ck_resume["history"])
+        if start >= args.epochs:
+            raise SystemExit(
+                f"--resume: last.pt is already at epoch {start}/{args.epochs}. "
+                "Pass a larger --epochs to keep training (the cosine schedule "
+                "stretches over the new budget) or use a new --name.")
+
+    meta = {"model": args.model, "imgsz": args.imgsz, "uids": uids,
+            "mean": list(mean), "std": list(std)}
+    for epoch in range(start, args.epochs):
         sched.step(epoch)
         model.train()
         run_loss, nb = 0.0, 0
@@ -269,11 +386,14 @@ def main() -> int:
         print(json.dumps(res))
         if res["top1"] > best:
             best = res["top1"]
-            torch.save({"state_dict": model.state_dict(),
-                        "meta": {"model": args.model, "imgsz": args.imgsz,
-                                 "uids": uids, "mean": list(mean), "std": list(std)},
+            torch.save({"state_dict": model.state_dict(), "meta": meta,
                         "args": vars(args)},
                        out_dir / "best.pt")
+        # resume point + curve every epoch: an interrupted run still leaves a
+        # plottable history.json and a last.pt that continues it exactly
+        save_last(out_dir / "last.pt", model, opt, scaler, args, meta,
+                  epoch, best, history, sampler_gen)
+        (out_dir / "history.json").write_text(json.dumps(history, indent=2))
 
     final = evaluate(model, val_loader, device, args.amp)
     recalls = final.pop("per_class_recall")

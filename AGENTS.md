@@ -59,12 +59,25 @@ ResNet/ViT classifier, evaluated on the DFG benchmark.
   (reported mAP must not depend on autocast). Re-measure with
   `scripts/precision_bench.py` after a ROCm/torch/driver upgrade -- RDNA4 bf16
   conv kernels changed once already. Each run writes `precision.json`.
+- Training must survive a kill: both trainers write a per-epoch checkpoint and
+  are continued with `--resume`, never restarted from scratch. YOLO keeps
+  optimizer+EMA+scaler+epoch in `runs/<name>/weights/last.pt`; the ViT keeps
+  optimizer + the RNG streams of augmentation/mixup/class-sampling in
+  `runs/vit/<name>/last.pt` (checked: resumed epochs are bit-identical). Always
+  pass `--resume` to OUR wrapper -- a bare `resume=True` to ultralytics continues
+  its own "latest run", not `--name`. Detector `--epochs` cannot be raised on
+  resume (budget is inside last.pt) -- use `--more-epochs N`. Stop the detector
+  with `kill -TERM <pid>`, NOT Ctrl+C: ultralytics swallows SIGINT (verified --
+  the interrupted run finished its whole schedule). Scoring caches each stage's
+  detections under `runs/eval/<name>/`; `--skip-done` re-scores from them.
 
 ## Commands
     bash scripts/smoke.sh                       # end-to-end smoke, CPU-only, ~5 min
     .venv/bin/python -m pova.common.union_dataset && .venv/bin/python scripts/check_union.py --full
     # training always goes through the union dataset, never a single corpus yaml:
     .venv/bin/python -m pova.online.train --name union11s   # yolo11s, imgsz=1280, batch=-1
+    .venv/bin/python -m pova.online.train --name union11s --resume      # continue it
+    .venv/bin/python -m pova.offline.train_vit --name vitb16 --resume   # continue it
     cd datasets/GTSDB && python3 download_gtsdb.py --verify-only
     cd datasets/mapping && python3 build_class_mapping.py && python3 make_review_pdf.py
 
