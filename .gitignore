@@ -1,4 +1,12 @@
-datasets
+# Datasets live here but stay out of git – datasets/README.md documents the
+# layout and how to obtain every file; the fetch script and the class-mapping
+# tables under datasets/mapping/ are small text files and are tracked.
+datasets/*
+!datasets/README.md
+!datasets/mapping/
+!datasets/GTSDB/
+datasets/GTSDB/*
+!datasets/GTSDB/download_gtsdb.py
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

@@ -1,0 +1,201 @@
+dfg_id;dfg_class;family;dfg_name;tier;merge_into;nearest_cz;dfg_train;dfg_test;note
+0;I-1;I;ovinek na levo;same;A1b;;200;11;curve to the left
+1;I-1.1;I;ovinek na desno;same;A1a;;200;10;curve to the right
+2;I-10;I;hribček;same;A7b;;200;19;speed hump
+3;I-11;I;klizko vozišče;same;A8;;200;15;slippery road
+4;I-13;I;kamenje pada z desne strani;variant;A18;;200;11;"falling rocks from the right (kamenje pada z desne); CZ twin is A18 Kamení na vozovce, CZ has no left/right split; A17 is odlétávající štěrk (flying gravel, a different symbol)"
+5;I-13.1;I;kamenje pada z leve strani;variant;A18;;200;17;"falling rocks from the left (kamenje pada z leve); same CZ twin as I-13"
+6;I-14;I;prehod za pešce;same;A11;;200;13;pedestrian crossing
+7;I-15;I;otroci na cesti;same;A12b;;200;25;children
+8;I-16;I;kolesarji na cesti;same;A19;;200;15;cyclists
+9;I-17;I;živali na cesti;same;A13;;200;11;cattle
+10;I-18;I;divjad na cesti;same;A14;;200;16;wild animals
+11;I-19;I;delo na cesti;same;A15;;200;12;road works
+12;I-2;I;dvojni ovinek ali več zaporednih ovinkov, prvi na levo;same;A2b;;200;19;double bend, first to the left
+13;I-2.1;I;dvojni ovinek ali več zaporednih ovinkov, prvi na desno;same;A2a;;200;17;double bend, first to the right
+14;I-20;I;bližina svetlobnih prometnih znakov;same;A10;;200;17;traffic signals
+15;I-25;I;nevarnost na cesti;same;A22;;200;21;other danger
+16;I-27;I;križišče s stransko cesto pod pravim kotom;same;A3;;200;10;crossroads with a minor road
+17;I-28;I;stranska cesta, ki pripelje na prednostno z leve strani pod pravim kotom;partial;;A3;200;13;"priority road bends left; CZ = A3 + E2 shape panel"
+18;I-28.1;I;stranska cesta, ki pripelje na prednostno z desne strani pod pravim kotom;partial;;A3;200;11;"priority road bends right; CZ = A3 + E2 shape panel"
+19;I-29;I;stranska cesta, ki pripelje na prednostno z leve strani pod ostrim kotom;partial;;A3;200;5;"merge from the left; CZ has no merge warning sign"
+20;I-29.1;I;stranska cesta, ki pripelje na prednostno z desne strani pod ostrim kotom;partial;;A3;200;9;"merge from the right; CZ has no merge warning sign"
+21;I-3;I;nevaren spust;same;A5a;;200;11;steep descent
+22;I-30;I;krožno križišče;same;A4;;200;12;roundabout ahead
+23;I-32;I;poledica;same;A24;;200;10;ice / black ice
+24;I-34;I;neutrjena bankina;same;A28;;200;8;soft / unstable shoulder
+25;I-36;I;prehod ceste čez železniško progo z zapornicami ali polzapornicami;same;A29;;200;14;level crossing with barriers
+26;I-37;I;prehod ceste čez železniško progo brez zapornic ali polzapornic;same;A30;;200;10;level crossing without barriers
+27;I-38;I;Andrejev križ;same;A32a;;201;6;St Andrew's cross, single track
+28;I-39-1;I;znak za približevanje železniškemu prehodu (1);same;A31c;;200;21;level-crossing countdown marker, 1 stripe (80 m)
+29;I-39-2;I;znak za približevanje železniškemu prehodu (2);same;A31b;;200;21;level-crossing countdown marker, 2 stripes (160 m)
+30;I-39-3;I;znak za približevanje železniškemu prehodu (3);same;A31a;;200;19;level-crossing countdown marker, 3 stripes (240 m)
+31;I-4;I;strma vzpetina;same;A5b;;200;13;steep ascent
+32;I-5;I;zoženje ceste;same;A6a;;200;12;road narrows from both sides
+33;I-5.1;I;zoženje ceste z desne strani;variant;A6b;;200;13;"road narrows from the right; CZ has one such sign"
+34;I-5.2;I;zoženje ceste z leve strani;variant;A6b;;200;12;"road narrows from the left; CZ has one such sign"
+35;I-8;I;neravno vozišče;same;A7a;;200;22;uneven road
+36;I-9;I;udrbina;partial;;A7a;200;11;"road dip; CZ has no separate dip sign"
+37;II-1;II;križišče s prednostno cesto;same;P4;;344;102;give way
+38;II-10.1;II;prepovedan promet za motorna vozila, ki vlečejo priklopno vozilo, razen lahkega ali bivalnega priklopnika;same;B33;;200;5;no trailers
+39;II-14;II;prepovedan promet za kolesa;same;B8;;200;10;no bicycles
+40;II-17;II;prepovedan promet za pešce;same;B30;;200;13;no pedestrians
+41;II-18;II;prepovedan promet za vsa motorna vozila;same;B11;;200;12;no motor vehicles
+42;II-19-4;II;prepovedan promet za vsa motorna vozila in vprežna vozila;partial;;B11 B9;200;11;"no motor + horse-drawn vehicles; CZ splits them"
+43;II-2;II;Ustavi!;same;P6;;230;67;stop
+44;II-21;II;prepovedan promet za vozila, pri katerih skupna višina presega določeno;same;B16;;200;12;no vehicles over the stated height
+45;II-22;II;prepovedan promet za vozila, pri katerih skupna masa presega določeno;variant;B13;;199;16;"no vehicles over the stated weight; CZ class covers the family"
+46;II-23;II;prepovedan promet za vozila z večjo osno obremenitvijo od določene;same;B14;;199;17;no vehicles over the axle load
+47;II-26;II;prepovedano zaviti na levo;same;B24b;;200;14;no left turn
+48;II-26.1;II;prepovedano zaviti na desno;same;B24a;;200;10;no right turn
+49;II-28;II;prepovedano prehitevanje vseh motornih vozil, razen enoslednih;same;B21a;;200;15;"no overtaking of motor vehicles (law: prepovedano prehitevanje vseh motornih vozil razen enoslednih); the U-turn ban is law code II-27 and DFG has no such class"
+50;II-3;II;prepovedan promet v obeh smereh;same;B1;;199;20;no traffic in both directions
+51;II-30-10;II;omejitev hitrosti;variant;B20a;;200;9;"speed limit 10; DFG splits limits by value, CZ has one class"
+52;II-30-30;II;omejitev hitrosti;variant;B20a;;200;18;"speed limit 30; DFG splits limits by value, CZ has one class"
+53;II-30-40;II;omejitev hitrosti;variant;B20a;;199;38;"speed limit 40; DFG splits limits by value, CZ has one class"
+54;II-30-50;II;omejitev hitrosti;variant;B20a;;200;21;"speed limit 50; DFG splits limits by value, CZ has one class"
+55;II-30-60;II;omejitev hitrosti;variant;B20a;;200;15;"speed limit 60; DFG splits limits by value, CZ has one class"
+56;II-30-70;II;omejitev hitrosti;variant;B20a;;200;16;"speed limit 70; DFG splits limits by value, CZ has one class"
+57;II-32;II;prepovedan prehod brez ustavljanja - carina;none;;;200;13;customs stop - not in the Czech codelist
+58;II-33;II;daj prednost nasproti vozečim vozilom;same;P7;;200;10;give priority to oncoming traffic
+59;II-34;II;prepovedana ustavitev in parkiranje;same;B28;;198;35;no stopping
+60;II-35;II;prepovedano parkiranje;same;B29;;200;13;no parking
+61;II-39;II;snežne verige;same;C5a;;200;13;snow chains mandatory (C5b is the end of the duty, not a twin)
+62;II-4;II;prepovedan promet v eno smer;same;B2;;200;21;no entry for all vehicles
+63;II-40;II;kolesarska steza ali pot;same;C8a;;199;21;cycle path
+64;II-41;II;steza za pešce;same;C7a;;200;14;footpath
+65;II-42;II;steza za pešce in kolesarje;same;C10a;;200;14;shared path, pedestrians left / cyclists right
+66;II-42.1;II;steza za pešce in kolesarje;variant;C10a;;200;8;second layout of the shared-path sign
+67;II-43;II;steza za mešani promet pešcev in kolesarjev;same;C9a;;200;15;shared path, pedestrians and cyclists
+68;II-45;II;obvezna smer;same;C2a;;200;12;mandatory straight ahead
+69;II-45.1;II;obvezna smer;same;C2b;;199;14;mandatory right - the arrow points right in every DFG image (the wiki text has 45.1/45.2 the other way round)
+70;II-45.2;II;obvezna smer;same;C2c;;200;14;mandatory left - the arrow points left in every DFG image
+71;II-46;II;"II-45, II-45.1, II-45.2, II-45.3 in II- 45.4), ki označujejo smer, v kateri morajo voziti vozila; 9. znaki";same;C2e;;200;9;mandatory straight or left
+72;II-46.1;II;dovoljene smeri;same;C2d;;200;6;mandatory straight or right
+73;II-46.2;II;dovoljene smeri;same;C2f;;200;8;mandatory right or left
+74;II-47;II;obvezna vožnja mimo po desni strani;same;C4a;;200;37;keep right
+75;II-47.1;II;obvezna vožnja mimo po levi strani;same;C4b;;200;8;keep left
+76;II-48;II;krožni promet;same;C1;;200;17;roundabout (mandatory circulation)
+77;II-6;II;prepovedan promet za avtobuse;same;B5;;200;9;no buses
+78;II-7;II;prepovedan promet za tovorna vozila;same;B4;;200;22;no goods vehicles
+79;II-7.1;II;prepovedan promet za tovorna vozila, pri katerih največja dovoljena masa presega določeno;same;B13;;200;15;no goods vehicles over 3.5 t
+80;II-8;II;prepovedan promet za cisterne;same;B18;;200;7;no vehicles carrying dangerous goods
+81;III-1;III;prednost pred vozili z nasprotne smeri;same;P8;;200;13;priority over oncoming traffic
+82;III-10;III;avtocesta;variant;IZ1a;;200;16;"motorway; CZ sign is blue, SI green"
+83;III-105;III;stacionaža odseka ceste;none;;;200;40;stacionaza road-section marker, no CZ counterpart
+84;III-105.1;III;stacionaža odseka ceste (var.);none;;;200;10;stacionaza branch marker
+85;III-105.3;III;stacionaža odseka ceste na meji občine;none;;;200;10;stacionaza marker at the municipality border
+86;III-107-1;III;tabla za usmerjanje;variant;Z3 Z4a Z4b Z4a__alias337 Z4b__alias338;;211;19;deflector board with arrows at a sharp bend
+87;III-107-2;III;tabla za usmerjanje;variant;Z3 Z4a Z4b Z4a__alias337 Z4b__alias338;;200;16;deflector board with arrows at a sharp bend
+88;III-107.1-1;III;tabla za usmerjanje;variant;Z3 Z4a Z4b Z4a__alias337 Z4b__alias338;;200;21;deflector board, two arrows
+89;III-107.1-2;III;tabla za usmerjanje;variant;Z3 Z4a Z4b Z4a__alias337 Z4b__alias338;;200;18;deflector board, two arrows
+90;III-107.2-1;III;tabla za usmerjanje (150x50);variant;Z3 Z4a Z4b Z4a__alias337 Z4b__alias338;;200;14;wide deflector board (150x50 cm)
+91;III-107.2-2;III;tabla za usmerjanje (150x50);variant;Z3 Z4a Z4b Z4a__alias337 Z4b__alias338;;200;17;wide deflector board (150x50 cm)
+92;III-112;III;zapiranje prometnega pasu;variant;IP18b;;200;5;lane closed ahead (SI yellow panel)
+93;III-113;III;predznak za zapiranje prometnega pasu;partial;;IP18b;200;6;advance notice of a lane closure
+94;III-12;III;cesta, rezervirana za motorna vozila;variant;IZ2a;;200;10;"expressway; obsolete SI design"
+95;III-120;III;tabla ŠOLA;partial;;A12b;200;15;SI rectangular 'SOLA' school sign, CZ uses the triangle
+96;III-120-1;III;tabla šolska pot;partial;;A12b;201;21;SI fluorescent 'school route' panel
+97;III-120.1;III;tabla ŠOLA (var.);partial;;A12b;200;7;SI 'SOLA' variant
+98;III-123;III;samodejno merjenje hitrosti;same;IP31a;;200;8;automatic speed enforcement
+99;III-124;III;intervencijska pot;none;;;200;12;emergency-services route, no CZ counterpart
+100;III-14;III;prepovedano dajanje zvočnih znakov;same;IZ4a;;200;29;settlement (town/village) sign
+101;III-14.1;III;konec naselja;variant;IZ4a;;200;13;second layout of the settlement sign
+102;III-15;III;konec naselja;same;IZ4b;;200;17;end of settlement
+103;III-16;III;prenehanje prepovedi prehitevanja vseh motornih vozil, razen enoslednih;same;B21b;;200;11;end of no-overtaking
+104;III-18-40;III;prenehanje omejitve hitrosti;variant;B20b;;200;7;"end of speed limit 40; DFG splits by value"
+105;III-18-50;III;prenehanje omejitve hitrosti;variant;B20b;;200;11;"end of speed limit 50; DFG splits by value"
+106;III-18-60;III;prenehanje omejitve hitrosti;variant;B20b;;200;12;"end of speed limit 60; DFG splits by value"
+107;III-18-70;III;prenehanje omejitve hitrosti;variant;B20b;;200;10;"end of speed limit 70; DFG splits by value"
+108;III-2;III;enosmerna cesta;same;IP4a IP4b;;200;16;one-way street
+109;III-202-5;III;fluorescentna tabla nevaren cestni odsek;none;;;200;8;"fluorescent 'NEVAREN CESTNI ODSEK' accident panel; concept is A22"
+110;III-203-2;III;tabla meja EU / države;variant;IP30;;200;7;state border / EU border panel
+111;III-206-1;III;fluorescentna tabla pozor kolesarji;partial;;A19;200;10;fluorescent 'POZOR KOLE SARJI' cyclist panel
+112;III-21;III;prenehanje vseh prepovedi in omejitev;same;B26;;200;10;end of all restrictions
+113;III-23;III;konec kolesarske steze ali poti;same;C8b;;200;12;end of cycle path
+114;III-25;III;konec steze za pešce in kolesarje;same;C10b;;200;5;end of shared path
+115;III-25.1;III;konec steze za mešani promet pešcev in kolesarjev;same;C9b;;200;9;end of shared path
+116;III-27;III;območje kratkotrajnega parkiranja;partial;;IP11a IP12;200;11;short-stay parking zone
+117;III-29-30;III;območje omejene hitrosti;variant;IZ8a;;200;19;speed-limit zone 30
+118;III-29-40;III;območje omejene hitrosti;variant;IZ8a;;200;6;speed-limit zone 40
+119;III-3;III;prednostna cesta;same;P2;;211;78;priority road
+120;III-30-30;III;konec območja omejene hitrosti;variant;IZ8b;;200;20;end of speed-limit zone
+121;III-33;III;konec območja za pešce;same;IZ5a;;200;12;living street / pedestrian zone
+122;III-34;III;konec območja umirjenega prometa;same;IZ5b;;200;10;end of living street
+123;III-35;III;parkirni prostor;same;IP11a;;202;43;car park
+124;III-37;III;časovno omejeno parkiranje;variant;IP13b IP13c;;200;5;metered / disc parking
+125;III-39;III;postaja za prvo pomoč;same;IJ3;;200;7;first aid station
+126;III-40;III;delavnica za popravilo vozil;same;IJ8;;200;10;garage / repair
+127;III-42;III;postaja za bivalna vozila;partial;;IJ14b;200;10;advance caravan / camping site notice
+128;III-43;III;bencinska črpalka;same;IJ7;;200;17;petrol station
+129;III-45;III;restavracija;same;IJ11a;;200;18;restaurant
+130;III-46;III;bar;same;IJ11b;;200;10;refreshment
+131;III-47;III;urejen prostor za izletnike;same;IJ13;;200;6;rest area
+132;III-5;III;prehod za kolesarje;same;IP7;;200;6;cycle crossing
+133;III-50;III;taborišče;same;IJ14a IJ14c;;200;6;camping site
+134;III-54;III;avtobusno postajališče;variant;IJ4c;;200;33;"bus stop; CZ panel has a different layout"
+135;III-59;III;informacija;same;IJ5;;200;5;information point
+136;III-6;III;prehod za pešce;same;IP6;;207;62;pedestrian crossing
+137;III-64;III;številka serpentine;none;;;200;6;hairpin-bend number plate
+138;III-68;III;ime vodotoka;none;;;200;11;river-name plate
+139;III-74;III;radio;same;RADIO;;200;20;radio frequency panel
+140;III-77;III;vodovarstveno področje;none;;;200;15;water-protection area, not in the CZ codelist
+141;III-78;III;kolesarska povezava;variant;IS21a IS21b IS21c;;200;20;cycle route marker
+142;III-8-1;III;slepa cesta;same;IP10a;;200;19;dead end
+143;III-84;III;predkrižiščna tabla;variant;IS6b;;200;22;advance crossroads sign
+144;III-84-1;III;predkrižiščna tabla;variant;IS6b;;200;18;advance crossroads sign, variant
+145;III-85-2;III;razvrščanje vozil;variant;IP16 IP17;;200;20;lane arrangement
+146;III-85-3;III;razvrščanje vozil;variant;IP16 IP17;;200;15;lane arrangement
+147;III-85.1;III;razvrščanje vozil z imeni krajev;variant;IS11b IS11c;;200;22;lane / detour direction panel
+148;III-86-1;III;kažipot;variant;IS3b IS3c;;201;39;direction sign
+149;III-86-2;III;kažipot;variant;IS3b IS3c;;201;26;direction sign
+150;III-87;III;kažipotna tabla;variant;IS3a IS3b;;200;25;direction sign plate
+151;III-90;III;kažipot nad voziščem;variant;IS3b;;200;16;gantry direction sign
+152;III-90.1;III;kažipot nad voziščem;variant;IS3b;;201;21;gantry direction sign
+153;III-90.2;III;kažipot nad voziščem;variant;IS3b IS3c;;200;14;gantry direction sign
+154;III-91;III;kažipot za razvrščanje nad prometnimi pasovi;variant;IP19 IS3b;;200;9;lane assignment over the carriageway
+155;IV-1;IV;dopolnilna tabla z razdaljo;same;E3a E3b;;200;42;distance panel
+156;IV-1.1;IV;ki označuje razdaljo do mesta, na katerem stoji znak II-2 (Ustavi!), pri katerem mora voznik v vsakem primeru ustaviti vozilo;partial;;E3a;200;13;distance to the stopping point
+157;IV-10;IV;ki označuje mesto, na katerem je parkiranje rezervirano za vozila invalidov;variant;IP12;;200;10;reserved parking for disabled persons
+158;IV-11;IV;odvlek vozila / zasebno zemljišče;none;;;200;11;tow-away zone panel, not in the CZ codelist
+159;IV-12;IV;ob dežju;variant;E6;;200;5;'in wet weather'
+160;IV-12.1;IV;ob sneženju;none;;;200;9;"'in snowy weather'; CZ has only 'za mokra'"
+161;IV-13-1;IV;table za označitev oblike križišča;same;E2a E2b E2c;;200;7;intersection layout panel
+162;IV-13-2;IV;table za označitev oblike križišča;same;E2a E2b E2c;;200;11;intersection layout panel
+163;IV-13-3;IV;table za označitev oblike križišča;same;E2a E2b E2c;;200;11;intersection layout panel
+164;IV-13-4;IV;table za označitev oblike križišča;same;E2a E2b E2c;;200;12;intersection layout panel
+165;IV-13-5;IV;table za označitev oblike križišča;same;E2a E2b E2c;;200;14;intersection layout panel
+166;IV-13-6;IV;table za označitev oblike križišča;same;E2a E2b E2c;;200;10;intersection layout panel
+167;IV-13.1-2;IV;ob sneženju;same;E2b E2c;;200;7;intersection layout panel
+168;IV-13.1-3;IV;ob sneženju;same;E2b E2c;;200;9;intersection layout panel
+169;IV-13.1-4;IV;ob sneženju;same;E2b E2c;;200;5;intersection layout panel
+170;IV-16;IV;dopolnilna tabla kolesnice;none;;;200;8;'kolesnice' rut-depth panel
+171;IV-17;IV;dopolnilna tabla dvosmerni promet;partial;;E7a E7b;200;7;two-way / priority arrow panel
+172;IV-18;IV;dopolnilna tabla otroci;partial;;A12b;200;12;'children' supplementary panel
+173;IV-2;IV;dopolnilna tabla z dolžino odseka;same;E4;;238;106;length of the section
+174;IV-20-1;IV;dopolnilna tabla vinjeta/cestnina;variant;E11d;;200;12;toll / vignette panel
+175;IV-3-1;IV;ki označuje razdaljo med znakom, ob katerem je dopolnilna tabla, in objektom, prostorom ali delom ceste, na katerega se nanaša obvestilo;same;E3a E3b;;200;6;distance to the object
+176;IV-3-2;IV;ki označuje razdaljo med znakom, ob katerem je dopolnilna tabla, in objektom, prostorom ali delom ceste, na katerega se nanaša obvestilo;same;E3a E3b;;200;9;distance to the object
+177;IV-3-4;IV;ki označuje razdaljo med znakom, ob katerem je dopolnilna tabla, in objektom, prostorom ali delom ceste, na katerega se nanaša obvestilo;same;E3a E3b;;200;16;distance to the object
+178;IV-3-5;IV;ki označuje razdaljo med znakom, ob katerem je dopolnilna tabla, in objektom, prostorom ali delom ceste, na katerega se nanaša obvestilo;same;E3a E3b;;201;20;distance to the object
+179;IV-5;IV;ki vsebuje natančnejše pojasnilo znaka z besedami ali kako drugače, če to ni jasno določeno s simbolom znaka;none;;;492;181;free-text explanation panel, CZ has no such class
+180;IV-6;IV;snežne verige ali zimske gume;partial;;C15a;200;14;"supplementary panel for chains / winter tyres; nearest CZ is the winter-equipment sign"
+181;VI-2.1;VI;tabla usmerjevalne zapore;variant;Z4a Z4b Z4a__alias337 Z4b__alias338;;200;9;chevron diversion panel
+182;VI-3-1;VI;tabla pokončne zapore;variant;Z4c Z4d Z4c__alias339 Z4d__alias340;;200;12;vertical closure panel
+183;VI-3-2;VI;tabla pokončne zapore;variant;Z4c Z4d Z4c__alias339 Z4d__alias340;;200;6;vertical closure panel
+184;VI-3.1-1;VI;tabla pokončne zapore (zrcalna);variant;Z4c Z4d Z4c__alias339 Z4d__alias340;;200;15;vertical closure panel, mirrored
+185;VI-3.1-2;VI;tabla pokončne zapore (zrcalna);variant;Z4c Z4d Z4c__alias339 Z4d__alias340;;200;17;vertical closure panel, mirrored
+186;VI-8;VI;znak za označitev prometnega otoka;partial;;Z5d;200;28;yellow/black traffic-island marker
+187;VII-4;VII;lamela za naravno znamenitost ali objekt v naselju;variant;IS24a TURISTICKA;;200;9;destination blade
+188;VII-4-1;VII;lamela za naravno znamenitost;variant;IS24a TURISTICKA;;200;18;destination blade
+189;VII-4-2;VII;lamela za objekt v naselju;variant;IS24a TURISTICKA;;200;24;destination blade
+190;VII-4.1-1;VII;lamela za kulturni spomenik;variant;IS23 IS24b TURISTICKA;;200;9;cultural monument blade
+191;VII-4.3;VII;lamela za pomembnejše dejavnosti;variant;IS5 TURISTICKA;;200;19;important facilities blade
+192;VII-4.3-1;VII;lamela za pomembnejše dejavnosti;variant;IS5 TURISTICKA;;200;30;important facilities blade
+193;VII-4.3-2;VII;lamela za pomembnejše dejavnosti;variant;IS5 TURISTICKA;;200;18;important facilities blade
+194;VII-4.4-1;VII;lamela za gostinsko in drugo ponudbo;variant;IS4c TURISTICKA;;200;11;business / commercial blade
+195;VII-4.4-2;VII;lamela za gostinsko in drugo ponudbo;variant;IS4c TURISTICKA;;200;10;business / commercial blade
+196;X-1.1;X;prometno ogledalo;same;ZRCADLO;;306;76;road traffic mirror
+197;X-1.2;X;prometno ogledalo;same;ZRCADLO;;201;28;road traffic mirror
+198;X-4;X;trikotnik z utripajočima lučema;none;;;200;21;give-way triangle fitted with two flashing beacons
+199;X-6-3;X;spremenljiv znak hitrosti (VAUSI);none;;;200;6;variable speed-feedback sign (VAUSI)

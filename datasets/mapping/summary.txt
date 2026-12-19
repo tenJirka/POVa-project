@@ -1,0 +1,68 @@
+DFG tier same      105 classes   21335 train boxes  1889 test boxes
+DFG tier variant    62 classes   12412 train boxes   974 test boxes
+DFG tier partial    18 classes    3601 train boxes   214 test boxes
+DFG tier none       15 classes    3292 train boxes   361 test boxes
+DFG total    200 classes   40640 train boxes  3438 test boxes
+strict (same)           105/200 classes, DFG test boxes covered  54.9 %, train  52.5 %
+merged (same+variant)   167/200 classes, DFG test boxes covered  83.3 %, train  83.0 %
+any counterpart         185/200 classes, DFG test boxes covered  89.5 %, train  91.9 %
+Czech classes with a DFG counterpart: 146/365
+  strict (same)         97 CZ classes, Czech boxes covered  39.6 %
+  any counterpart      146 CZ classes, Czech boxes covered  54.0 %
+label_space.json: 143 merged labels + 34 dataset-only labels = 177 union labels
+  in all three datasets   32 | CZ+DFG only  108 | CZ+GTSDB only    3 | CZ only    0
+GTSDB tier same       31 classes     766 boxes
+GTSDB tier variant    11 classes     440 boxes
+GTSDB tier partial     1 classes       5 boxes
+GTSDB tier none        0 classes       0 boxes
+GTSDB total     43 classes    1211 boxes (train 658 val 194 test 359)
+GTSDB classes folded into a Czech label: 42/43 (99.6 % of boxes)
+Czech classes with a GTSDB counterpart: 37/365 (22.5 % of Czech boxes)
+
+Common evaluation space (tier same+variant, labels covered by all three):
+  labels                        DFG test boxes   GTSDB boxes   Czech boxes
+  all three datasets             32            819          717        23887
+  Czech + DFG                   140           2863          717        61942
+  Czech + GTSDB                  35            819          846        25013
+
+# Czech classes with no DFG counterpart (219), by box count:
+  352 Z11b                     7992  vodicí sloupek s odrazkou
+  130 E13                      6769  Střídavá jízda
+  310 Z11a                     4044  vodicí sloupek (bily/erveny)
+  325 BACK_OBDELNIK            3440  rub znacky (obdelnik)
+  324 BACK_KRUH                2427  rub znacky (kruh)
+  233 IS18b                    1639  Kilometrovník
+  326 BACK_PREDNOST            1606  rub znacky (dej prednost)
+  330 BACK_TROJUHELNIK         1310  rub znacky (trojuhelnik)
+  301 MOST                     1268  evidencni cislo mosta / mostni tabla
+  323 BACK_KOSOCTVEREC         1230  rub znacky (kosoctverec)
+  302 P1                       1080  Křižovatka s vedlejší pozemní komunikací
+  232 IS18a                     772  Kilometrovník
+  166 IJ4b                      764  Označník zastávky
+  313 Z11g                      751  ~vodicí sloupek erveny (var.)
+  248 IS22a                     623  Označ. ulice nebo veř. prostranství
+  329 BACK_STOP                 560  rub znacky (stuj)
+  136 E2d                       537  Tvar dvou křižovatek
+   84 BACK                      533  
+  257 IS24c                     447  Komunální cíl
+  230 IS16b                     446  Číslo silnice
+  304 P3                        417  Konec hlavní pozemní komunikace
+  201 IP22                      378  Protisměr
+   47 B12                       361  Zákaz vjezdu vyznačených vozidel
+  252 IS22e                     356  Označ. ulice nebo veř.prostranství
+  227 IS15a                     330  Jiný název
+   75 B32                       315  Jiný zákaz
+  177 IP10b                     303  Návěst před slepou pozem. kom.
+  281 IS9b                      296  Návěst před OK
+  250 IS22c                     293  Označ. ulice nebo veř.prostranství
+  149 E9                        284  Druh vozidla
+  226 IS14                      281  Hranice územ.celku
+  179 IP11b                     263  g-Parkoviště-varianty
+  163 IJ2                       255  Nemocnice
+  146 E8c                       253  Konec úseku
+   50 B15                       231  Zákaz vjezdu voz., šířka přesahuje vyznač. mez
+  247 IS21d                     225  Konec cyklistické trasy
+  235 IS19b                     224  Směrová tabule pro cyklisty (850x200)
+  104 C3a                       212  Přikázaný směr jízdy zde vpravo
+  251 IS22d                     212  Označ. ulice nebo veř.prostranství
+    2 A12a                      205  Chodci

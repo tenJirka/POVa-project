@@ -1,0 +1,366 @@
+cz_id;cz_class;cz_name;cz_boxes;tier;dfg_classes;gtsdb_classes
+0;A10;Světelné signály;293;same;I-20;traffic signal
+1;A11;Přechod pro chodce;366;same;I-14;pedestrian crossing
+2;A12a;Chodci;205;none;;
+3;A12b;Děti;798;same;I-15 III-120 III-120-1 III-120.1 IV-18;school crossing
+4;A12c;Osoby na osobních přepravnících;45;none;;
+5;A13;Zvířata;171;same;I-17;
+6;A14;Zvěř;309;same;I-18;animals
+7;A15;Práce na silnici;481;same;I-19;construction
+8;A16;Boční vítr;17;none;;
+9;A17;Odlétávající štěrk;84;none;;
+10;A18;Kamení na vozovce;142;variant;I-13 I-13.1;
+11;A19;Cyklisté;284;same;I-16 III-206-1;cycles crossing
+12;A1a;Zatáčka vpravo;193;same;I-1.1;bend right
+13;A1b;Zatáčka vlevo;176;same;I-1;bend left
+14;A20;Letadla;62;none;;
+15;A21;Tunel;48;none;;
+16;A22;Jiné nabezpečí;889;same;I-25;danger
+17;A23;Kolona;46;none;;
+18;A24;Náledí;247;same;I-32;snow
+19;A25;Tramvaj;35;none;;
+20;A26;Mlha;21;none;;
+21;A27;Nehoda;32;none;;
+22;A28;Nebezpečná krajnice;106;same;I-34;
+23;A29;Železniční přejezd se závorami;170;same;I-36;
+24;A2a;Dvojitá zatáčka, první vpravo;682;same;I-2.1;bend
+25;A2b;Dvojitá zatáčka, první vlevo;509;same;I-2;bend
+26;A3;Křižovatka;28;same;I-27 I-28 I-28.1 I-29 I-29.1;
+27;A30;Železniční přejezd bez závor;108;same;I-37;
+28;A31a;Návěstní deska (240m)-levá;251;same;I-39-3;
+29;A31b;Návěstní deska (160m)-levá;179;same;I-39-2;
+30;A31c;Návěstní deska (80m)-levá;153;same;I-39-1;
+31;A32a;Výstražný kříž-jednokolejný;292;same;I-38;
+32;A32b;Výstražný kříž-vícekolejný;171;none;;
+33;A33;Pohyblivý most;35;none;;
+34;A34;Nábřeží;37;none;;
+35;A4;Křižovatka s kruhovým objezdem;145;same;I-30;
+36;A5a;Nebezpečné klesání;224;same;I-3;
+37;A5b;Nebezpečné stoupání;197;same;I-4;
+38;A6a;Zúžená vozovka z obou stran;279;same;I-5;road narrows
+39;A6b;Zúžená vozovka z jedné strany;82;variant;I-5.1 I-5.2;
+40;A7a;Nerovnost vozovky;486;same;I-8 I-9;uneven road
+41;A7b;Zpomalovací práh;256;same;I-10;
+42;A8;Nebezpečí smyku;205;same;I-11;slippery road
+43;A9;Provoz v obou směrech;94;none;;
+44;B1;Zákaz vjezdu všech vozidel v obou směrech;2116;same;II-3;no traffic both ways
+45;B10;Zákaz vjezdu ručních vozíků;47;none;;
+46;B11;Zákaz vjezdu všech motorových vozidel;964;same;II-18 II-19-4;
+47;B12;Zákaz vjezdu vyznačených vozidel;361;none;;
+48;B13;(3,5t)-Zákaz vj. voz., hm. přesah. vyznač. mez;1372;same;II-22 II-7.1;
+49;B14;Zákaz vjezdu voz.,hm. připad. na nápr. přesah. mez;116;same;II-23;
+50;B15;Zákaz vjezdu voz., šířka přesahuje vyznač. mez;231;none;;
+51;B16;Zákaz vjezdu voz., výška přesahuje vyznač. mez;230;same;II-21;
+52;B17;Zákaz vj. voz. nebo s. voz., délka přesah. v. mez;139;none;;
+53;B18;Zákaz vjezdu voz. přeprav. neb. náklad;30;same;II-8;
+54;B19;Zákaz vj. voz. př. náklad, způsob. ohrož. ž. pr.;120;none;;
+55;B2;Zákaz vjezdu všech vozidel;905;same;II-4;no entry
+56;B20a;(5)-Nejvyšší dovolená rychlost;2532;variant;II-30-10 II-30-30 II-30-40 II-30-50 II-30-60 II-30-70;speed limit 100 speed limit 120 speed limit 20 speed limit 30 speed limit 50 speed limit 60 speed limit 70 speed limit 80
+57;B20b;(5)-Konec nejvyšší dovolené rychlosti;359;variant;III-18-40 III-18-50 III-18-60 III-18-70;restriction ends 80
+58;B21a;Zákaz předjíždění;267;same;II-28;no overtaking
+59;B21b;Konec zákazu předjíždění;306;same;III-16;restriction ends (overtaking)
+60;B22a;Zákaz předjíždění pro nákladní automobily;25;none;;no overtaking (trucks)
+61;B22b;Konec zákazu předjíždění pro nákl. automobily;21;none;;restriction ends (overtaking (trucks))
+62;B23a;Zákaz zvukových výstražných znamení;43;none;;
+63;B23b;Konec zákazu zvukových výstraž. znamení;36;none;;
+64;B24a;Zákaz odbočování vpravo;286;same;II-26.1;
+65;B24b;Zákaz odbočování vlevo;297;same;II-26;
+66;B25;Zákaz otáčení;80;none;;
+67;B26;Konec všech zákazů;299;same;III-21;restriction ends
+68;B27;Povinnost zastavit vozidlo;33;none;;
+69;B28;Zákaz zastavení;1432;same;II-34;
+70;B29;Zákaz stání;823;same;II-35;
+71;B3;Zákaz vjezdu všech m. voz. s výj. mot. bez p. v.;72;none;;
+72;B30;Zákaz vstupu chodců;204;same;II-17;
+73;B30a;(128×128), Z1 (93×126), Z2 (128×20), Z3 (128×49), Z4a (35×128), Z4b (35×128), Z4c (35×128), Z4d (34×128), Z4e (34×128), Z5a (43×126),;11;none;;
+74;B31;Zákaz vjezdu pro jezdce na zvířeti;14;none;;
+75;B32;Jiný zákaz;315;none;;
+76;B33;Zákaz vjezdu motor. voz. s přípoj. vozidlem;23;same;II-10.1;
+77;B34;Nejmenší vzdálenost mezi vozidly;54;none;;
+78;B4;Zákaz vjezdu nákladních automobilů;1029;same;II-7;no trucks
+79;B5;Zákaz vjezdu autobusů;60;same;II-6;
+80;B6;Zákaz vjezdu traktorů;80;none;;
+81;B7;Zákaz vjezdu motocyklů;8;none;;
+82;B8;Zákaz vjezdu jízdních kol;140;same;II-14;
+83;B9;Zákaz vjezdu potahových vozidel;43;partial;II-19-4;
+84;BACK;;533;none;;
+85;C1;Kruhový objezd;191;same;II-48;roundabout
+86;C10a;Stezka pro chodce a cyklisty dělená;107;same;II-42 II-42.1;
+87;C10b;Konec stezky pro chodce a cyklisty dělené;98;same;III-25;
+88;C11a;Stezka pro jezdce na zvířeti;25;none;;
+89;C11b;Konec stezky pro jezdce na zvířeti;29;none;;
+90;C12a;Přikázaný jízdní pruh;6;none;;
+91;C12b;Konec přikázaného jízdního pruhu;5;none;;
+92;C13a;Rozsviť světla;39;none;;
+93;C13b;Rozsviť světla-konec;31;none;;
+94;C14a;Jiný příkaz;163;none;;
+95;C14b;Konec jiného příkazu;30;none;;
+96;C15a;Zimní výbava;34;partial;IV-6;
+97;C15b;Zimní výbava-konec;38;none;;
+98;C2a;Přikázaný směr jízdy přímo;104;same;II-45;go straight
+99;C2b;Přikázaný směr jízdy vpravo;65;same;II-45.1;go right
+100;C2c;Přikázaný směr jízdy vlevo;35;same;II-45.2;go left
+101;C2d;Přikázaný směr jízdy přímo a vpravo;94;same;II-46.1;go right or straight
+102;C2e;Přikázaný směr jízdy přímo a vlevo;46;same;II-46;go left or straight
+103;C2f;Přikázaný směr jízdy vpravo a vlevo;53;same;II-46.2;
+104;C3a;Přikázaný směr jízdy zde vpravo;212;none;;
+105;C3b;Přikázaný směr jízdy zde vlevo;96;none;;
+106;C4a;Přikázaný směr objíždění vpravo;721;same;II-47;keep right
+107;C4b;Přikázaný směr objíždění vlevo;106;same;II-47.1;keep left
+108;C4c;Přikázaný směr objíždění vpravo a vlevo;103;none;;
+109;C5a;Sněhové řetězy (snow chains mandatory);61;same;II-39;
+110;C5b;Konec sněhových řetězů (end of the snow-chain duty);61;none;;
+111;C6a;Nejnižší dovolená rychlost;44;none;;
+112;C6b;(20)-Konec dovolené rychlosti;51;none;;
+113;C7a;Stezka pro chodce;118;same;II-41;
+114;C7b;Konec stezky pro chodce;48;none;;
+115;C8a;Stezka pro cyklisty;110;same;II-40;
+116;C8b;Konec stezky pro cyklisty;65;same;III-23;
+117;C9a;Stezka pro chodce a cyklisty společná;488;same;II-43;
+118;C9b;Konec stezky pro chodce a cyklisty společné;295;same;III-25.1;
+119;E1;Počet;200;none;;
+120;E10;Tvar křížení pozem. kom.s dráhou;32;none;;
+121;E11a;Bez časového poplatku;38;none;;
+122;E11b;S časovým poplatkem;20;none;;
+123;E11c;Bez mýtného;19;none;;
+124;E11d;S mýtným;105;variant;IV-20-1;
+125;E11e;Bez časového poplatku a mýtného;25;none;;
+126;E11f;S časovým poplatkem a mýtným;24;none;;
+127;E12a;Jízda cyklistů v protisměru;80;none;;
+128;E12b;Vjezd cyklistů v protisměru povolen;69;none;;
+129;E12c;Povolený směr jízdy cyklistů;13;none;;
+130;E13;Střídavá jízda;6769;none;;
+131;E14;Tranzit;67;none;;
+132;E17;Nedostatečný průjezdní profil vozovky;25;none;;
+133;E2a;Tvar křižovatky;22;same;IV-13-1 IV-13-2 IV-13-3 IV-13-4 IV-13-5 IV-13-6;
+134;E2b;Tvar křižovatky;2614;same;IV-13-1 IV-13-2 IV-13-3 IV-13-4 IV-13-5 IV-13-6 IV-13.1-2 IV-13.1-3 IV-13.1-4;
+135;E2c;Tvar křižovatky;62;same;IV-13-1 IV-13-2 IV-13-3 IV-13-4 IV-13-5 IV-13-6 IV-13.1-2 IV-13.1-3 IV-13.1-4;
+136;E2d;Tvar dvou křižovatek;537;none;;
+137;E3a;Vzdálenost;378;same;IV-1 IV-1.1 IV-3-1 IV-3-2 IV-3-4 IV-3-5;
+138;E3b;Vzdálenost;257;same;IV-1 IV-3-1 IV-3-2 IV-3-4 IV-3-5;
+139;E4;Délka úseku;625;same;IV-2;
+140;E5;Největší povolená hmotnost;23;none;;
+141;E6;Za mokra;55;variant;IV-12;
+142;E7a;Směrová šipka pro směr přímo;64;partial;IV-17;
+143;E7b;Směrová šipka pro odbočení;818;partial;IV-17;
+144;E8a;Začátek úseku;180;none;;
+145;E8b;Průběh úseku;86;none;;
+146;E8c;Konec úseku;253;none;;
+147;E8d;Úsek platnosti;193;none;;
+148;E8e;Úsek platnosti;142;none;;
+149;E9;Druh vozidla;284;none;;
+150;IJ1;Policie;125;none;;
+151;IJ10;Hotel nebo motel;179;none;;
+152;IJ11a;Restaurace;130;same;III-45;
+153;IJ11b;Občerstvení;68;same;III-46;
+154;IJ12;WC;32;none;;
+155;IJ13;Místo pro odpočinek;81;same;III-47;
+156;IJ14a;Tábořiště pro stany;26;same;III-50;
+157;IJ14b;Tábořiště pro obyt.přív.;26;partial;III-42;
+158;IJ14c;Táb. pro stany a obyt. přív.;142;same;III-50;
+159;IJ16;Silniční kaple;27;none;;
+160;IJ18a;Návěst před odpočívkou;68;none;;
+161;IJ18b;Návěst před odboč. na odpočívku;5;none;;
+162;IJ18c;Návěst pro odboč. na odpočívku;36;none;;
+163;IJ2;Nemocnice;255;none;;
+164;IJ3;První pomoc;146;same;III-39;
+165;IJ4a;Označník zastávky;59;none;;
+166;IJ4b;Označník zastávky;764;none;;
+167;IJ4c;Zastávka autobusu;788;variant;III-54;
+168;IJ4d;Zastávka tramvaje;37;none;;
+169;IJ4e;Zastávka trolejbusu;97;none;;
+170;IJ5;Informace;47;same;III-59;
+171;IJ6;Telefon;55;none;;
+172;IJ7;Čerpací stanice;105;same;III-43;
+173;IJ8;Opravna;153;same;III-40;
+174;IJ9;Stanice tech. kontroly;106;none;;
+175;IP1;Okruh;48;none;;
+176;IP10a;Slepá pozemní komunikace;888;same;III-8-1;
+177;IP10b;Návěst před slepou pozem. kom.;303;none;;
+178;IP11a;Parkoviště;601;same;III-27 III-35;
+179;IP11b;g-Parkoviště-varianty;263;none;;
+180;IP11c;Parkoviště podélné stání;190;none;;
+181;IP11d;Parkoviště chodník kol. nebo šik.;26;none;;
+182;IP11e;Parkoviště stání na chodníku podélné;46;none;;
+183;IP11f;Parkoviště část. chodník kol. nebo šik.;12;none;;
+184;IP11g;Parkoviště částeč. stání na chodníku podélné;83;none;;
+185;IP12;Vyhrazené parkoviště;1229;variant;III-27 IV-10;
+186;IP13a;Kryté parkoviště;71;none;;
+187;IP13b;Parkoviště s parkovacím kotoučem;212;variant;III-37;
+188;IP13c;Parkoviště s parkovacím automatem;358;variant;III-37;
+189;IP13d;Parkoviště P+R;27;none;;
+190;IP13e;Parkoviště K+R;32;none;;
+191;IP16;Uspořádání jízdních pruhů;37;variant;III-85-2 III-85-3;
+192;IP17;Uspořádání jízdních pruhů;17;variant;III-85-2 III-85-3;
+193;IP18a;Zvýšení počtu jízdních pruhů;31;none;;
+194;IP18b;Snížení počtu jízdních pruhů;61;variant;III-112 III-113;
+195;IP18c;Jízdní pruh pro pomalá vozidla;32;none;;
+196;IP19;Řadící pruhy;389;variant;III-91;
+197;IP2;Zpomalovací práh;180;none;;
+198;IP20a;Vyhrazený jízdní pruh;126;none;;
+199;IP20b;Vyhrazený jízdní pruh;50;none;;
+200;IP21;Omezení v jízdním pruhu;68;none;;
+201;IP22;Protisměr;378;none;;
+202;IP23a;Objíždění tramvaje;33;none;;
+203;IP24;Únikový pruh;23;none;;
+204;IP28a;Zpoplatnění provozu-silniční;72;none;;
+205;IP28b;Nejvyšší dovolené rychlosti-silniční;70;none;;
+206;IP29;Střídavé řazení;34;none;;
+207;IP3;Podchod nebo nadchod;68;none;;
+208;IP30;Státní hranice;76;variant;III-203-2;
+209;IP31a;Měření rychlosti;187;same;III-123;
+210;IP31b;Konec měření rychlosti;53;none;;
+211;IP32;Bezpečný odstup;36;none;;
+212;IP4a;Jednosměrný provoz;51;same;III-2;
+213;IP4b;Jednosměrný provoz;703;same;III-2;
+214;IP5;Doporučená rychlost;160;none;;
+215;IP6;Přechod pro chodce;2199;same;III-6;
+216;IP7;Přejezd pro cyklisty;117;same;III-5;
+217;IP9;Nouzové stání;48;none;;
+218;IS10a;Návěst změny směru jízdy;42;none;;
+219;IS10b;Návěst změny směru jízdy;29;none;;
+220;IS10c;Návěst změny sm. jízdy před přek.;116;none;;
+221;IS10d;Návěst změny sm. jízdy s omez.;77;none;;
+222;IS11a;Návěst před objížďkou;79;none;;
+223;IS11b;Sm. tabule pro vyznač. objížďky;159;variant;III-85.1;
+224;IS11c;Sm. tabule pro vyznač. objížďky;97;variant;III-85.1;
+225;IS13;Blízká návěst;9;none;;
+226;IS14;Hranice územ.celku;281;none;;
+227;IS15a;Jiný název;330;none;;
+228;IS15b;Jiný název;8;none;;
+229;IS16a;Číslo dálnice;32;none;;
+230;IS16b;Číslo silnice;446;none;;
+231;IS17;Číslo silnice pro mezinárodní provoz;133;none;;
+232;IS18a;Kilometrovník;772;none;;
+233;IS18b;Kilometrovník;1639;none;;
+234;IS19a;Směrová tabule pro cyklisty (700x200);108;none;;
+235;IS19b;Směrová tabule pro cyklisty (850x200);224;none;;
+236;IS19c;Směrová tabule pro cyklisty;199;none;;
+237;IS1a;Směrová tabule pro příjezd k dálnici;41;none;;
+238;IS1b;Směrová tabule pro příjezd k dálnici;114;none;;
+239;IS1c;Směrová tabule pro příjezd k dálnici;44;none;;
+240;IS1d;Směrová tabule před nájezdem na dálnici;2;none;;
+241;IS1e;Směrová tabule před nájezdem na dálnici;3;none;;
+242;IS1f;Směrová tabule před nájezdem na dálnici;36;none;;
+243;IS20;Návěst před křižovatkou pro cyklisty;192;none;;
+244;IS21a;Sm.tabulka pro cyklisty;961;variant;III-78;
+245;IS21b;Sm.tabulka pro cyklisty;304;variant;III-78;
+246;IS21c;Sm.tabulka pro cyklisty;449;variant;III-78;
+247;IS21d;Konec cyklistické trasy;225;none;;
+248;IS22a;Označ. ulice nebo veř. prostranství;623;none;;
+249;IS22b;Označ. ulice nebo veř. prostranství;160;none;;
+250;IS22c;Označ. ulice nebo veř.prostranství;293;none;;
+251;IS22d;Označ. ulice nebo veř.prostranství;212;none;;
+252;IS22e;Označ. ulice nebo veř.prostranství;356;none;;
+253;IS22f;Označ. ulice nebo veř.prostranství;119;none;;
+254;IS23;Návěst pro kult. nebo hist.cíl;133;variant;VII-4.1-1;
+255;IS24a;Kultur. nebo tur.cíl;223;variant;VII-4 VII-4-1 VII-4-2;
+256;IS24b;Směrová tabule pro kult. nebo tur.cíl;261;variant;VII-4.1-1;
+257;IS24c;Komunální cíl;447;none;;
+258;IS2a;Směrová tabule pro příjezd k SMV;14;none;;
+259;IS2b;Směrová tabule pro příjezd k SMV;19;none;;
+260;IS2c;Směrová tabule pro příjezd k SMV;22;none;;
+261;IS2d;Směrová tabule před nájezdem na SMV (přímo);3;none;;
+262;IS2e;Směrová tabule před nájezdem na SMV;46;none;;
+263;IS2f;Směrová tabule před nájezdem na SMV;8;none;;
+264;IS3a;Směrová tabule s cílem (přímo);561;variant;III-87;
+265;IS3b;Směrová tabule s cílem;863;variant;III-86-1 III-86-2 III-87 III-90 III-90.1 III-90.2 III-91;
+266;IS3c;Směrová tabule s cílem (vpravo);1304;variant;III-86-1 III-86-2 III-90.2;
+267;IS4a;Směrová tabule s místním cílem;119;none;;
+268;IS4b;Směrová tabule s místním cílem;111;none;;
+269;IS4c;Směrová tabule s místním cílem;248;variant;VII-4.4-1 VII-4.4-2;
+270;IS5;Směrová tabule s jiným cílem;85;variant;VII-4.3 VII-4.3-1 VII-4.3-2;
+271;IS6a;Označení křižovatky;51;none;;
+272;IS6b;Návěst před křižovatkou;41;variant;III-84 III-84-1;
+273;IS6e;Směr.návěst pro směr přímo;11;none;;
+274;IS6f;Směr.návěst před odbočením;9;none;;
+275;IS6g;Směr.návěst před odbočením;60;none;;
+276;IS7a;Směr.návěst pro odbočení;26;none;;
+277;IS7b;Směrová tabule pro výjezd;5;none;;
+278;IS8a;Dálková návěst s šipkou;85;none;;
+279;IS8b;Dál. návěst se vzdál.;39;none;;
+280;IS9a;Návěst před úr.křiž;183;none;;
+281;IS9b;Návěst před OK;296;none;;
+282;IS9c;Návěst před křiž. s omez.;196;none;;
+283;IS9d;Návěst před křiž. s omez.;54;none;;
+284;IZ1a;Dálnice;34;variant;III-10;
+285;IZ1b;Konec dálnice;29;none;;
+286;IZ2a;SMV;38;variant;III-12;
+287;IZ2b;Konec SMV;22;none;;
+288;IZ3a;Tunel;44;none;;
+289;IZ3b;Konec tunelu;31;none;;
+290;IZ4a;Obec;843;same;III-14 III-14.1;
+291;IZ4b;Konec obce;1012;same;III-15;
+292;IZ5a;Obytná zóna;717;same;III-33;
+293;IZ5b;Konec obytné zóny;328;same;III-34;
+294;IZ6a;Pěší zóna;55;none;;
+295;IZ6b;Konec pěší zóny;51;none;;
+296;IZ7a;Emisní zóna;44;none;;
+297;IZ8a;Zóna s doprav.omezením;766;variant;III-29-30 III-29-40;
+298;IZ8b;Konec zóny s doprav.omezením;394;variant;III-30-30;
+299;IZ9a;Zóna pro cyklisty;42;none;;
+300;IZ9b;Konec zóny pro cyklisty;29;none;;
+301;MOST;evidencni cislo mosta / mostni tabla;1268;none;;
+302;P1;Křižovatka s vedlejší pozemní komunikací;1080;none;;priority at next intersection
+303;P2;Hlavní pozemní komunikace;4538;same;III-3;priority road
+304;P3;Konec hlavní pozemní komunikace;417;none;;
+305;P4;Dej přednost v jízdě!;4195;same;II-1;give way
+306;P6;Stůj, dej přednost v jízdě!;973;same;II-2;stop
+307;P7;Přednost protijedoucích vozidel;234;same;II-33;
+308;P8;Přednost před protijedoucími vozidly;270;same;III-1;
+309;RADIO;informace o rozhlase;101;same;III-74;
+310;Z11a;vodicí sloupek (bily/erveny);4044;none;;
+311;Z11c;~vodicí sloupek (var.);35;none;;
+312;Z11e;~vodicí sloupek zeleny;71;none;;
+313;Z11g;~vodicí sloupek erveny (var.);751;none;;
+314;Z11h;~vodicí sloupek zeleny (var.);116;none;;
+315;Z3;usmerka (sipkova tabule);1391;variant;III-107-1 III-107-2 III-107.1-1 III-107.1-2 III-107.2-1 III-107.2-2;
+316;Z4a;smeryovaci tabla (sipky);348;variant;III-107-1 III-107-2 III-107.1-1 III-107.1-2 III-107.2-1 III-107.2-2 VI-2.1;
+317;Z4b;smeryovaci tabla vodorovna;341;variant;III-107-1 III-107-2 III-107.1-1 III-107.1-2 III-107.2-1 III-107.2-2 VI-2.1;
+318;Z4c;smeryovaci tabla svisla;37;variant;VI-3-1 VI-3-2 VI-3.1-1 VI-3.1-2;
+319;Z4d;~smeryovaci tabla svisla (var.);219;variant;VI-3-1 VI-3-2 VI-3.1-1 VI-3.1-2;
+320;Z4e;~smeryovaci tabla na zlutom podkladu;168;none;;
+321;Z5d;vystrazna tabla se zakladnou;46;partial;VI-8;
+322;ZRCADLO;dopravni zrcadlo;1187;same;X-1.1 X-1.2;
+323;BACK_KOSOCTVEREC;rub znacky (kosoctverec);1230;none;;
+324;BACK_KRUH;rub znacky (kruh);2427;none;;
+325;BACK_OBDELNIK;rub znacky (obdelnik);3440;none;;
+326;BACK_PREDNOST;rub znacky (dej prednost);1606;none;;
+327;BACK_PREJEZD;rub znacky (zeleznicni prejezd);67;none;;
+328;BACK_PREJEZD_VICE;rub znacky (prejezd, vicekolejny);25;none;;
+329;BACK_STOP;rub znacky (stuj);560;none;;
+330;BACK_TROJUHELNIK;rub znacky (trojuhelnik);1310;none;;
+331;E15;Kategorie tunelu;26;none;;
+332;IS11d;Sm. tabule pro vyznač. objížďky;0;none;;
+333;IS9e;Návěst před křiž. s omez.;4;none;;
+334;TURISTICKA;turisticka smerova tabule;110;variant;VII-4 VII-4-1 VII-4-2 VII-4.1-1 VII-4.3 VII-4.3-1 VII-4.3-2 VII-4.4-1 VII-4.4-2;
+335;Z1;dopravni kuzel;32;none;;
+336;Z2;docasna zarova tabule;5;none;;
+337;Z4a__alias337;smeryovaci tabla (sipky);0;variant;III-107-1 III-107-2 III-107.1-1 III-107.1-2 III-107.2-1 III-107.2-2 VI-2.1;
+338;Z4b__alias338;smeryovaci tabla vodorovna;0;variant;III-107-1 III-107-2 III-107.1-1 III-107.1-2 III-107.2-1 III-107.2-2 VI-2.1;
+339;Z4c__alias339;smeryovaci tabla svisla;0;variant;VI-3-1 VI-3-2 VI-3.1-1 VI-3.1-2;
+340;Z4d__alias340;~smeryovaci tabla svisla (var.);0;variant;VI-3-1 VI-3-2 VI-3.1-1 VI-3.1-2;
+341;Z5a;~vystrazny sloupek/tabla se srafovanim;3;none;;
+342;Z5b;~vystrazny sloupek se srafovanim;35;none;;
+343;Z5c;~vystrazny sloupek se srafovanim (var.);4;none;;
+344;Z6a;~zaradli/plot (sablon);0;none;;
+345;Z6b;~zaradli/plot (sablon);0;none;;
+346;Z7;~tabule se smerovou sipkou;12;none;;
+347;Z8a;~vystrazna tabla;0;none;;
+348;Z8b;~vystrazna tabla;0;none;;
+349;Z8c;~vystrazna tabla;0;none;;
+350;Z9;~vystrazna tabla;0;none;;
+351;Z10;~vodicici deska;0;none;;
+352;Z11b;vodicí sloupek s odrazkou;7992;none;;
+353;Z11d;~vodicí sloupek erveny;15;none;;
+354;Z11f;~vodicí sloupek modry;87;none;;
+355;Z12;~sloupek/deska (sablon);0;none;;
+356;E16;Vzdálenost k příští ČSPHM;0;none;;
+357;IJ17a;Truckpark;0;none;;
+358;IJ17b;Návěst před truckparkem;0;none;;
+359;IP23b;Objíždění tramvaje;0;none;;
+360;IP23c;Sjíždění v. hr. d. osob z tr. pásu;0;none;;
+361;IZ4c;Obec v jazyce nár.menšiny;0;none;;
+362;IZ4d;Konec obce v jazyce nár.menšiny;0;none;;
+363;IZ7b;Konec emisní zóny;0;none;;
+364;P5;Dej přednost v jízdě tramvaji!;0;none;;

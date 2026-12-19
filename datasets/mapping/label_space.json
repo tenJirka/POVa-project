@@ -1,0 +1,1571 @@
+{
+ "note": "union label space: 'merged' keys are Czech class ids (canonical) that the listed DFG classes fold into; 'dfg_only' keys are DFG-only classes that have no Czech counterpart and can only be learned from DFG",
+ "merge_tiers": [
+  "same",
+  "variant"
+ ],
+ "merged": {
+  "P2": {
+   "cz_id": 303,
+   "cz_boxes": 4538,
+   "cz_name": "Hlavní pozemní komunikace",
+   "dfg": [
+    "III-3"
+   ],
+   "gtsdb": "priority road"
+  },
+  "P4": {
+   "cz_id": 305,
+   "cz_boxes": 4195,
+   "cz_name": "Dej přednost v jízdě!",
+   "dfg": [
+    "II-1"
+   ],
+   "gtsdb": "give way"
+  },
+  "E2b": {
+   "cz_id": 134,
+   "cz_boxes": 2614,
+   "cz_name": "Tvar křižovatky",
+   "dfg": [
+    "IV-13-1",
+    "IV-13-2",
+    "IV-13-3",
+    "IV-13-4",
+    "IV-13-5",
+    "IV-13-6",
+    "IV-13.1-2",
+    "IV-13.1-3",
+    "IV-13.1-4"
+   ]
+  },
+  "B20a": {
+   "cz_id": 56,
+   "cz_boxes": 2532,
+   "cz_name": "(5)-Nejvyšší dovolená rychlost",
+   "dfg": [
+    "II-30-10",
+    "II-30-30",
+    "II-30-40",
+    "II-30-50",
+    "II-30-60",
+    "II-30-70"
+   ],
+   "gtsdb": "speed limit 80"
+  },
+  "IP6": {
+   "cz_id": 215,
+   "cz_boxes": 2199,
+   "cz_name": "Přechod pro chodce",
+   "dfg": [
+    "III-6"
+   ]
+  },
+  "B1": {
+   "cz_id": 44,
+   "cz_boxes": 2116,
+   "cz_name": "Zákaz vjezdu všech vozidel v obou směrech",
+   "dfg": [
+    "II-3"
+   ],
+   "gtsdb": "no traffic both ways"
+  },
+  "B28": {
+   "cz_id": 69,
+   "cz_boxes": 1432,
+   "cz_name": "Zákaz zastavení",
+   "dfg": [
+    "II-34"
+   ]
+  },
+  "Z3": {
+   "cz_id": 315,
+   "cz_boxes": 1391,
+   "cz_name": "usmerka (sipkova tabule)",
+   "dfg": [
+    "III-107-1",
+    "III-107-2",
+    "III-107.1-1",
+    "III-107.1-2",
+    "III-107.2-1",
+    "III-107.2-2"
+   ]
+  },
+  "B13": {
+   "cz_id": 48,
+   "cz_boxes": 1372,
+   "cz_name": "(3,5t)-Zákaz vj. voz., hm. přesah. vyznač. mez",
+   "dfg": [
+    "II-22",
+    "II-7.1"
+   ]
+  },
+  "IS3c": {
+   "cz_id": 266,
+   "cz_boxes": 1304,
+   "cz_name": "Směrová tabule s cílem (vpravo)",
+   "dfg": [
+    "III-86-1",
+    "III-86-2",
+    "III-90.2"
+   ]
+  },
+  "IP12": {
+   "cz_id": 185,
+   "cz_boxes": 1229,
+   "cz_name": "Vyhrazené parkoviště",
+   "dfg": [
+    "IV-10"
+   ]
+  },
+  "ZRCADLO": {
+   "cz_id": 322,
+   "cz_boxes": 1187,
+   "cz_name": "dopravni zrcadlo",
+   "dfg": [
+    "X-1.1",
+    "X-1.2"
+   ]
+  },
+  "P1": {
+   "cz_id": 302,
+   "cz_boxes": 1080,
+   "cz_name": "Křižovatka s vedlejší pozemní komunikací",
+   "dfg": [],
+   "gtsdb": "priority at next intersection"
+  },
+  "B4": {
+   "cz_id": 78,
+   "cz_boxes": 1029,
+   "cz_name": "Zákaz vjezdu nákladních automobilů",
+   "dfg": [
+    "II-7"
+   ],
+   "gtsdb": "no trucks"
+  },
+  "IZ4b": {
+   "cz_id": 291,
+   "cz_boxes": 1012,
+   "cz_name": "Konec obce",
+   "dfg": [
+    "III-15"
+   ]
+  },
+  "P6": {
+   "cz_id": 306,
+   "cz_boxes": 973,
+   "cz_name": "Stůj, dej přednost v jízdě!",
+   "dfg": [
+    "II-2"
+   ],
+   "gtsdb": "stop"
+  },
+  "B11": {
+   "cz_id": 46,
+   "cz_boxes": 964,
+   "cz_name": "Zákaz vjezdu všech motorových vozidel",
+   "dfg": [
+    "II-18"
+   ]
+  },
+  "IS21a": {
+   "cz_id": 244,
+   "cz_boxes": 961,
+   "cz_name": "Sm.tabulka pro cyklisty",
+   "dfg": [
+    "III-78"
+   ]
+  },
+  "B2": {
+   "cz_id": 55,
+   "cz_boxes": 905,
+   "cz_name": "Zákaz vjezdu všech vozidel",
+   "dfg": [
+    "II-4"
+   ],
+   "gtsdb": "no entry"
+  },
+  "A22": {
+   "cz_id": 16,
+   "cz_boxes": 889,
+   "cz_name": "Jiné nabezpečí",
+   "dfg": [
+    "I-25"
+   ],
+   "gtsdb": "danger"
+  },
+  "IP10a": {
+   "cz_id": 176,
+   "cz_boxes": 888,
+   "cz_name": "Slepá pozemní komunikace",
+   "dfg": [
+    "III-8-1"
+   ]
+  },
+  "IS3b": {
+   "cz_id": 265,
+   "cz_boxes": 863,
+   "cz_name": "Směrová tabule s cílem",
+   "dfg": [
+    "III-86-1",
+    "III-86-2",
+    "III-87",
+    "III-90",
+    "III-90.1",
+    "III-90.2",
+    "III-91"
+   ]
+  },
+  "IZ4a": {
+   "cz_id": 290,
+   "cz_boxes": 843,
+   "cz_name": "Obec",
+   "dfg": [
+    "III-14",
+    "III-14.1"
+   ]
+  },
+  "B29": {
+   "cz_id": 70,
+   "cz_boxes": 823,
+   "cz_name": "Zákaz stání",
+   "dfg": [
+    "II-35"
+   ]
+  },
+  "A12b": {
+   "cz_id": 3,
+   "cz_boxes": 798,
+   "cz_name": "Děti",
+   "dfg": [
+    "I-15"
+   ],
+   "gtsdb": "school crossing"
+  },
+  "IJ4c": {
+   "cz_id": 167,
+   "cz_boxes": 788,
+   "cz_name": "Zastávka autobusu",
+   "dfg": [
+    "III-54"
+   ]
+  },
+  "IZ8a": {
+   "cz_id": 297,
+   "cz_boxes": 766,
+   "cz_name": "Zóna s doprav.omezením",
+   "dfg": [
+    "III-29-30",
+    "III-29-40"
+   ]
+  },
+  "C4a": {
+   "cz_id": 106,
+   "cz_boxes": 721,
+   "cz_name": "Přikázaný směr objíždění vpravo",
+   "dfg": [
+    "II-47"
+   ],
+   "gtsdb": "keep right"
+  },
+  "IZ5a": {
+   "cz_id": 292,
+   "cz_boxes": 717,
+   "cz_name": "Obytná zóna",
+   "dfg": [
+    "III-33"
+   ]
+  },
+  "IP4b": {
+   "cz_id": 213,
+   "cz_boxes": 703,
+   "cz_name": "Jednosměrný provoz",
+   "dfg": [
+    "III-2"
+   ]
+  },
+  "A2a": {
+   "cz_id": 24,
+   "cz_boxes": 682,
+   "cz_name": "Dvojitá zatáčka, první vpravo",
+   "dfg": [
+    "I-2.1"
+   ]
+  },
+  "E4": {
+   "cz_id": 139,
+   "cz_boxes": 625,
+   "cz_name": "Délka úseku",
+   "dfg": [
+    "IV-2"
+   ]
+  },
+  "IP11a": {
+   "cz_id": 178,
+   "cz_boxes": 601,
+   "cz_name": "Parkoviště",
+   "dfg": [
+    "III-35"
+   ]
+  },
+  "IS3a": {
+   "cz_id": 264,
+   "cz_boxes": 561,
+   "cz_name": "Směrová tabule s cílem (přímo)",
+   "dfg": [
+    "III-87"
+   ]
+  },
+  "A2b": {
+   "cz_id": 25,
+   "cz_boxes": 509,
+   "cz_name": "Dvojitá zatáčka, první vlevo",
+   "dfg": [
+    "I-2"
+   ]
+  },
+  "C9a": {
+   "cz_id": 117,
+   "cz_boxes": 488,
+   "cz_name": "Stezka pro chodce a cyklisty společná",
+   "dfg": [
+    "II-43"
+   ]
+  },
+  "A7a": {
+   "cz_id": 40,
+   "cz_boxes": 486,
+   "cz_name": "Nerovnost vozovky",
+   "dfg": [
+    "I-8"
+   ],
+   "gtsdb": "uneven road"
+  },
+  "A15": {
+   "cz_id": 7,
+   "cz_boxes": 481,
+   "cz_name": "Práce na silnici",
+   "dfg": [
+    "I-19"
+   ],
+   "gtsdb": "construction"
+  },
+  "IS21c": {
+   "cz_id": 246,
+   "cz_boxes": 449,
+   "cz_name": "Sm.tabulka pro cyklisty",
+   "dfg": [
+    "III-78"
+   ]
+  },
+  "IZ8b": {
+   "cz_id": 298,
+   "cz_boxes": 394,
+   "cz_name": "Konec zóny s doprav.omezením",
+   "dfg": [
+    "III-30-30"
+   ]
+  },
+  "IP19": {
+   "cz_id": 196,
+   "cz_boxes": 389,
+   "cz_name": "Řadící pruhy",
+   "dfg": [
+    "III-91"
+   ]
+  },
+  "E3a": {
+   "cz_id": 137,
+   "cz_boxes": 378,
+   "cz_name": "Vzdálenost",
+   "dfg": [
+    "IV-1",
+    "IV-3-1",
+    "IV-3-2",
+    "IV-3-4",
+    "IV-3-5"
+   ]
+  },
+  "A11": {
+   "cz_id": 1,
+   "cz_boxes": 366,
+   "cz_name": "Přechod pro chodce",
+   "dfg": [
+    "I-14"
+   ],
+   "gtsdb": "pedestrian crossing"
+  },
+  "B20b": {
+   "cz_id": 57,
+   "cz_boxes": 359,
+   "cz_name": "(5)-Konec nejvyšší dovolené rychlosti",
+   "dfg": [
+    "III-18-40",
+    "III-18-50",
+    "III-18-60",
+    "III-18-70"
+   ],
+   "gtsdb": "restriction ends 80"
+  },
+  "IP13c": {
+   "cz_id": 188,
+   "cz_boxes": 358,
+   "cz_name": "Parkoviště s parkovacím automatem",
+   "dfg": [
+    "III-37"
+   ]
+  },
+  "Z4a": {
+   "cz_id": 316,
+   "cz_boxes": 348,
+   "cz_name": "smeryovaci tabla (sipky)",
+   "dfg": [
+    "III-107-1",
+    "III-107-2",
+    "III-107.1-1",
+    "III-107.1-2",
+    "III-107.2-1",
+    "III-107.2-2",
+    "VI-2.1"
+   ]
+  },
+  "Z4b": {
+   "cz_id": 317,
+   "cz_boxes": 341,
+   "cz_name": "smeryovaci tabla vodorovna",
+   "dfg": [
+    "III-107-1",
+    "III-107-2",
+    "III-107.1-1",
+    "III-107.1-2",
+    "III-107.2-1",
+    "III-107.2-2",
+    "VI-2.1"
+   ]
+  },
+  "IZ5b": {
+   "cz_id": 293,
+   "cz_boxes": 328,
+   "cz_name": "Konec obytné zóny",
+   "dfg": [
+    "III-34"
+   ]
+  },
+  "A14": {
+   "cz_id": 6,
+   "cz_boxes": 309,
+   "cz_name": "Zvěř",
+   "dfg": [
+    "I-18"
+   ],
+   "gtsdb": "animals"
+  },
+  "B21b": {
+   "cz_id": 59,
+   "cz_boxes": 306,
+   "cz_name": "Konec zákazu předjíždění",
+   "dfg": [
+    "III-16"
+   ],
+   "gtsdb": "restriction ends (overtaking)"
+  },
+  "IS21b": {
+   "cz_id": 245,
+   "cz_boxes": 304,
+   "cz_name": "Sm.tabulka pro cyklisty",
+   "dfg": [
+    "III-78"
+   ]
+  },
+  "B26": {
+   "cz_id": 67,
+   "cz_boxes": 299,
+   "cz_name": "Konec všech zákazů",
+   "dfg": [
+    "III-21"
+   ],
+   "gtsdb": "restriction ends"
+  },
+  "B24b": {
+   "cz_id": 65,
+   "cz_boxes": 297,
+   "cz_name": "Zákaz odbočování vlevo",
+   "dfg": [
+    "II-26"
+   ]
+  },
+  "C9b": {
+   "cz_id": 118,
+   "cz_boxes": 295,
+   "cz_name": "Konec stezky pro chodce a cyklisty společné",
+   "dfg": [
+    "III-25.1"
+   ]
+  },
+  "A10": {
+   "cz_id": 0,
+   "cz_boxes": 293,
+   "cz_name": "Světelné signály",
+   "dfg": [
+    "I-20"
+   ],
+   "gtsdb": "traffic signal"
+  },
+  "A32a": {
+   "cz_id": 31,
+   "cz_boxes": 292,
+   "cz_name": "Výstražný kříž-jednokolejný",
+   "dfg": [
+    "I-38"
+   ]
+  },
+  "B24a": {
+   "cz_id": 64,
+   "cz_boxes": 286,
+   "cz_name": "Zákaz odbočování vpravo",
+   "dfg": [
+    "II-26.1"
+   ]
+  },
+  "A19": {
+   "cz_id": 11,
+   "cz_boxes": 284,
+   "cz_name": "Cyklisté",
+   "dfg": [
+    "I-16"
+   ],
+   "gtsdb": "cycles crossing"
+  },
+  "A6a": {
+   "cz_id": 38,
+   "cz_boxes": 279,
+   "cz_name": "Zúžená vozovka z obou stran",
+   "dfg": [
+    "I-5"
+   ],
+   "gtsdb": "road narrows"
+  },
+  "P8": {
+   "cz_id": 308,
+   "cz_boxes": 270,
+   "cz_name": "Přednost před protijedoucími vozidly",
+   "dfg": [
+    "III-1"
+   ]
+  },
+  "B21a": {
+   "cz_id": 58,
+   "cz_boxes": 267,
+   "cz_name": "Zákaz předjíždění",
+   "dfg": [
+    "II-28"
+   ],
+   "gtsdb": "no overtaking"
+  },
+  "IS24b": {
+   "cz_id": 256,
+   "cz_boxes": 261,
+   "cz_name": "Směrová tabule pro kult. nebo tur.cíl",
+   "dfg": [
+    "VII-4.1-1"
+   ]
+  },
+  "E3b": {
+   "cz_id": 138,
+   "cz_boxes": 257,
+   "cz_name": "Vzdálenost",
+   "dfg": [
+    "IV-1",
+    "IV-3-1",
+    "IV-3-2",
+    "IV-3-4",
+    "IV-3-5"
+   ]
+  },
+  "A7b": {
+   "cz_id": 41,
+   "cz_boxes": 256,
+   "cz_name": "Zpomalovací práh",
+   "dfg": [
+    "I-10"
+   ]
+  },
+  "A31a": {
+   "cz_id": 28,
+   "cz_boxes": 251,
+   "cz_name": "Návěstní deska (240m)-levá",
+   "dfg": [
+    "I-39-3"
+   ]
+  },
+  "IS4c": {
+   "cz_id": 269,
+   "cz_boxes": 248,
+   "cz_name": "Směrová tabule s místním cílem",
+   "dfg": [
+    "VII-4.4-1",
+    "VII-4.4-2"
+   ]
+  },
+  "A24": {
+   "cz_id": 18,
+   "cz_boxes": 247,
+   "cz_name": "Náledí",
+   "dfg": [
+    "I-32"
+   ],
+   "gtsdb": "snow"
+  },
+  "P7": {
+   "cz_id": 307,
+   "cz_boxes": 234,
+   "cz_name": "Přednost protijedoucích vozidel",
+   "dfg": [
+    "II-33"
+   ]
+  },
+  "B16": {
+   "cz_id": 51,
+   "cz_boxes": 230,
+   "cz_name": "Zákaz vjezdu voz., výška přesahuje vyznač. mez",
+   "dfg": [
+    "II-21"
+   ]
+  },
+  "A5a": {
+   "cz_id": 36,
+   "cz_boxes": 224,
+   "cz_name": "Nebezpečné klesání",
+   "dfg": [
+    "I-3"
+   ]
+  },
+  "IS24a": {
+   "cz_id": 255,
+   "cz_boxes": 223,
+   "cz_name": "Kultur. nebo tur.cíl",
+   "dfg": [
+    "VII-4",
+    "VII-4-1",
+    "VII-4-2"
+   ]
+  },
+  "Z4d": {
+   "cz_id": 319,
+   "cz_boxes": 219,
+   "cz_name": "~smeryovaci tabla svisla (var.)",
+   "dfg": [
+    "VI-3-1",
+    "VI-3-2",
+    "VI-3.1-1",
+    "VI-3.1-2"
+   ]
+  },
+  "IP13b": {
+   "cz_id": 187,
+   "cz_boxes": 212,
+   "cz_name": "Parkoviště s parkovacím kotoučem",
+   "dfg": [
+    "III-37"
+   ]
+  },
+  "A8": {
+   "cz_id": 42,
+   "cz_boxes": 205,
+   "cz_name": "Nebezpečí smyku",
+   "dfg": [
+    "I-11"
+   ],
+   "gtsdb": "slippery road"
+  },
+  "B30": {
+   "cz_id": 72,
+   "cz_boxes": 204,
+   "cz_name": "Zákaz vstupu chodců",
+   "dfg": [
+    "II-17"
+   ]
+  },
+  "A5b": {
+   "cz_id": 37,
+   "cz_boxes": 197,
+   "cz_name": "Nebezpečné stoupání",
+   "dfg": [
+    "I-4"
+   ]
+  },
+  "A1a": {
+   "cz_id": 12,
+   "cz_boxes": 193,
+   "cz_name": "Zatáčka vpravo",
+   "dfg": [
+    "I-1.1"
+   ],
+   "gtsdb": "bend right"
+  },
+  "C1": {
+   "cz_id": 85,
+   "cz_boxes": 191,
+   "cz_name": "Kruhový objezd",
+   "dfg": [
+    "II-48"
+   ],
+   "gtsdb": "roundabout"
+  },
+  "IP31a": {
+   "cz_id": 209,
+   "cz_boxes": 187,
+   "cz_name": "Měření rychlosti",
+   "dfg": [
+    "III-123"
+   ]
+  },
+  "A31b": {
+   "cz_id": 29,
+   "cz_boxes": 179,
+   "cz_name": "Návěstní deska (160m)-levá",
+   "dfg": [
+    "I-39-2"
+   ]
+  },
+  "A1b": {
+   "cz_id": 13,
+   "cz_boxes": 176,
+   "cz_name": "Zatáčka vlevo",
+   "dfg": [
+    "I-1"
+   ],
+   "gtsdb": "bend left"
+  },
+  "A13": {
+   "cz_id": 5,
+   "cz_boxes": 171,
+   "cz_name": "Zvířata",
+   "dfg": [
+    "I-17"
+   ]
+  },
+  "A29": {
+   "cz_id": 23,
+   "cz_boxes": 170,
+   "cz_name": "Železniční přejezd se závorami",
+   "dfg": [
+    "I-36"
+   ]
+  },
+  "IS11b": {
+   "cz_id": 223,
+   "cz_boxes": 159,
+   "cz_name": "Sm. tabule pro vyznač. objížďky",
+   "dfg": [
+    "III-85.1"
+   ]
+  },
+  "A31c": {
+   "cz_id": 30,
+   "cz_boxes": 153,
+   "cz_name": "Návěstní deska (80m)-levá",
+   "dfg": [
+    "I-39-1"
+   ]
+  },
+  "IJ8": {
+   "cz_id": 173,
+   "cz_boxes": 153,
+   "cz_name": "Opravna",
+   "dfg": [
+    "III-40"
+   ]
+  },
+  "IJ3": {
+   "cz_id": 164,
+   "cz_boxes": 146,
+   "cz_name": "První pomoc",
+   "dfg": [
+    "III-39"
+   ]
+  },
+  "A4": {
+   "cz_id": 35,
+   "cz_boxes": 145,
+   "cz_name": "Křižovatka s kruhovým objezdem",
+   "dfg": [
+    "I-30"
+   ]
+  },
+  "A18": {
+   "cz_id": 10,
+   "cz_boxes": 142,
+   "cz_name": "Kamení na vozovce",
+   "dfg": [
+    "I-13",
+    "I-13.1"
+   ]
+  },
+  "IJ14c": {
+   "cz_id": 158,
+   "cz_boxes": 142,
+   "cz_name": "Táb. pro stany a obyt. přív.",
+   "dfg": [
+    "III-50"
+   ]
+  },
+  "B8": {
+   "cz_id": 82,
+   "cz_boxes": 140,
+   "cz_name": "Zákaz vjezdu jízdních kol",
+   "dfg": [
+    "II-14"
+   ]
+  },
+  "IS23": {
+   "cz_id": 254,
+   "cz_boxes": 133,
+   "cz_name": "Návěst pro kult. nebo hist.cíl",
+   "dfg": [
+    "VII-4.1-1"
+   ]
+  },
+  "IJ11a": {
+   "cz_id": 152,
+   "cz_boxes": 130,
+   "cz_name": "Restaurace",
+   "dfg": [
+    "III-45"
+   ]
+  },
+  "C7a": {
+   "cz_id": 113,
+   "cz_boxes": 118,
+   "cz_name": "Stezka pro chodce",
+   "dfg": [
+    "II-41"
+   ]
+  },
+  "IP7": {
+   "cz_id": 216,
+   "cz_boxes": 117,
+   "cz_name": "Přejezd pro cyklisty",
+   "dfg": [
+    "III-5"
+   ]
+  },
+  "B14": {
+   "cz_id": 49,
+   "cz_boxes": 116,
+   "cz_name": "Zákaz vjezdu voz.,hm. připad. na nápr. přesah. mez",
+   "dfg": [
+    "II-23"
+   ]
+  },
+  "C8a": {
+   "cz_id": 115,
+   "cz_boxes": 110,
+   "cz_name": "Stezka pro cyklisty",
+   "dfg": [
+    "II-40"
+   ]
+  },
+  "TURISTICKA": {
+   "cz_id": 334,
+   "cz_boxes": 110,
+   "cz_name": "turisticka smerova tabule",
+   "dfg": [
+    "VII-4",
+    "VII-4-1",
+    "VII-4-2",
+    "VII-4.1-1",
+    "VII-4.3",
+    "VII-4.3-1",
+    "VII-4.3-2",
+    "VII-4.4-1",
+    "VII-4.4-2"
+   ]
+  },
+  "A30": {
+   "cz_id": 27,
+   "cz_boxes": 108,
+   "cz_name": "Železniční přejezd bez závor",
+   "dfg": [
+    "I-37"
+   ]
+  },
+  "C10a": {
+   "cz_id": 86,
+   "cz_boxes": 107,
+   "cz_name": "Stezka pro chodce a cyklisty dělená",
+   "dfg": [
+    "II-42",
+    "II-42.1"
+   ]
+  },
+  "A28": {
+   "cz_id": 22,
+   "cz_boxes": 106,
+   "cz_name": "Nebezpečná krajnice",
+   "dfg": [
+    "I-34"
+   ]
+  },
+  "C4b": {
+   "cz_id": 107,
+   "cz_boxes": 106,
+   "cz_name": "Přikázaný směr objíždění vlevo",
+   "dfg": [
+    "II-47.1"
+   ],
+   "gtsdb": "keep left"
+  },
+  "IJ7": {
+   "cz_id": 172,
+   "cz_boxes": 105,
+   "cz_name": "Čerpací stanice",
+   "dfg": [
+    "III-43"
+   ]
+  },
+  "E11d": {
+   "cz_id": 124,
+   "cz_boxes": 105,
+   "cz_name": "S mýtným",
+   "dfg": [
+    "IV-20-1"
+   ]
+  },
+  "C2a": {
+   "cz_id": 98,
+   "cz_boxes": 104,
+   "cz_name": "Přikázaný směr jízdy přímo",
+   "dfg": [
+    "II-45"
+   ],
+   "gtsdb": "go straight"
+  },
+  "RADIO": {
+   "cz_id": 309,
+   "cz_boxes": 101,
+   "cz_name": "informace o rozhlase",
+   "dfg": [
+    "III-74"
+   ]
+  },
+  "C10b": {
+   "cz_id": 87,
+   "cz_boxes": 98,
+   "cz_name": "Konec stezky pro chodce a cyklisty dělené",
+   "dfg": [
+    "III-25"
+   ]
+  },
+  "IS11c": {
+   "cz_id": 224,
+   "cz_boxes": 97,
+   "cz_name": "Sm. tabule pro vyznač. objížďky",
+   "dfg": [
+    "III-85.1"
+   ]
+  },
+  "C2d": {
+   "cz_id": 101,
+   "cz_boxes": 94,
+   "cz_name": "Přikázaný směr jízdy přímo a vpravo",
+   "dfg": [
+    "II-46.1"
+   ],
+   "gtsdb": "go right or straight"
+  },
+  "IS5": {
+   "cz_id": 270,
+   "cz_boxes": 85,
+   "cz_name": "Směrová tabule s jiným cílem",
+   "dfg": [
+    "VII-4.3",
+    "VII-4.3-1",
+    "VII-4.3-2"
+   ]
+  },
+  "A6b": {
+   "cz_id": 39,
+   "cz_boxes": 82,
+   "cz_name": "Zúžená vozovka z jedné strany",
+   "dfg": [
+    "I-5.1",
+    "I-5.2"
+   ]
+  },
+  "IJ13": {
+   "cz_id": 155,
+   "cz_boxes": 81,
+   "cz_name": "Místo pro odpočinek",
+   "dfg": [
+    "III-47"
+   ]
+  },
+  "IP30": {
+   "cz_id": 208,
+   "cz_boxes": 76,
+   "cz_name": "Státní hranice",
+   "dfg": [
+    "III-203-2"
+   ]
+  },
+  "IJ11b": {
+   "cz_id": 153,
+   "cz_boxes": 68,
+   "cz_name": "Občerstvení",
+   "dfg": [
+    "III-46"
+   ]
+  },
+  "C2b": {
+   "cz_id": 99,
+   "cz_boxes": 65,
+   "cz_name": "Přikázaný směr jízdy vpravo",
+   "dfg": [
+    "II-45.1"
+   ],
+   "gtsdb": "go right"
+  },
+  "C8b": {
+   "cz_id": 116,
+   "cz_boxes": 65,
+   "cz_name": "Konec stezky pro cyklisty",
+   "dfg": [
+    "III-23"
+   ]
+  },
+  "E2c": {
+   "cz_id": 135,
+   "cz_boxes": 62,
+   "cz_name": "Tvar křižovatky",
+   "dfg": [
+    "IV-13-1",
+    "IV-13-2",
+    "IV-13-3",
+    "IV-13-4",
+    "IV-13-5",
+    "IV-13-6",
+    "IV-13.1-2",
+    "IV-13.1-3",
+    "IV-13.1-4"
+   ]
+  },
+  "C5a": {
+   "cz_id": 109,
+   "cz_boxes": 61,
+   "cz_name": "Sněhové řetězy (snow chains mandatory)",
+   "dfg": [
+    "II-39"
+   ]
+  },
+  "IP18b": {
+   "cz_id": 194,
+   "cz_boxes": 61,
+   "cz_name": "Snížení počtu jízdních pruhů",
+   "dfg": [
+    "III-112"
+   ]
+  },
+  "B5": {
+   "cz_id": 79,
+   "cz_boxes": 60,
+   "cz_name": "Zákaz vjezdu autobusů",
+   "dfg": [
+    "II-6"
+   ]
+  },
+  "E6": {
+   "cz_id": 141,
+   "cz_boxes": 55,
+   "cz_name": "Za mokra",
+   "dfg": [
+    "IV-12"
+   ]
+  },
+  "C2f": {
+   "cz_id": 103,
+   "cz_boxes": 53,
+   "cz_name": "Přikázaný směr jízdy vpravo a vlevo",
+   "dfg": [
+    "II-46.2"
+   ]
+  },
+  "IP4a": {
+   "cz_id": 212,
+   "cz_boxes": 51,
+   "cz_name": "Jednosměrný provoz",
+   "dfg": [
+    "III-2"
+   ]
+  },
+  "IJ5": {
+   "cz_id": 170,
+   "cz_boxes": 47,
+   "cz_name": "Informace",
+   "dfg": [
+    "III-59"
+   ]
+  },
+  "C2e": {
+   "cz_id": 102,
+   "cz_boxes": 46,
+   "cz_name": "Přikázaný směr jízdy přímo a vlevo",
+   "dfg": [
+    "II-46"
+   ],
+   "gtsdb": "go left or straight"
+  },
+  "IS6b": {
+   "cz_id": 272,
+   "cz_boxes": 41,
+   "cz_name": "Návěst před křižovatkou",
+   "dfg": [
+    "III-84",
+    "III-84-1"
+   ]
+  },
+  "IZ2a": {
+   "cz_id": 286,
+   "cz_boxes": 38,
+   "cz_name": "SMV",
+   "dfg": [
+    "III-12"
+   ]
+  },
+  "IP16": {
+   "cz_id": 191,
+   "cz_boxes": 37,
+   "cz_name": "Uspořádání jízdních pruhů",
+   "dfg": [
+    "III-85-2",
+    "III-85-3"
+   ]
+  },
+  "Z4c": {
+   "cz_id": 318,
+   "cz_boxes": 37,
+   "cz_name": "smeryovaci tabla svisla",
+   "dfg": [
+    "VI-3-1",
+    "VI-3-2",
+    "VI-3.1-1",
+    "VI-3.1-2"
+   ]
+  },
+  "C2c": {
+   "cz_id": 100,
+   "cz_boxes": 35,
+   "cz_name": "Přikázaný směr jízdy vlevo",
+   "dfg": [
+    "II-45.2"
+   ],
+   "gtsdb": "go left"
+  },
+  "IZ1a": {
+   "cz_id": 284,
+   "cz_boxes": 34,
+   "cz_name": "Dálnice",
+   "dfg": [
+    "III-10"
+   ]
+  },
+  "B18": {
+   "cz_id": 53,
+   "cz_boxes": 30,
+   "cz_name": "Zákaz vjezdu voz. přeprav. neb. náklad",
+   "dfg": [
+    "II-8"
+   ]
+  },
+  "A3": {
+   "cz_id": 26,
+   "cz_boxes": 28,
+   "cz_name": "Křižovatka",
+   "dfg": [
+    "I-27"
+   ]
+  },
+  "IJ14a": {
+   "cz_id": 156,
+   "cz_boxes": 26,
+   "cz_name": "Tábořiště pro stany",
+   "dfg": [
+    "III-50"
+   ]
+  },
+  "B22a": {
+   "cz_id": 60,
+   "cz_boxes": 25,
+   "cz_name": "Zákaz předjíždění pro nákladní automobily",
+   "dfg": [],
+   "gtsdb": "no overtaking (trucks)"
+  },
+  "B33": {
+   "cz_id": 76,
+   "cz_boxes": 23,
+   "cz_name": "Zákaz vjezdu motor. voz. s přípoj. vozidlem",
+   "dfg": [
+    "II-10.1"
+   ]
+  },
+  "E2a": {
+   "cz_id": 133,
+   "cz_boxes": 22,
+   "cz_name": "Tvar křižovatky",
+   "dfg": [
+    "IV-13-1",
+    "IV-13-2",
+    "IV-13-3",
+    "IV-13-4",
+    "IV-13-5",
+    "IV-13-6"
+   ]
+  },
+  "B22b": {
+   "cz_id": 61,
+   "cz_boxes": 21,
+   "cz_name": "Konec zákazu předjíždění pro nákl. automobily",
+   "dfg": [],
+   "gtsdb": "restriction ends (overtaking (trucks))"
+  },
+  "IP17": {
+   "cz_id": 192,
+   "cz_boxes": 17,
+   "cz_name": "Uspořádání jízdních pruhů",
+   "dfg": [
+    "III-85-2",
+    "III-85-3"
+   ]
+  },
+  "Z4a__alias337": {
+   "cz_id": 337,
+   "cz_boxes": 0,
+   "cz_name": "smeryovaci tabla (sipky)",
+   "dfg": [
+    "III-107-1",
+    "III-107-2",
+    "III-107.1-1",
+    "III-107.1-2",
+    "III-107.2-1",
+    "III-107.2-2",
+    "VI-2.1"
+   ]
+  },
+  "Z4b__alias338": {
+   "cz_id": 338,
+   "cz_boxes": 0,
+   "cz_name": "smeryovaci tabla vodorovna",
+   "dfg": [
+    "III-107-1",
+    "III-107-2",
+    "III-107.1-1",
+    "III-107.1-2",
+    "III-107.2-1",
+    "III-107.2-2",
+    "VI-2.1"
+   ]
+  },
+  "Z4c__alias339": {
+   "cz_id": 339,
+   "cz_boxes": 0,
+   "cz_name": "smeryovaci tabla svisla",
+   "dfg": [
+    "VI-3-1",
+    "VI-3-2",
+    "VI-3.1-1",
+    "VI-3.1-2"
+   ]
+  },
+  "Z4d__alias340": {
+   "cz_id": 340,
+   "cz_boxes": 0,
+   "cz_name": "~smeryovaci tabla svisla (var.)",
+   "dfg": [
+    "VI-3-1",
+    "VI-3-2",
+    "VI-3.1-1",
+    "VI-3.1-2"
+   ]
+  }
+ },
+ "other_only": {
+  "IV-5": {
+   "dfg_id": 179,
+   "tier": "none",
+   "dfg_train": 492,
+   "dfg_test": 181,
+   "nearest_cz": "",
+   "note": "free-text explanation panel, CZ has no such class"
+  },
+  "III-105": {
+   "dfg_id": 83,
+   "tier": "none",
+   "dfg_train": 200,
+   "dfg_test": 40,
+   "nearest_cz": "",
+   "note": "stacionaza road-section marker, no CZ counterpart"
+  },
+  "VI-8": {
+   "dfg_id": 186,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 28,
+   "nearest_cz": "Z5d",
+   "note": "yellow/black traffic-island marker"
+  },
+  "III-120-1": {
+   "dfg_id": 96,
+   "tier": "partial",
+   "dfg_train": 201,
+   "dfg_test": 21,
+   "nearest_cz": "A12b",
+   "note": "SI fluorescent 'school route' panel"
+  },
+  "X-4": {
+   "dfg_id": 198,
+   "tier": "none",
+   "dfg_train": 200,
+   "dfg_test": 21,
+   "nearest_cz": "",
+   "note": "give-way triangle fitted with two flashing beacons"
+  },
+  "III-120": {
+   "dfg_id": 95,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 15,
+   "nearest_cz": "A12b",
+   "note": "SI rectangular 'SOLA' school sign, CZ uses the triangle"
+  },
+  "III-77": {
+   "dfg_id": 140,
+   "tier": "none",
+   "dfg_train": 200,
+   "dfg_test": 15,
+   "nearest_cz": "",
+   "note": "water-protection area, not in the CZ codelist"
+  },
+  "IV-6": {
+   "dfg_id": 180,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 14,
+   "nearest_cz": "C15a",
+   "note": "supplementary panel for chains / winter tyres; nearest CZ is the winter-equipment sign"
+  },
+  "I-28": {
+   "dfg_id": 17,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 13,
+   "nearest_cz": "A3",
+   "note": "priority road bends left; CZ = A3 + E2 shape panel"
+  },
+  "II-32": {
+   "dfg_id": 57,
+   "tier": "none",
+   "dfg_train": 200,
+   "dfg_test": 13,
+   "nearest_cz": "",
+   "note": "customs stop - not in the Czech codelist"
+  },
+  "IV-1.1": {
+   "dfg_id": 156,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 13,
+   "nearest_cz": "E3a",
+   "note": "distance to the stopping point"
+  },
+  "III-124": {
+   "dfg_id": 99,
+   "tier": "none",
+   "dfg_train": 200,
+   "dfg_test": 12,
+   "nearest_cz": "",
+   "note": "emergency-services route, no CZ counterpart"
+  },
+  "IV-18": {
+   "dfg_id": 172,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 12,
+   "nearest_cz": "A12b",
+   "note": "'children' supplementary panel"
+  },
+  "I-28.1": {
+   "dfg_id": 18,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 11,
+   "nearest_cz": "A3",
+   "note": "priority road bends right; CZ = A3 + E2 shape panel"
+  },
+  "I-9": {
+   "dfg_id": 36,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 11,
+   "nearest_cz": "A7a",
+   "note": "road dip; CZ has no separate dip sign"
+  },
+  "II-19-4": {
+   "dfg_id": 42,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 11,
+   "nearest_cz": "B11 B9",
+   "note": "no motor + horse-drawn vehicles; CZ splits them"
+  },
+  "III-27": {
+   "dfg_id": 116,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 11,
+   "nearest_cz": "IP11a IP12",
+   "note": "short-stay parking zone"
+  },
+  "III-68": {
+   "dfg_id": 138,
+   "tier": "none",
+   "dfg_train": 200,
+   "dfg_test": 11,
+   "nearest_cz": "",
+   "note": "river-name plate"
+  },
+  "IV-11": {
+   "dfg_id": 158,
+   "tier": "none",
+   "dfg_train": 200,
+   "dfg_test": 11,
+   "nearest_cz": "",
+   "note": "tow-away zone panel, not in the CZ codelist"
+  },
+  "III-105.1": {
+   "dfg_id": 84,
+   "tier": "none",
+   "dfg_train": 200,
+   "dfg_test": 10,
+   "nearest_cz": "",
+   "note": "stacionaza branch marker"
+  },
+  "III-105.3": {
+   "dfg_id": 85,
+   "tier": "none",
+   "dfg_train": 200,
+   "dfg_test": 10,
+   "nearest_cz": "",
+   "note": "stacionaza marker at the municipality border"
+  },
+  "III-206-1": {
+   "dfg_id": 111,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 10,
+   "nearest_cz": "A19",
+   "note": "fluorescent 'POZOR KOLE SARJI' cyclist panel"
+  },
+  "III-42": {
+   "dfg_id": 127,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 10,
+   "nearest_cz": "IJ14b",
+   "note": "advance caravan / camping site notice"
+  },
+  "I-29.1": {
+   "dfg_id": 20,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 9,
+   "nearest_cz": "A3",
+   "note": "merge from the right; CZ has no merge warning sign"
+  },
+  "IV-12.1": {
+   "dfg_id": 160,
+   "tier": "none",
+   "dfg_train": 200,
+   "dfg_test": 9,
+   "nearest_cz": "",
+   "note": "'in snowy weather'; CZ has only 'za mokra'"
+  },
+  "III-202-5": {
+   "dfg_id": 109,
+   "tier": "none",
+   "dfg_train": 200,
+   "dfg_test": 8,
+   "nearest_cz": "",
+   "note": "fluorescent 'NEVAREN CESTNI ODSEK' accident panel; concept is A22"
+  },
+  "IV-16": {
+   "dfg_id": 170,
+   "tier": "none",
+   "dfg_train": 200,
+   "dfg_test": 8,
+   "nearest_cz": "",
+   "note": "'kolesnice' rut-depth panel"
+  },
+  "III-120.1": {
+   "dfg_id": 97,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 7,
+   "nearest_cz": "A12b",
+   "note": "SI 'SOLA' variant"
+  },
+  "IV-17": {
+   "dfg_id": 171,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 7,
+   "nearest_cz": "E7a E7b",
+   "note": "two-way / priority arrow panel"
+  },
+  "III-113": {
+   "dfg_id": 93,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 6,
+   "nearest_cz": "IP18b",
+   "note": "advance notice of a lane closure"
+  },
+  "III-64": {
+   "dfg_id": 137,
+   "tier": "none",
+   "dfg_train": 200,
+   "dfg_test": 6,
+   "nearest_cz": "",
+   "note": "hairpin-bend number plate"
+  },
+  "X-6-3": {
+   "dfg_id": 199,
+   "tier": "none",
+   "dfg_train": 200,
+   "dfg_test": 6,
+   "nearest_cz": "",
+   "note": "variable speed-feedback sign (VAUSI)"
+  },
+  "I-29": {
+   "dfg_id": 19,
+   "tier": "partial",
+   "dfg_train": 200,
+   "dfg_test": 5,
+   "nearest_cz": "A3",
+   "note": "merge from the left; CZ has no merge warning sign"
+  },
+  "GTSDB:bend": {
+   "gtsdb_id": 1,
+   "tier": "partial",
+   "gtsdb_boxes": 5,
+   "nearest_cz": "A2a A2b",
+   "note": "German 'kurvenreiche Strecke' = 3+ bends"
+  }
+ },
+ "n_merged": 143,
+ "n_dataset_only": 34,
+ "n_total": 177,
+ "n_in_all_three": 32,
+ "n_cz_and_dfg": 108,
+ "n_cz_and_gtsdb": 3,
+ "n_cz_only": 0
+}

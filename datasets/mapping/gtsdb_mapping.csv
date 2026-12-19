@@ -1,0 +1,44 @@
+gtsdb_id;gtsdb_class;tier;merge_into;dfg_classes;boxes_train;boxes_val;boxes_test;note
+0;animals;variant;A14;I-18;1;0;1;"German Wildwechsel (deer/boar); CZ A13 is cattle"
+1;bend;partial;;I-2 I-2.1;0;5;0;German 'kurvenreiche Strecke' = 3+ bends
+2;bend left;same;A1b;I-1;1;1;0;
+3;bend right;same;A1a;I-1.1;7;2;0;
+4;construction;same;A15;I-19;14;7;10;
+5;cycles crossing;same;A19;I-16;3;1;1;
+6;danger;same;A22;I-25;25;2;11;
+7;give way;same;P4;II-1;29;23;31;
+8;go left;same;C2c;II-45.2;7;2;3;DFG numbers the left/right pair the other way round
+9;go left or straight;same;C2e;II-46;0;1;1;
+10;go right;same;C2b;II-45.1;11;2;3;
+11;go right or straight;same;C2d;II-46.1;5;3;1;
+12;go straight;same;C2a;II-45;8;7;5;
+13;keep left;same;C4b;II-47.1;3;1;2;
+14;keep right;same;C4a;II-47;38;19;31;
+15;no entry;same;B2;II-4;21;4;4;red disc with a white bar in all three
+16;no overtaking;same;B21a;II-28;20;12;9;DFG II-28 is the no-overtaking sign
+17;no overtaking (trucks);same;B22a;;60;3;17;DFG has no overtaking prohibition class
+18;no traffic both ways;same;B1;II-3;8;2;5;red ring
+19;no trucks;same;B4;II-7;5;2;1;may mix StVO 253 and 259 in GTSDB
+20;pedestrian crossing;same;A11;I-14;0;3;0;
+21;priority at next intersection;same;P1;;23;3;12;Czech P1 has the identical arrow+triangle design
+22;priority road;same;P2;III-3;32;22;31;yellow diamond
+23;restriction ends;variant;B26;III-21;3;0;5;Czech one grey stripe, German four
+24;restriction ends 80;variant;B20b;;15;2;2;DFG splits end-of-limit by value, no 80 class
+25;restriction ends (overtaking);same;B21b;III-16;6;0;1;
+26;restriction ends (overtaking (trucks));same;B22b;;7;0;4;DFG has no such class
+27;road narrows;same;A6a;I-5;1;1;3;"StVO 101 narrows on both sides = CZ A6a; CZ A6b is one-sided"
+28;roundabout;same;C1;II-48;3;4;3;
+29;school crossing;same;A12b;I-15;8;1;5;
+30;slippery road;same;A8;I-11;5;8;7;
+31;snow;same;A24;I-32;11;3;2;snowflake triangle
+32;speed limit 100;variant;B20a;;37;0;4;DFG has no 100 class
+33;speed limit 120;variant;B20a;;45;2;10;DFG has no 120 class
+34;speed limit 20;variant;B20a;;3;1;0;DFG has no 20 class
+35;speed limit 30;variant;B20a;II-30-30;36;12;31;value-split class
+36;speed limit 50;variant;B20a;II-30-50;45;14;22;value-split class
+37;speed limit 60;variant;B20a;II-30-60;15;6;9;value-split class
+38;speed limit 70;variant;B20a;II-30-70;26;5;37;value-split class
+39;speed limit 80;variant;B20a;;34;3;14;DFG has no 80 class
+40;stop;same;P6;II-2;19;3;10;
+41;traffic signal;same;A10;I-20;9;2;7;
+42;uneven road;same;A7a;I-8;9;0;4;
