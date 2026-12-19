@@ -73,9 +73,14 @@ yolo detect train data=datasets/school-data/dataset_by_source/dataset.yaml model
 ```
 
 The corpus also contains *excluded* signs: real signs deliberately left
-unannotated, so they are visible in the frame but absent from the labels. Before
-serious training, render a copy with those signs inpainted out
-(`--synthetic none`).
+unannotated, because the annotator judged them not recognisable to a human. That
+is an annotation policy, not a gap: the model is supposed to behave the same way
+and not detect them, so those visible-but-unlabelled signs are **correct
+negatives** and we train on the corpus exactly as delivered. The corpus README's
+advice to first render a copy with them inpainted out (`--synthetic none`)
+belongs to the corpus's synthetic-sign-injection workflow and is deliberately
+**not** reproduced here — see repo README, "Unannotated signs are negatives, not
+label noise".
 
 ### Missing from `school-data/` — only on the annotator machine
 
@@ -90,14 +95,12 @@ The export came from `/mnt/HDD/sdz-annotator` (not mounted on this workstation, 
 | `config/data.yaml`, `config/split.json` | annotator class list + fixed split |
 | `tools/render_synthetic.py` (+ `compose.py`), `tools/export_by_source.py` | render / export generators |
 
-The annotator machine is not reachable from here, so the excluded-sign step is
-reproduced locally instead: `pova.online.mine_excluded` recovers the regions from
-the dashcam structure (a detection tracked >=15 consecutive frames that overlaps
-no annotation in any frame), and `pova.common.inpaint_excluded` renders
-`datasets/school-data-rendered/` — the stand-in for `render_synthetic.py
---synthetic none`. Train through it via `union_dataset --school-root`
-(see repo README, "Excluded signs"). The synthetic-sign injection step
-(`.synthetic.json` + `_patches/`) remains unreproducible and is simply skipped.
+Nothing here needs recovering. Because an excluded sign is a *negative*, the
+missing `.excluded.txt` costs us nothing: training already sees the right target
+(no detection there), and at scoring time a prediction inside such a region is a
+correct false positive that *should* be penalised. The synthetic-sign injection
+step (`.synthetic.json` + `_patches/`) is not reproducible and is simply skipped
+— synthetic signs were never part of our corpus.
 
 ---
 

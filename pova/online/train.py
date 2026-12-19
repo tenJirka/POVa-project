@@ -3,7 +3,7 @@
 One detector for everything (Czech school-data + DFG + GTSDB merged in the
 union label space, see pova/common/union_dataset.py).
 
-    .venv/bin/python -m pova.online.train --name union11s_pass1      # pass 1
+    .venv/bin/python -m pova.online.train --name union11s            # the run
     .venv/bin/python -m pova.online.train --smoke                    # tiny CI
 """
 from __future__ import annotations

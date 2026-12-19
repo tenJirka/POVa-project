@@ -37,7 +37,8 @@ remapped into the union space.
 ## Train (the big runs — ~16 GB VRAM)
 
 ```bash
-# 0. deal with the excluded signs FIRST (see next section), then:
+# 0. no preprocessing of school-data needed -- see "Unannotated signs are
+#    negatives, not label noise" below; the corpus is trained on as delivered
 
 # 1. integration check first (~30 min on GPU): tiny model, GTSDB-sized subset
 .venv/bin/python -m pova.common.union_dataset --out datasets/union_smoke \
@@ -64,40 +65,36 @@ next to `args.yaml`, so any number can be traced to the precision that made it.
 | YOLO detector (`pova.online.train`) | **fp16** | conv fwd+bwd is 13–24% faster than bf16 on gfx1201 |
 | ViT classifier (`pova.offline.train_vit`) | **bf16** | matmul/attention 2–6% faster than fp16, and it never overflows so no GradScaler |
 | scoring (`pova.online.evaluate`) | **fp32** | a reported mAP must not move because inference went through autocast |
-| mining (`pova.online.mine_excluded`) | **fp16** | pure inference; precision cannot change which region is erased |
 
 Master weights, gradients and the loss stay fp32 in every case — only the
 compute path is narrow. The numbers above come from `scripts/precision_bench.py`
 (real `torch.autocast`, forward and forward+backward, interleaved medians);
 re-run it after a ROCm/driver/torch upgrade before trusting the defaults.
 
-## Excluded signs (the annotator's `.excluded.txt` files are not here)
+## Unannotated signs are negatives, not label noise
 
-school-data contains ~76 745 real signs deliberately left unannotated. They
-would teach the detector "sign = background" and poison school-side scoring.
-The corpus README prescribes inpainting them out
-(`render_synthetic.py --synthetic none`) but that renderer lives on the
-annotator machine — so we recover the regions ourselves and reproduce the
-step locally:
+school-data shows ~76 745 real signs with no annotation **on purpose**: the
+annotator excluded signs a human cannot recognise, and the model is meant to
+behave the same way — not detect them. Those pixels are therefore correct
+background, the corpus is trained on exactly as delivered, and there is one
+training pass (no mining, no masking, no inpainting, no second pass):
 
 ```bash
-# 1. pass-1 detector on the union as-is (labels still noisy -- fine for mining)
-.venv/bin/python -m pova.online.train --name union11s_pass1
-
-# 2. mine: an excluded sign = a detection tracked across >=15 consecutive
-#    frames that overlaps NO annotation in ANY frame (dashcam structure makes
-#    this near-unambiguous)
-.venv/bin/python -m pova.online.mine_excluded --weights runs/union11s_pass1/weights/best.pt
-
-# 3. render an excluded-free copy of school-data (inpaint Telea; untouched
-#    images symlinked; regions overlapping annotated signs are NEVER painted)
-.venv/bin/python -m pova.common.inpaint_excluded
-
-# 4. rebuild the union on the rendered root -- everything downstream inherits it
-.venv/bin/python -m pova.common.union_dataset --school-root datasets/school-data-rendered
-.venv/bin/python scripts/check_union.py --full
-.venv/bin/python -m pova.online.train --name union11s       # the real run
+.venv/bin/python -m pova.online.train --name union11s
 ```
+
+The corpus README recommends rendering those signs out first
+(`render_synthetic.py --synthetic none`, a tool that only exists on the
+annotator's machine). We deliberately do **not** reproduce that step: it serves
+the corpus's synthetic-sign-injection workflow, not a detector that is supposed
+to ignore unrecognisable signs.
+
+Read the two benchmark numbers with that in mind — the difficulty policies
+differ. school-data keeps unrecognisable signs in the picture as negatives, so a
+detection there is a *correct* false positive and must cost mAP; DFG instead
+removes its difficult samples from training **and** scoring (`ignore=True`, 955
+of 4 393 instances in `default/test.json`). The school and DFG mAP are therefore
+not measured under the same conditions.
 
 ## Evaluate one checkpoint everywhere
 
