@@ -17,13 +17,21 @@ through the same crosswalk as the boxes).
 
     .venv/bin/python -m pova.offline.build_crops            # full
     .venv/bin/python -m pova.offline.build_crops --splits val --limit 150 --out datasets/crops_smoke
+
+The per-image decode+crop+encode loop is the CPU-bound cost, so it runs in a
+process pool (--jobs N, 0 = all cores; 1 = single core). Manifest row order and
+counts are identical regardless of --jobs: workers only write their crop files
+and return their rows, the parent still writes manifest.csv in split/image/box
+order. The DFG copy stage (--dfg-crops-min) is plain file I/O and stays serial.
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import os
 import shutil
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import cv2
@@ -33,8 +41,38 @@ from pova.common.labels import img2label, load_split, read_labels
 from pova.common.mapping import build_union_space
 
 
+def _crop_image(task: tuple[str, str, str, float, int, int]) -> list[tuple[int, str, int]]:
+    """Worker: decode one image, write its crop files, return its manifest rows
+    as ``(cls_id, rel, side)``. Top-level so it pickles to the pool. The parent
+    adds the class name and writes manifest.csv, keeping single-core order."""
+    img_s, split, out_s, margin, min_side, quality = task
+    img_path = Path(img_s)
+    out = Path(out_s)
+    label = img2label(img_path)
+    if not label.is_file():
+        return []  # never happens for union trees; be loud in stats
+    im = cv2.imread(str(img_path))
+    if im is None:
+        raise RuntimeError(f"cannot read {img_path}")
+    H, W = im.shape[:2]
+    rows: list[tuple[int, str, int]] = []
+    for k, (cls, cx, cy, bw, bh) in enumerate(read_labels(label)):
+        x1, y1 = (cx - bw / 2) * W, (cy - bh / 2) * H
+        x2, y2 = (cx + bw / 2) * W, (cy + bh / 2) * H
+        X1, Y1, X2, Y2 = square_expand(x1, y1, x2, y2, W, H, margin)
+        if min(X2 - X1, Y2 - Y1) < min_side:
+            continue
+        crop = im[Y1:Y2, X1:X2]
+        rel = f"crops/{split}/{cls:03d}/{img_path.stem}_{k}.jpg"
+        dst = out / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        cv2.imwrite(str(dst), crop, [cv2.IMWRITE_JPEG_QUALITY, quality])
+        rows.append((cls, rel, min(X2 - X1, Y2 - Y1)))
+    return rows
+
+
 def build(union: Path, out: Path, splits: list[str], margin: float,
-          min_side: int, limit: int, quality: int) -> Counter:
+          min_side: int, limit: int, quality: int, jobs: int) -> Counter:
     us = build_union_space(union.parent)
     counts: Counter = Counter()
     rows_path = out / "manifest.csv"
@@ -46,31 +84,26 @@ def build(union: Path, out: Path, splits: list[str], margin: float,
             images = load_split(union / f"{split}.txt")
             if limit:
                 images = images[:limit]
+            tasks = [(str(p), split, str(out), margin, min_side, quality)
+                     for p in images]
             n_boxes = 0
-            for img_path in images:
-                label = img2label(img_path)
-                if not label.is_file():
-                    continue  # never happens for union trees; be loud in stats
-                im = cv2.imread(str(img_path))
-                if im is None:
-                    raise RuntimeError(f"cannot read {img_path}")
-                H, W = im.shape[:2]
-                for k, (cls, cx, cy, bw, bh) in enumerate(read_labels(label)):
-                    x1, y1 = (cx - bw / 2) * W, (cy - bh / 2) * H
-                    x2, y2 = (cx + bw / 2) * W, (cy + bh / 2) * H
-                    X1, Y1, X2, Y2 = square_expand(x1, y1, x2, y2, W, H, margin)
-                    if min(X2 - X1, Y2 - Y1) < min_side:
-                        continue
-                    crop = im[Y1:Y2, X1:X2]
-                    rel = f"crops/{split}/{cls:03d}/{img_path.stem}_{k}.jpg"
-                    dst = out / rel
-                    dst.parent.mkdir(parents=True, exist_ok=True)
-                    cv2.imwrite(str(dst), crop,
-                                [cv2.IMWRITE_JPEG_QUALITY, quality])
-                    w.writerow([str(img_path), split, cls, us.names[cls], rel,
-                                min(X2 - X1, Y2 - Y1)])
-                    counts[(split, cls)] += 1
-                    n_boxes += 1
+            if jobs > 1:
+                pool = ProcessPoolExecutor(max_workers=jobs)
+                # map() yields results in submission order -> identical rows.
+                results = pool.map(_crop_image, tasks, chunksize=8)
+            else:
+                pool = None
+                results = (_crop_image(t) for t in tasks)
+            try:
+                for img_path, rows in zip(images, results):
+                    for cls, rel, side in rows:
+                        w.writerow([str(img_path), split, cls,
+                                    us.names[cls], rel, side])
+                        counts[(split, cls)] += 1
+                        n_boxes += 1
+            finally:
+                if pool is not None:
+                    pool.shutdown()
             print(f"{split}: {len(images)} images -> {n_boxes} crops")
     return counts
 
@@ -114,6 +147,9 @@ def main() -> int:
                    help="skip crops smaller than N px (after margin)")
     p.add_argument("--limit", type=int, default=0, help="cap images per split")
     p.add_argument("--quality", type=int, default=92)
+    p.add_argument("--jobs", type=int, default=0,
+                   help="worker processes for the crop encode loop "
+                        "(0 = all cores, 1 = single core)")
     p.add_argument("--dfg-crops-min", type=int, default=0,
                    help="augment union classes with < N train crops from DFG "
                         "category-info (0 = off)")
@@ -122,8 +158,9 @@ def main() -> int:
     union = Path(args.union)
     out = Path(args.out)
     splits = [s.strip() for s in args.splits.split(",") if s.strip()]
+    jobs = args.jobs if args.jobs > 0 else (os.cpu_count() or 1)
     counts = build(union, out, splits, args.margin, args.min_side,
-                   args.limit, args.quality)
+                   args.limit, args.quality, jobs)
     if args.dfg_crops_min:
         dfg_dir = union.parent / "DFG/category-info"
         add_dfg_crops(union, out, counts, args.dfg_crops_min, dfg_dir)

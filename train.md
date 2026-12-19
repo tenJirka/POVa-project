@@ -109,11 +109,13 @@ runs; note the best epoch from results.csv for the thesis.
 
 ---
 
-## 2. Classification crops for the ViT — ~20 min, CPU only  ⏳ NOT STARTED
+## 2. Classification crops for the ViT — ~5–10 min, CPU only  ⏳ NOT STARTED
 
 Reads union **GT boxes** (not detector output), so it can run any time —
-also during stage 1 (CPU-only, but it competes with dataloader workers: run it
-with `--workers`-friendly timing or after the detector if epochs slow down).
+also during stage 1. The crop encode loop is now parallel across cores
+(`--jobs N`, default = all cores; `--jobs 1` pins it to one core). On a busy
+machine, cap it (`--jobs 4`) so it doesn't fight the detector's dataloader
+workers; the manifest and crop bytes are identical for any `--jobs`.
 Because union train was halved, the train crop pile is ~half of what the full
 corpus would give; **val crops are full** (val/test never thinned), so the
 reported top-1/F1 are on the complete crop set.
@@ -122,6 +124,7 @@ reported top-1/F1 are on the complete crop set.
 .venv/bin/python -m pova.offline.build_crops --dfg-crops-min 150
 # union train+val boxes -> datasets/crops/<split>/<uid>/NNN.jpg (+ manifest.csv)
 # + DFG category-info instance crops as split train_aug for classes with <150 crops
+# encode loop uses all cores by default; add --jobs N to limit (output unchanged)
 ```
 
 Has no checkpoint — if interrupted, just re-run the same command (it
