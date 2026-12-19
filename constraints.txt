@@ -1,0 +1,6 @@
+# Pin the SYSTEM ROCm stack so pip inside the venv never replaces it with a
+# PyPI wheel. Versions as installed by the distro (see AGENTS.md "Commands").
+# torchaudio reports 2.11.1+b1e028e locally; PEP 440 matches the base version.
+torch==2.15.0
+torchvision==0.29.2
+torchaudio==2.11.1

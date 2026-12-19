@@ -13,6 +13,13 @@ ResNet/ViT classifier, evaluated on the DFG benchmark.
 
 ## Layout
     POVa-Proposal.pdf               project proposal (PDF)
+    pova/                           code: common/ (union label space, COCO
+                                    converters), online/ (YOLO-only pipeline),
+                                    offline/ (YOLO boxes + ViT classes),
+                                    eval/ (COCO scoring with class equivalence)
+    scripts/                        check_union.py, make_clip.py, smoke.sh
+    requirements.txt                pip deps (.venv --system-site-packages;
+                                    torch/ROCm stay SYSTEM, see constraints.txt)
     datasets/README.md              full dataset documentation – read it first
     datasets/school-data/           our corpus, YOLO: 54 895 imgs, 116 521 boxes, 365 classes
     datasets/DFG/                   Slovenian benchmark: 16 264 imgs, 200 classes, COCO jsons
@@ -36,6 +43,8 @@ ResNet/ViT classifier, evaluated on the DFG benchmark.
 - Datasets are read-only inputs; derived artifacts live under `datasets/` (ignored).
 
 ## Commands
+    bash scripts/smoke.sh                       # end-to-end smoke, CPU-only, ~5 min
+    .venv/bin/python -m pova.common.union_dataset && .venv/bin/python scripts/check_union.py --full
     yolo detect train data=datasets/school-data/dataset_by_source/dataset.yaml \
         model=yolov8m.pt imgsz=1280                     # dashcam frames are 3840×2160
     cd datasets/GTSDB && python3 download_gtsdb.py --verify-only

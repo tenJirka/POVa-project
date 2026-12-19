@@ -1,0 +1,13 @@
+# POVa training stack. PyTorch/ROCm come from SYSTEM packages (--system-site-packages
+# venv + constraints.txt); do NOT add torch/torchvision/torchaudio here.
+#
+#   python3 -m venv --system-site-packages .venv
+#   .venv/bin/pip install -c constraints.txt -r requirements.txt
+
+ultralytics>=8.4,<9     # YOLO detector + ByteTrack tracking
+timm>=1.0,<2            # ViT classifier for the offline pipeline
+pycocotools>=2.0.7      # DFG / GTSDB COCO-style scoring
+scipy>=1.8
+psutil
+py-cpuinfo
+tqdm

@@ -1,0 +1,280 @@
+"""Pipeline B classifier: fine-tune a timm ViT on the sign crops.
+
+Recipe: ImageNet-pretrained ViT-B/16, AdamW + cosine LR with warmup, mixup +
+cutmix, label smoothing, sqrt-damped class-balanced sampling (the 365-class
+distribution is brutally skewed: Z11b has ~8k crops, rare classes a handful).
+NO horizontal flips -- sign direction is meaning (bend left vs bend right,
+C2b/C2c ...).
+
+Reports on the val crops: top-1, top-3 and macro-F1 (the proposal's
+classification metrics) plus recall per frequency group.
+
+    .venv/bin/python -m pova.offline.train_vit --name vitb16
+    .venv/bin/python -m pova.offline.train_vit --smoke
+    .venv/bin/python -m pova.offline.train_vit --eval-only --weights runs/vit/vitb16/best.pt --crops datasets/crops
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import random
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import torch
+import timm
+from PIL import Image
+from timm.data import Mixup, resolve_data_config
+from timm.loss import LabelSmoothingCrossEntropy, SoftTargetCrossEntropy
+from timm.optim import param_groups_weight_decay
+from timm.scheduler import CosineLRScheduler
+from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
+from torchvision import transforms as T
+
+TRAIN_SPLITS = ("train", "train_aug")
+
+
+def load_manifest(crops_dir: Path) -> tuple[list[dict], list[dict]]:
+    with open(crops_dir / "manifest.csv", newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    train = [r for r in rows if r["split"] in TRAIN_SPLITS]
+    val = [r for r in rows if r["split"] == "val"]
+    return train, val
+
+
+class CropDataset(Dataset):
+    def __init__(self, rows, root, uid2head, transform):
+        self.items = [(root / r["crop"], uid2head[int(r["cls_id"])])
+                      for r in rows if int(r["cls_id"]) in uid2head]
+        self.transform = transform
+
+    def __len__(self):
+        return len(self.items)
+
+    def __getitem__(self, i):
+        path, head = self.items[i]
+        img = Image.open(path).convert("RGB")
+        return self.transform(img), head
+
+
+def make_transforms(imgsz: int, mean, std, train: bool):
+    if train:
+        # NOTE: deliberately NO RandomHorizontalFlip / wide aspect jitter --
+        # sign direction and layout carry the class (bend left vs right).
+        return T.Compose([
+            T.RandomResizedCrop(imgsz, scale=(0.5, 1.0), ratio=(0.75, 1.33),
+                                interpolation=T.InterpolationMode.BICUBIC),
+            T.ColorJitter(0.25, 0.2, 0.2, 0.05),
+            T.ToTensor(),
+            T.Normalize(mean, std),
+            T.RandomErasing(p=0.1),
+        ])
+    return T.Compose([
+        T.Resize(int(round(imgsz * 1.125)), interpolation=T.InterpolationMode.BICUBIC),
+        T.CenterCrop(imgsz),
+        T.ToTensor(),
+        T.Normalize(mean, std),
+    ])
+
+
+@torch.no_grad()
+def evaluate(model, loader, device):
+    model.eval()
+    top1 = top3 = total = 0
+    preds, tgts = [], []
+    for x, y in loader:
+        x = x.to(device, non_blocking=True)
+        y = y.to(device, non_blocking=True)
+        with torch.autocast("cuda", dtype=torch.bfloat16,
+                            enabled=device.type == "cuda"):
+            out = model(x)
+        top3 += int(out.topk(3, dim=1).indices.eq(y[:, None]).any(1).sum())
+        p = out.argmax(1)
+        top1 += int((p == y).sum())
+        total += y.numel()
+        preds.append(p.cpu().numpy())
+        tgts.append(y.cpu().numpy())
+    if not preds:
+        return {"top1": 0.0, "top3": 0.0, "n": 0, "macro_f1": 0.0,
+                "per_class_recall": []}
+    preds, tgts = np.concatenate(preds), np.concatenate(tgts)
+    from sklearn.metrics import f1_score, recall_score
+    return {"top1": top1 / total, "top3": top3 / total, "n": total,
+            "macro_f1": float(f1_score(tgts, preds, average="macro",
+                                       zero_division=0)),
+            "per_class_recall": recall_score(tgts, preds, average=None,
+                                             zero_division=0).tolist()}
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[1])
+    p.add_argument("--crops", default="datasets/crops")
+    p.add_argument("--model", default="vit_base_patch16_224")
+    p.add_argument("--pretrained", dest="pretrained", action="store_true", default=True)
+    p.add_argument("--no-pretrained", dest="pretrained", action="store_false")
+    p.add_argument("--imgsz", type=int, default=224)
+    p.add_argument("--batch", type=int, default=128)
+    p.add_argument("--epochs", type=int, default=30)
+    p.add_argument("--lr", type=float, default=3e-4)
+    p.add_argument("--min-lr", type=float, default=1e-5)
+    p.add_argument("--warmup", type=int, default=3)
+    p.add_argument("--weight-decay", type=float, default=0.05)
+    p.add_argument("--smoothing", type=float, default=0.1)
+    p.add_argument("--mixup", type=float, default=0.2)
+    p.add_argument("--drop-path", type=float, default=0.1)
+    p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--device", default="cuda")
+    p.add_argument("--name", default="vitb16")
+    p.add_argument("--limit-train", type=int, default=0)
+    p.add_argument("--limit-val", type=int, default=0)
+    p.add_argument("--compile", action="store_true")
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--eval-only", action="store_true")
+    p.add_argument("--weights", default="")
+    p.add_argument("--smoke", action="store_true")
+    args = p.parse_args()
+    if args.eval_only and not args.weights:
+        p.error("--eval-only requires --weights")
+
+    if args.smoke:
+        args.model = "vit_tiny_patch16_224"
+        args.pretrained = False
+        args.imgsz, args.batch, args.epochs = 224, 8, 1  # vit_tiny has fixed 224 pos-embeds
+        args.mixup, args.warmup = 0.0, 0
+        args.limit_train = args.limit_train or 400
+        args.limit_val = args.limit_val or 100
+        args.name = "smoke"
+        if args.device == "cuda":
+            args.device = "cpu"   # the smoke run must not fight the desktop GPU
+
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    device = torch.device(args.device)
+    crops = Path(args.crops)
+    train_rows, val_rows = load_manifest(crops)
+    if args.limit_train:
+        train_rows = train_rows[: args.limit_train]
+    if args.limit_val:
+        val_rows = val_rows[: args.limit_val]
+
+    out_dir = Path("runs/vit") / args.name
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    if args.eval_only:
+        ck = torch.load(args.weights, map_location="cpu", weights_only=False)
+        meta = ck["meta"]
+        args.model, args.imgsz = meta["model"], meta["imgsz"]
+        uids = meta["uids"]
+        uid2head = {u: i for i, u in enumerate(uids)}
+        mean, std = meta["mean"], meta["std"]
+        model = timm.create_model(args.model, pretrained=False,
+                                  num_classes=len(uids))
+        model.load_state_dict(ck["state_dict"])
+    else:
+        cls_count = Counter(int(r["cls_id"]) for r in train_rows)
+        uids = sorted(cls_count)
+        uid2head = {u: i for i, u in enumerate(uids)}
+        mean, std = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
+        model = timm.create_model(args.model, pretrained=args.pretrained,
+                                  num_classes=len(uids),
+                                  drop_path_rate=args.drop_path)
+        if args.pretrained:
+            cfg = resolve_data_config({}, model=model)
+            mean, std = cfg["mean"], cfg["std"]
+        print(f"train crops: {len(train_rows)} | classes with data: {len(uids)}")
+
+    model.to(device)
+    if args.compile:
+        model = torch.compile(model)
+
+    val_ds = CropDataset(val_rows, crops, uid2head,
+                         make_transforms(args.imgsz, mean, std, train=False))
+    val_loader = DataLoader(val_ds, batch_size=2 * args.batch, shuffle=False,
+                            num_workers=args.workers,
+                            pin_memory=device.type == "cuda")
+
+    if args.eval_only:
+        res = evaluate(model, val_loader, device)
+        res.pop("per_class_recall")
+        print(json.dumps(res, indent=2))
+        return 0
+
+    # ---- sampler: sqrt-damped inverse frequency ----
+    weights = [1.0 / math.sqrt(cls_count[int(r["cls_id"])]) for r in train_rows
+               if int(r["cls_id"]) in uid2head]
+    sampler = WeightedRandomSampler(weights, num_samples=len(weights),
+                                    replacement=True)
+    train_ds = CropDataset(train_rows, crops, uid2head,
+                           make_transforms(args.imgsz, mean, std, train=True))
+    train_loader = DataLoader(train_ds, batch_size=args.batch, sampler=sampler,
+                              num_workers=args.workers,
+                              pin_memory=device.type == "cuda",
+                              persistent_workers=args.workers > 0)
+
+    mixup_fn = (Mixup(mixup=args.mixup, cutmix=1.0,
+                      label_smoothing=args.smoothing, num_classes=len(uids))
+                if args.mixup else None)
+    loss_fn = (SoftTargetCrossEntropy() if mixup_fn
+               else LabelSmoothingCrossEntropy(smoothing=args.smoothing))
+    groups = param_groups_weight_decay(model, args.weight_decay)
+    opt = torch.optim.AdamW(groups, lr=args.lr, weight_decay=args.weight_decay)
+    sched = CosineLRScheduler(opt, t_initial=args.epochs, warmup_t=args.warmup,
+                              lr_min=args.min_lr, warmup_prefix=True)
+
+    best = -1.0
+    history = []
+    for epoch in range(args.epochs):
+        sched.step(epoch)
+        model.train()
+        run_loss, nb = 0.0, 0
+        for x, y in train_loader:
+            x = x.to(device, non_blocking=True)
+            y = y.to(device, non_blocking=True)
+            if mixup_fn is not None:
+                x, y = mixup_fn(x, y)
+            with torch.autocast("cuda", dtype=torch.bfloat16,
+                                enabled=device.type == "cuda"):
+                loss = loss_fn(model(x), y)
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+            run_loss += float(loss.detach())
+            nb += 1
+        res = evaluate(model, val_loader, device)
+        res.pop("per_class_recall")
+        res.update({"epoch": epoch, "loss": run_loss / nb,
+                    "lr": opt.param_groups[0]["lr"]})
+        history.append(res)
+        print(json.dumps(res))
+        if res["top1"] > best:
+            best = res["top1"]
+            torch.save({"state_dict": model.state_dict(),
+                        "meta": {"model": args.model, "imgsz": args.imgsz,
+                                 "uids": uids, "mean": list(mean), "std": list(std)},
+                        "args": vars(args)},
+                       out_dir / "best.pt")
+
+    final = evaluate(model, val_loader, device)
+    recalls = final.pop("per_class_recall")
+    val_counts = Counter(uid2head[int(r["cls_id"])] for r in val_rows
+                         if int(r["cls_id"]) in uid2head)
+    counts = [val_counts.get(i, 0) for i in range(len(uids))]
+    groups_by_freq = {}
+    for lo, hi in ((1, 50), (50, 200), (200, 10**9)):
+        sel = [r for r, c in zip(recalls, counts) if lo <= c < hi]
+        if sel:
+            groups_by_freq[f"{lo}-{hi}"] = round(sum(sel) / len(sel), 4)
+    final["recall_by_val_freq"] = groups_by_freq
+    final["best_top1"] = best
+    (out_dir / "metrics.json").write_text(json.dumps(final, indent=2))
+    (out_dir / "history.json").write_text(json.dumps(history, indent=2))
+    print(json.dumps(final, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
