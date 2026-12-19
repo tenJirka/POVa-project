@@ -235,6 +235,12 @@ def main() -> int:
         if args.device == "cuda":
             args.device = "cpu"   # the smoke run must not fight the desktop GPU
 
+    # timm's Mixup mirrors within the batch, so it needs an even batch size.
+    # drop_last only fixes the tail: an odd --batch would fail every step.
+    if args.mixup and args.batch % 2:
+        args.batch -= 1
+        print(f"mixup needs even batches --batch rounded to {args.batch}")
+
     # before anything is read: a resumed run carries its own recipe, crop root
     # and data caps (see load_resume)
     out_dir = Path("runs/vit") / args.name
@@ -320,8 +326,13 @@ def main() -> int:
                                     replacement=True, generator=sampler_gen)
     train_ds = CropDataset(train_rows, crops, uid2head,
                            make_transforms(args.imgsz, mean, std, train=True))
+    # drop_last is REQUIRED, not tuning: timm's Mixup pairs every sample with
+    # its mirror in the same batch (x.flip(0)), so it asserts len(x) % 2 == 0.
+    # The sampler takes num_samples = len(train) indices, and with the corpus
+    # delivered that leaves an odd tail (10 195 % 128 = 83) which killed the run
+    # on the LAST batch of epoch 1 -- right before the first last.pt.
     train_loader = DataLoader(train_ds, batch_size=args.batch, sampler=sampler,
-                              num_workers=args.workers,
+                              drop_last=True, num_workers=args.workers,
                               pin_memory=device.type == "cuda",
                               persistent_workers=args.workers > 0)
 
@@ -380,7 +391,7 @@ def main() -> int:
             nb += 1
         res = evaluate(model, val_loader, device, args.amp)
         res.pop("per_class_recall")
-        res.update({"epoch": epoch, "loss": run_loss / nb,
+        res.update({"epoch": epoch, "loss": run_loss / max(nb, 1),
                     "lr": opt.param_groups[0]["lr"]})
         history.append(res)
         print(json.dumps(res))
