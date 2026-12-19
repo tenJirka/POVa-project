@@ -52,7 +52,8 @@ def _limit(items: list, n: int) -> list:
 
 
 def build(datasets_dir: Path, out: Path, *, limit_train=0, limit_val=0,
-          limit_test=0, skip_school=False, quiet=False) -> dict:
+          limit_test=0, skip_school=False, school_train_stride=1,
+          quiet=False) -> dict:
     us = build_union_space(datasets_dir)
     school_root = datasets_dir / "school-data/dataset_by_source"
     dfg_root = datasets_dir / "DFG"
@@ -111,6 +112,13 @@ def build(datasets_dir: Path, out: Path, *, limit_train=0, limit_val=0,
             return []
         lim = {"train": limit_train, "val": limit_val, "test": limit_test}[name]
         paths = _limit(load_split(school_root / f"{name}.txt"), lim)
+        if name == "train" and school_train_stride > 1:
+            # every Nth photo of the TRAIN split only (the annotator order is
+            # source-grouped, so this stays deterministic and keeps the mix of
+            # positive and reviewed-negative frames). val/test are NEVER
+            # thinned -- they define the scored school numbers.
+            paths = paths[::school_train_stride]
+            stats["school_train_stride"] = school_train_stride
         missing = [p for p in paths if not p.is_file()]
         assert not missing, f"school {name}.txt has missing files, e.g. {missing[:3]}"
         return paths
@@ -161,11 +169,15 @@ def main(argv=None) -> int:
     p.add_argument("--limit-test", type=int, default=0)
     p.add_argument("--skip-school", action="store_true",
                    help="omit school-data (tiny smoke builds)")
+    p.add_argument("--school-train-stride", type=int, default=1,
+                   help="keep every Nth school TRAIN image only (val/test "
+                        "untouched); 2 halves the Czech training load")
     p.add_argument("--no-gt", action="store_true", help="skip GT jsons (smoke)")
     args = p.parse_args(argv)
     stats = build(Path(args.datasets), Path(args.out),
                   limit_train=args.limit_train, limit_val=args.limit_val,
                   limit_test=args.limit_test, skip_school=args.skip_school,
+                  school_train_stride=args.school_train_stride,
                   quiet=args.no_gt)
     import json
     print(json.dumps(stats, indent=2))

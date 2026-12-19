@@ -25,7 +25,7 @@ python3 -m venv --system-site-packages .venv
 ## Build the union dataset (derived, git-ignored)
 
 ```bash
-.venv/bin/python -m pova.common.union_dataset      # -> datasets/union/
+.venv/bin/python -m pova.common.union_dataset --school-train-stride 2   # -> datasets/union/
 .venv/bin/python scripts/check_union.py --full     # box counts vs README
 ```
 
@@ -33,6 +33,12 @@ python3 -m venv --system-site-packages .venv
 and `default/test.json` (COCO→YOLO, string-typed values handled, `ignore`
 dropped, image lists from JSONs only) + GTSDB train/val/test with class ids
 remapped into the union space.
+
+`--school-train-stride 2` keeps every 2nd image of the **Czech train split
+only** (21 054 of 42 107) — the full corpus blew the GPU budget (13 h+); the
+halved union train is 35 563 images (~8 h). school val/test (2 579 / 2 599),
+GTSDB and DFG are never thinned, so the scored splits are unchanged. Rebuild
+without the flag to get the full corpus back.
 
 ## Train (the big runs — ~16 GB VRAM)
 
@@ -46,8 +52,9 @@ remapped into the union space.
 .venv/bin/python -m pova.online.train --data datasets/union_smoke/dataset.yaml \
     --weights yolov8n.pt --imgsz 640 --epochs 40 --name integration --device 0
 
-# 2. the main detector (yolo11s @1280: batch auto-fits ~32 on 16 GB, ~10 min/epoch,
-#    80 epochs ~13 h on the 9070 XT; --weights yolo11m.pt buys ~2 mAP for 2x time)
+# 2. the main detector (yolo11s @1280: batch auto-fits ~32 on 16 GB, ~6-7 min/epoch
+#    on the halved union train, 80 epochs ~8 h on the 9070 XT; --weights yolo11m.pt
+#    buys ~2 mAP for 2x time)
 .venv/bin/python -m pova.online.train --name union11s
 
 # 3. crops + ViT (hours)
@@ -61,7 +68,7 @@ Both trainers checkpoint every epoch, so an interrupted run costs at most the
 epoch in flight — never the whole run.
 
 ```bash
-# detector (~13 h): writes runs/union11s/weights/last.pt at every epoch boundary
+# detector (~8 h): writes runs/union11s/weights/last.pt at every epoch boundary
 .venv/bin/python -m pova.online.train --name union11s --device 0
 kill -TERM <pid>        # NOT Ctrl+C -- ultralytics swallows SIGINT and runs on
 .venv/bin/python -m pova.online.train --name union11s --device 0 --resume

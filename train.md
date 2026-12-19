@@ -5,10 +5,19 @@ before it and what it leaves behind. Nothing here re-splits data or touches
 the corpora — datasets are read-only inputs.
 
 **Already done (do not redo):**
-- `datasets/union/` — full union build, verified (`check_union.py --full`:
-  63 916 images, train 56 616 / val 2 699 / test 4 601, DFG train 40 274 usable
+- `datasets/union/` — full union build, rebuilt 2026-12-19 with
+  `--school-train-stride 2` (see why below), verified (`check_union.py --full`:
+  42 863 images, train 35 563 / val 2 699 / test 4 601, DFG train 40 274 usable
   boxes, 0 bad coords). Training reads this; **never rebuild or edit it while
   a run is reading it**.
+- **Czech train thinned to half** (user decision 2026-12-19): the union build
+  keeps every 2nd image of the annotator-ordered school train split
+  (21 054 of 42 107 — deterministic, keeps the positive/negative-frame mix).
+  val/test, DFG and GTSDB are untouched, so **every scored split is unchanged**
+  and school/DFG/GTSDB numbers stay comparable with any earlier plan. The ViT
+  crops come from union train too, so stage 3 speeds up proportionally. State
+  the half-corpus fact in the thesis methods; expect a slightly lower school
+  mAP than a full-corpus run would give.
 - GTSDB downloaded and verified; DFG unpacked; mapping tables built.
 - `yolo11s.pt` (and `yolo11l.pt`, `yolov8n.pt`) already in the repo root —
   no weight download needed.
@@ -56,7 +65,7 @@ bet **at the scale and hardware we run**:
   model is *slower*: 11s 0.523 ms vs 26s 0.592 ms (TensorRT FP16).
 - Independent controlled fine-tuning study (Electronics 15(6), 2026, A100):
   at nano/small scales YOLOv11 wins, YOLO26 only pulls ahead at l/x; v11 also
-  trained 15–20 % faster there. We train **s** @1280 under a fixed 13 h budget.
+  trained 15–20 % faster there. We train **s** @1280 under a fixed ~8 h budget.
 - YOLO26's big feature — NMS-free end-to-end — gains us nothing: we score with
   COCO/NMS metrics and track with ByteTrack, so we use the one-to-many head
   with NMS anyway. (Dropping DFL + STAL for many small classes is the one
@@ -65,19 +74,19 @@ bet **at the scale and hardware we run**:
 YOLO27: announced Sept 2026, **unreleased** as of 2026-12-19 — no weights, no
 code in ultralytics 8.4.249 (cfg/models stops at 26), launch "early 2027".
 Nothing to evaluate; if it matters after the thesis, it is a `--weights` swap
-plus a fresh 13 h run.
+plus a fresh ~8 h run.
 
-Optional thesis ablation if GPU time allows (doubles the 13 h): run stage 1 a
+Optional thesis ablation if GPU time allows (doubles the ~8 h): run stage 1 a
 second time as `--name union26s --weights yolo26s.pt`, same everything else,
 and keep the better val model as the main one. That turns the choice into a
 measured result instead of a citation.
 
-## 1. Detector, pipeline A/B backbone — ~13 h on GPU  ⏳ NOT STARTED
+## 1. Detector, pipeline A/B backbone — ~8 h on GPU  ⏳ NOT STARTED
 
 ```bash
 .venv/bin/python -m pova.online.train --name union11s --device 0
 # yolo11s @ imgsz 1280, batch=-1 (AutoBatch fits ~32 into 16 GB), 80 epochs,
-# patience 25, amp fp16. ~10 min/epoch.
+# patience 25, amp fp16. 35 563 train images (Czech half) -> ~6-7 min/epoch.
 ```
 
 - Watch: `tail -f runs/union11s/results.csv` (one row per epoch).
@@ -100,11 +109,14 @@ runs; note the best epoch from results.csv for the thesis.
 
 ---
 
-## 2. Classification crops for the ViT — ~30 min, CPU only  ⏳ NOT STARTED
+## 2. Classification crops for the ViT — ~20 min, CPU only  ⏳ NOT STARTED
 
 Reads union **GT boxes** (not detector output), so it can run any time —
 also during stage 1 (CPU-only, but it competes with dataloader workers: run it
 with `--workers`-friendly timing or after the detector if epochs slow down).
+Because union train was halved, the train crop pile is ~half of what the full
+corpus would give; **val crops are full** (val/test never thinned), so the
+reported top-1/F1 are on the complete crop set.
 
 ```bash
 .venv/bin/python -m pova.offline.build_crops --dfg-crops-min 150
@@ -118,7 +130,7 @@ stats show the per-uid crop counts. Expect a few GB of small images.
 
 ---
 
-## 3. ViT classifier, pipeline B — ~3–5 h on GPU  ⏳ NOT STARTED
+## 3. ViT classifier, pipeline B — ~2–3 h on GPU  ⏳ NOT STARTED
 
 Start only after stage 1 releases the GPU (they can technically share it, but
 `--batch -1`-style sizing and VRAM are both happier serially).
