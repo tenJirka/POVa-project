@@ -29,6 +29,7 @@ from ultralytics.utils import LOGGER
 
 from pova.common.crops import square_expand
 from pova.common.labels import load_classes
+from pova.common.precision import resolve_device
 from pova.offline.train_vit import make_transforms
 
 LOGGER.setLevel(40)
@@ -72,8 +73,7 @@ def main() -> int:
         Path("runs/tracks") / f"{video.stem}_{Path(args.detector).stem}_vit"
     out_dir.mkdir(parents=True, exist_ok=True)
     names = load_classes(args.classes)
-    device = torch.device(args.device)
-    vit_device = torch.device(args.vit_device or args.device)
+    vit_device = resolve_device(args.vit_device or args.device)
 
     ck = torch.load(args.vit, map_location="cpu", weights_only=False)
     meta = ck["meta"]

@@ -29,7 +29,8 @@ def load_split(split_txt: str | Path, root: str | Path | None = None) -> list[Pa
         for line in f:
             line = line.strip()
             if line:
-                out.append((root / line).resolve())
+                # Union image symlinks have their own remapped labels.
+                out.append((root / line).absolute())
     return out
 
 

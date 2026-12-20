@@ -1,7 +1,7 @@
 """Score ONE checkpoint on all three benchmarks.
 
-  school : union dataset test split (all GT there is Czech classes; native
-           ids -> ultralytics' own COCO-style metrics)
+  school : Czech test split only
+  union  : optional combined test split in union classes
   DFG    : default/test.json (3 438 scored boxes = 4 393 minus 955 ignore,
            all 200 classes), predictions mapped to DFG ids through the
            crosswalk (equivalence scoring, pova/eval/coco_equiv.py)
@@ -19,14 +19,17 @@ record of what the model saw -- so a finished stage never has to be redone.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
 
+import yaml
 from ultralytics import YOLO
 from ultralytics.utils import LOGGER
 
 from pova.common import dfg_coco, precision
+from pova.common.labels import load_split
 from pova.common.mapping import build_union_space
 from pova.eval.coco_equiv import Det, evaluate
 
@@ -35,10 +38,12 @@ LOGGER.setLevel(40)
 
 def run_batched(model: YOLO, images: list[str], imgsz: int, device: str,
                 max_det: int, conf: float, iou: float, quantize: int):
-    """Predict over a list of paths, stream to keep RAM flat."""
-    return model.predict(source=images, imgsz=imgsz, conf=conf, iou=iou,
-                         max_det=max_det, device=device, quantize=quantize,
-                         stream=True, verbose=False)
+    # Ultralytics treats a list of paths as one batch even with stream=True.
+    batch = 8
+    for i in range(0, len(images), batch):
+        yield from model.predict(source=images[i:i + batch], imgsz=imgsz, conf=conf,
+                                 iou=iou, max_det=max_det, device=device,
+                                 quantize=quantize, stream=True, verbose=False)
 
 
 def collect_dets(model: YOLO, images: list[str], args) -> list[Det]:
@@ -59,7 +64,7 @@ def setup_key(args, images: int) -> dict:
     a run at a different --conf / --imgsz / --limit must not be reused."""
     return {"weights": str(args.weights), "images": images, "imgsz": args.imgsz,
             "conf": args.conf, "iou": args.iou, "max_det": args.max_det,
-            "amp": args.amp}
+            "amp": args.amp, "sha256": args.weights_sha256}
 
 
 def read_cache(path: Path, key: dict):
@@ -124,6 +129,8 @@ def main() -> int:
 
     union = Path(args.union)
     us = build_union_space(union.parent)
+    with open(args.weights, "rb") as f:
+        args.weights_sha256 = hashlib.file_digest(f, "sha256").hexdigest()
     model = YOLO(args.weights)
     stages = [s.strip() for s in args.stages.split(",") if s.strip()]
     out: dict[str, dict] = {}
@@ -135,29 +142,42 @@ def main() -> int:
                      weights=args.weights, imgsz=args.imgsz, conf=args.conf,
                      iou=args.iou, max_det=args.max_det, stages=stages)
 
-    # ---- stage: school test (native union ids) ----
-    if "school" in stages:
-        from pathlib import Path as _P
-        n_test = sum(1 for line in open(union / "test.txt", encoding="utf-8")
-                     if line.strip())
+    # ---- native union IDs, with the original Czech split for school ----
+    for stage in ("school", "union"):
+        if stage not in stages:
+            continue
+        data = union / "dataset.yaml"
+        images = load_split(union / "test.txt")
+        if stage == "school":
+            root = (union.parent / "school-data/dataset_by_source").resolve()
+            images = [p for p in images if p.is_relative_to(root)]
+            if not images:
+                raise SystemExit("No school test images in this union")
+            test = out_dir / "school_test.txt"
+            test.write_text("\n".join(map(str, images)) + "\n")
+            cfg = yaml.safe_load(data.read_text())
+            cfg["test"] = str(test.resolve())
+            data = out_dir / "school.yaml"
+            data.write_text(yaml.safe_dump(cfg))
+        n_test = len(images)
         key = setup_key(args, n_test)
-        school_json = out_dir / "school_metrics.json"
-        cached = read_cache(school_json, key) if args.skip_done else None
+        metrics = out_dir / f"{stage}_metrics.json"
+        cached = read_cache(metrics, key) if args.skip_done else None
         if cached is not None:
-            out["school"] = cached
-            print(f"cache: school metrics from {school_json.name} (no GPU pass)")
+            out[stage] = cached
+            print(f"cache: {stage} metrics from {metrics.name} (no GPU pass)")
         else:
-            r = model.val(data=str(union / "dataset.yaml"), split="test",
+            r = model.val(data=str(data), split="test",
                           imgsz=args.imgsz, conf=args.conf, iou=args.iou,
                           max_det=args.max_det, device=args.device,
                           quantize=precision.quantize(args.amp),
-                          project=str(_P("runs/eval").resolve()),
-                          name=f"{name}_school",
+                          project=str(Path("runs/eval").resolve()),
+                          name=f"{name}_{stage}",
                           exist_ok=True, verbose=False)
-            out["school"] = {"mAP50-95": float(r.box.map),
-                             "mAP50": float(r.box.map50),
-                             "mAP75": float(r.box.map75), "images": n_test}
-            write_cache(school_json, key, out["school"])
+            out[stage] = {"mAP50-95": float(r.box.map),
+                          "mAP50": float(r.box.map50),
+                          "mAP75": float(r.box.map75), "images": n_test}
+            write_cache(metrics, key, out[stage])
 
     # ---- stage: DFG test ----
     if "dfg" in stages:

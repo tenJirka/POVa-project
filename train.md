@@ -94,6 +94,8 @@ measured result instead of a citation.
   and runs the whole schedule anyway (verified).
 - **Continue**: `.venv/bin/python -m pova.online.train --name union11s --resume`
   (per-epoch `weights/last.pt` → costs at most the epoch in flight).
+- Horizontal flips are disabled for directional signs. On resume the wrapper
+  also sets `fliplr=0` in older checkpoints.
 - **Extend budget** on resume: `--resume --more-epochs N` (plain `--epochs` is
   ignored on resume — the budget lives inside last.pt).
 - Never resume with a bare ultralytics `resume=True` — it continues *its*
@@ -111,6 +113,7 @@ runs; note the best epoch from results.csv for the thesis.
 
 ## 2. Classification crops for the ViT — ~5–10 min, CPU only  ⏳ NOT STARTED
 
+Rebuild any crops generated before the symlink fix to use the remapped DFG and GTSDB labels.
 Reads union **GT boxes** (not detector output), so it can run any time —
 also during stage 1. The crop encode loop is now parallel across cores
 (`--jobs N`, default = all cores; `--jobs 1` pins it to one core). On a busy
@@ -168,14 +171,14 @@ inference is cached per stage, so this is crash-safe too:
 ```bash
 .venv/bin/python -m pova.online.evaluate \
     --weights runs/union11s/weights/best.pt --name union11s
-# stages: school test (union test split, native ids),
+# stages: Czech school test only (add union to --stages for the combined test),
 #         DFG default/test.json (3 438 scored boxes, all 200 classes via crosswalk),
 #         GTSDB official test (299 imgs / 359 boxes)
 ```
 
 - If it dies mid-way, re-run the same command + `--skip-done`: finished stages
   are re-scored from `runs/eval/union11s/<stage>_dets.json` instead of hitting
-  the GPU again. A cache made with different `--conf/--imgsz/--limit` is
+  the GPU again. A cache made with different weights or `--conf/--imgsz/--limit` is
   rejected automatically (reusing it would change the measurement).
 - Output: `runs/eval/union11s/metrics.json` — these are the thesis numbers.
 - Thesis caveat (state it explicitly): the two mAPs are **not comparable** —
