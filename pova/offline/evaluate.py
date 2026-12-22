@@ -1,14 +1,18 @@
-"""Pipeline B (YOLO boxes + ViT classes): evaluation on the DFG test set.
+"""Pipeline B (YOLO boxes + ViT classes): evaluation on the DFG / GTSDB test sets.
 
 The detector only proposes boxes (its own class is ignored), every box is cropped
 with the same margin rule as build_crops and classified by the ViT. Detections are
 scored with the same function as the online pipeline (pova.eval.coco_equiv).
 
     python -m pova.offline.evaluate --detector runs/union11s/weights/best.pt \
-        --vit runs/vit/vitb16/best.pt --name pipeline_b
+        --vit runs/vit/vitb16/best.pt --name pipeline_b --stages dfg,gtsdb
 
-Raw detections are saved to runs/eval/<name>/dfg_dets.json (same format as the
-online evaluation), so pova.eval.union_score can be run on them afterwards.
+Raw detections are saved to runs/eval/<name>/<stage>_dets.json (same format as the
+online evaluation), so pova.eval.union_score can be run on dfg_dets.json afterwards.
+
+Only the COCO-scored stages (dfg, gtsdb) are supported. The online 'school' and
+'union' stages use ultralytics val on YOLO labels, which does not apply to a
+detector + classifier pipeline.
 """
 from __future__ import annotations
 
@@ -45,48 +49,8 @@ def vit_probs(model, transform, device, crops):
     return torch.cat(out)
 
 
-def main() -> int:
-    p = argparse.ArgumentParser(description = __doc__.splitlines()[0])
-    p.add_argument("--detector", required = True, help = "YOLO checkpoint")
-    p.add_argument("--vit", required = True, help = "ViT checkpoint (best.pt, needs 'meta')")
-    p.add_argument("--union", default = "datasets/union")
-    p.add_argument("--name", default = "pipeline_b", help = "output name under runs/eval/")
-    p.add_argument("--imgsz", type = int, default = 1280)
-    p.add_argument("--conf", type = float, default = 0.001,
-                   help = "low conf + iou 0.7 = COCO protocol for mAP")
-    p.add_argument("--iou", type = float, default = 0.7)
-    p.add_argument("--margin", type = float, default = 0.35,
-                   help = "MUST match the margin used by build_crops")
-    p.add_argument("--topk", type = int, default = 1,
-                   help = "how many ViT classes to emit per box")
-    p.add_argument("--device", default = "0")
-    p.add_argument("--limit", type = int, default = 0,
-                   help = "cap images (smoke test only, the score is biased)")
-    args = p.parse_args()
-
-    union = Path(args.union)
-    us = build_union_space(union.parent)
-    device = resolve_device(args.device)
-
-    # load the ViT from its checkpoint
-    ck = torch.load(args.vit, map_location = "cpu", weights_only = False)
-    meta = ck["meta"]
-    uids = meta["uids"]
-    vit = timm.create_model(meta["model"], pretrained = False, num_classes = len(uids))
-    vit.load_state_dict(ck["state_dict"])
-    vit.to(device).eval()
-    transform = make_transforms(meta["imgsz"], meta["mean"], meta["std"], train = False)
-
-    detector = YOLO(args.detector)
-
-    # image list comes from the COCO json, same as in the online evaluation
-    gt = union / "gt/dfg_test.json"
-    coco = dfg_coco.load_coco(union.parent / "DFG/annotations/default/test.json")
-    images = sorted(str((union / "dfg/images/test" / m["file_name"]).resolve())
-                    for m in coco.images.values())
-    if args.limit:
-        images = images[: args.limit]
-
+def collect_dets(detector, vit, transform, device, uids, images, args):
+    """Boxes from YOLO, classes from the ViT, for one list of images."""
     dets = []
     for i in range(0, len(images), 8):
         # YOLO only finds the boxes, its class is ignored (agnostic NMS)
@@ -111,14 +75,72 @@ def main() -> int:
                     # score = detection confidence * ViT class probability
                     dets.append(Det(Path(r.path).name, int(uids[hi]), conf * pv,
                                     x1, y1, x2, y2))
+    return dets
 
-    out = {"dfg": evaluate(gt, dets, us.allowed_dfg)}
+
+def main() -> int:
+    p = argparse.ArgumentParser(description = __doc__.splitlines()[0])
+    p.add_argument("--detector", required = True, help = "YOLO checkpoint")
+    p.add_argument("--vit", required = True, help = "ViT checkpoint (best.pt, needs 'meta')")
+    p.add_argument("--union", default = "datasets/union")
+    p.add_argument("--stages", default = "dfg,gtsdb", help = "comma separated: dfg, gtsdb")
+    p.add_argument("--name", default = "pipeline_b", help = "output name under runs/eval/")
+    p.add_argument("--imgsz", type = int, default = 1280)
+    p.add_argument("--conf", type = float, default = 0.001,
+                   help = "low conf + iou 0.7 = COCO protocol for mAP")
+    p.add_argument("--iou", type = float, default = 0.7)
+    p.add_argument("--margin", type = float, default = 0.35,
+                   help = "MUST match the margin used by build_crops")
+    p.add_argument("--topk", type = int, default = 1,
+                   help = "how many ViT classes to emit per box")
+    p.add_argument("--device", default = "0")
+    p.add_argument("--limit", type = int, default = 0,
+                   help = "cap images per stage (smoke test only, the score is biased)")
+    args = p.parse_args()
+
+    union = Path(args.union)
+    us = build_union_space(union.parent)
+    device = resolve_device(args.device)
+
+    # load the ViT from its checkpoint
+    ck = torch.load(args.vit, map_location = "cpu", weights_only = False)
+    meta = ck["meta"]
+    uids = meta["uids"]
+    vit = timm.create_model(meta["model"], pretrained = False, num_classes = len(uids))
+    vit.load_state_dict(ck["state_dict"])
+    vit.to(device).eval()
+    transform = make_transforms(meta["imgsz"], meta["mean"], meta["std"], train = False)
+
+    detector = YOLO(args.detector)
+
     out_dir = Path("runs/eval") / args.name
     out_dir.mkdir(parents = True, exist_ok = True)
+    out = {}
+    for stage in [s.strip() for s in args.stages.split(",") if s.strip()]:
+        if stage == "dfg":
+            # image list comes from the COCO json, same as in the online evaluation
+            gt = union / "gt/dfg_test.json"
+            coco = dfg_coco.load_coco(union.parent / "DFG/annotations/default/test.json")
+            images = sorted(str((union / "dfg/images/test" / m["file_name"]).resolve())
+                            for m in coco.images.values())
+            allowed = us.allowed_dfg
+        elif stage == "gtsdb":
+            gt = union / "gt/gtsdb_test.json"
+            images = sorted(str(f.resolve())
+                            for f in (union / "gtsdb/images/test").glob("*.jpg"))
+            allowed = us.allowed_gtsdb
+        else:
+            raise SystemExit(f"Unknown stage {stage!r}, use dfg and/or gtsdb")
+        if args.limit:
+            images = images[: args.limit]
+
+        dets = collect_dets(detector, vit, transform, device, uids, images, args)
+        out[stage] = evaluate(gt, dets, allowed)
+        # save raw detections in the same format as the online evaluation
+        rows = [[d.file_name, d.uid, d.score, d.x1, d.y1, d.x2, d.y2] for d in dets]
+        (out_dir / f"{stage}_dets.json").write_text(json.dumps({"payload": rows}))
+
     (out_dir / "metrics.json").write_text(json.dumps(out, indent = 2))
-    # save raw detections in the same format as the online evaluation
-    rows = [[d.file_name, d.uid, d.score, d.x1, d.y1, d.x2, d.y2] for d in dets]
-    (out_dir / "dfg_dets.json").write_text(json.dumps({"payload": rows}))
     print(json.dumps(out, indent = 2))
     return 0
 
