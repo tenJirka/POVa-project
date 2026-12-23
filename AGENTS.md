@@ -21,7 +21,7 @@ ResNet/ViT classifier, evaluated on the DFG benchmark.
     requirements.txt                pip deps (.venv --system-site-packages;
                                     torch/ROCm stay SYSTEM, see constraints.txt)
     datasets/README.md              full dataset documentation – read it first
-    datasets/school-data/           our corpus, YOLO: 54 895 imgs, 116 521 boxes, 365 classes
+    datasets/school-data/           internal corpus, YOLO: 54 895 imgs, 116 521 boxes, 365 classes
     datasets/DFG/                   Slovenian benchmark: 16 264 imgs, 200 classes, COCO jsons
     datasets/GTSDB/                 German benchmark: 899 imgs, 43 classes (YOLO)
     datasets/mapping/               Czech↔DFG↔GTSDB crosswalk: CSVs, label_space.json,

@@ -21,7 +21,7 @@ makes a cross-dataset score mean anything.
 
 ---
 
-## 1. `school-data/` — our own corpus
+## 1. `school-data/` — provided by Svetozár Nosko and Petr Klepárník
 
 ```
 school-data/
@@ -362,9 +362,6 @@ the first pass are marked in red; keep it in sync when the crosswalk changes.
   classification), `Annotations/annotations.tar` + `BelgiumTSD_annotations.zip`
   (~1.2 GB, detection-only) or the full sequences (~22 GB, 15 004 frames × 8
   cameras). Big split archives need `cat part* | tar -x`.
-* **Onboard video from South Moravia (Svetozár Nosko)** – listed in the proposal as
-  "not delivered yet". Nothing to fetch; chase the team. It is the intended
-  motion-blur / "Liberecká perla" style evaluation material.
 
 ---
 

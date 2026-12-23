@@ -39,7 +39,7 @@ layout, fetch commands and integrity checks.
 
 | Corpus | Images | Boxes | Classes |
 |---|---:|---:|---:|
-| `school-data/` (our corpus, dashcam + legacy) | 54 895 | 116 521 | 365 |
+| `school-data/` (internal corpus, dashcam + legacy) | 54 895 | 116 521 | 365 |
 | `DFG/` (Slovenian benchmark, COCO jsons) | 16 264 | 44 091 | 200 |
 | `GTSDB/` (German benchmark) | 899 | 1 211 | 43 |
 
